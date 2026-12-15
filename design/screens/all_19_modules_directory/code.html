@@ -1,0 +1,345 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>M360 — All 19 Modules Directory (Soft Dark)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent-blue': '#2563EB',
+        'accent-purple': '#8B5CF6',
+        'accent-green': '#10B981',
+        'accent-amber': '#F59E0B',
+        'accent-pink': '#EC4899',
+        'accent-cyan': '#06B6D4',
+        'accent-red': '#EF4444',
+        'accent-neutral': '#737373',
+        'light-background': '#F5F5F7',
+        'light-surface': '#FFFFFF',
+        'light-surface-secondary': '#F0F0F2',
+        'light-primary': '#171717',
+        'light-on-primary': '#FFFFFF',
+        'light-on-surface': '#171717',
+        'light-on-surface-muted': '#686868',
+        'light-border': '#E5E5E5',
+        'light-border-subtle': '#EBEBED',
+        'light-success': '#0B7C57',
+        'light-warning': '#935E06',
+        'light-error': '#D83D3D',
+        'light-info': '#2563EB',
+        'dark-background': '#000000',
+        'dark-surface': '#101010',
+        'dark-surface-secondary': '#181818',
+        'dark-soft-background': '#18181B',
+        'dark-soft-surface': '#242427',
+        'dark-soft-surface-secondary': '#27272A',
+        'dark-soft-border': '#3F3F46',
+        'dark-primary': '#FFFFFF',
+        'dark-on-primary': '#101010',
+        'dark-on-surface': '#FFFFFF',
+        'dark-on-surface-muted': '#A3A3A3',
+        'dark-soft-on-surface': '#FAFAFA',
+        'dark-soft-on-surface-muted': '#A1A1AA',
+        'dark-border': '#262626',
+        'dark-success': '#10B981',
+        'dark-warning': '#F59E0B',
+        'dark-error': '#EF4444',
+        'dark-info': '#3E75ED',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        'dock': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'unit-1': '4px',
+        'unit-2': '8px',
+        'unit-3': '12px',
+        'unit-4': '16px',
+        'unit-5': '20px',
+        'unit-6': '24px',
+        'unit-8': '32px',
+        'unit-10': '40px',
+        'unit-12': '48px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['26px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.15px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+        'progress-fill': '300ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+        'progress-fill': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'progress-fill': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Manrope:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-dark-soft-background text-dark-soft-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex w-full" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Primary Navigation Rail (68px) -->
+    <aside aria-label="Primary Navigation" class="w-[68px] shrink-0 bg-dark-soft-surface border-r border-dark-soft-border flex flex-col items-center justify-between py-unit-4 min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col items-center gap-unit-6 w-full">
+        <a href="#home" aria-label="M360 Home" class="w-unit-10 h-unit-10 rounded bg-dark-primary text-dark-on-primary flex items-center justify-center font-display text-label-lg">
+          <span data-design-text-token="label-lg">M3</span>
+        </a>
+        <nav class="flex flex-col items-center gap-unit-2 w-full px-unit-2">
+          <a href="#home" title="Home" class="w-unit-10 h-unit-10 rounded text-dark-soft-on-surface-muted hover:bg-dark-soft-surface-secondary hover:text-dark-soft-on-surface flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+          </a>
+          <a href="#planner" title="Daily Planner" class="w-unit-10 h-unit-10 rounded text-dark-soft-on-surface-muted hover:bg-dark-soft-surface-secondary hover:text-dark-soft-on-surface flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">calendar_today</span>
+          </a>
+          <a href="#modules" aria-current="page" title="All 19 Modules" class="w-unit-10 h-unit-10 rounded bg-dark-primary text-dark-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">grid_view</span>
+          </a>
+          <a href="#ai" title="AI Assistant" class="w-unit-10 h-unit-10 rounded text-dark-soft-on-surface-muted hover:bg-dark-soft-surface-secondary hover:text-dark-soft-on-surface flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">auto_awesome</span>
+          </a>
+          <a href="#search" title="Universal Search" class="w-unit-10 h-unit-10 rounded text-dark-soft-on-surface-muted hover:bg-dark-soft-surface-secondary hover:text-dark-soft-on-surface flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">search</span>
+          </a>
+        </nav>
+      </div>
+      <div class="flex flex-col items-center gap-unit-2 w-full px-unit-2">
+        <a href="#settings" title="Settings" class="w-unit-10 h-unit-10 rounded text-dark-soft-on-surface-muted hover:bg-dark-soft-surface-secondary hover:text-dark-soft-on-surface flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+        </a>
+        <button type="button" aria-label="Madhavan Profile" class="w-unit-10 h-unit-10 rounded-full bg-dark-soft-surface-secondary border border-dark-soft-border text-dark-soft-on-surface font-display text-label-lg flex items-center justify-center">
+          <span data-design-text-token="label-lg">M</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="h-[56px] bg-dark-soft-surface border-b border-dark-soft-border px-unit-6 flex items-center justify-between gap-unit-4">
+        <div class="flex items-center gap-unit-3 flex-1 max-w-md">
+          <div class="relative flex items-center w-full">
+            <span class="material-symbols-outlined text-[18px] text-dark-soft-on-surface-muted absolute left-unit-3 pointer-events-none" aria-hidden="true">search</span>
+            <input type="search" placeholder="Filter 19 modules by name or category..." aria-label="Filter modules" class="w-full h-[36px] pl-unit-10 pr-unit-3 rounded bg-dark-soft-surface-secondary border border-dark-soft-border text-body-md text-dark-soft-on-surface placeholder:text-dark-soft-on-surface-muted focus:border-dark-primary">
+          </div>
+        </div>
+        <div class="flex items-center gap-unit-3">
+          <span class="hidden sm:inline-flex px-unit-3 py-unit-1 rounded-sm bg-dark-soft-surface-secondary border border-dark-soft-border font-label text-label-sm text-dark-soft-on-surface-muted" data-design-text-token="label-sm">Soft Dark Mode</span>
+          <button type="button" class="inline-flex items-center gap-unit-2 h-[36px] px-unit-4 rounded bg-dark-primary text-dark-on-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            <span data-design-text-token="label-lg">Quick Capture</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="flex-1 p-unit-6 flex flex-col gap-unit-8 max-w-[1440px] w-full mx-auto">
+        <section class="flex flex-wrap items-end justify-between gap-unit-4">
+          <div>
+            <span class="font-mono text-mono-sm text-dark-soft-on-surface-muted uppercase tracking-wider" data-design-text-token="mono-sm">M360 Architecture · 19 Modules</span>
+            <h1 class="font-display text-display-lg text-dark-soft-on-surface" data-design-text-token="display-lg">Life Operating System Directory</h1>
+          </div>
+          <span class="font-mono text-mono-sm text-dark-soft-on-surface-muted" data-design-text-token="mono-sm">5 Categories · AI Privacy Enforced</span>
+        </section>
+
+        <!-- Category A: Business & Professional (4) -->
+        <section class="flex flex-col gap-unit-3">
+          <h2 class="font-headline text-headline-md text-dark-soft-on-surface" data-design-text-token="headline-md">Category A — Business &amp; Professional</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-unit-4">
+            <a href="#zentro" class="bg-dark-soft-surface border border-dark-soft-border rounded-lg p-unit-4 flex flex-col justify-between gap-unit-3 hover:border-dark-primary">
+              <div class="flex items-center justify-between">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">hub</span>
+                <span class="font-mono text-mono-sm text-dark-soft-on-surface-muted" data-design-text-token="mono-sm">AI L2</span>
+              </div>
+              <div>
+                <h3 class="font-headline text-headline-sm text-dark-soft-on-surface" data-design-text-token="headline-sm">ZENTRO Networks</h3>
+                <p class="font-body text-body-md text-dark-soft-on-surface-muted" data-design-text-token="body-md">Projects, CRM, sales, business finance &amp; strategy.</p>
+              </div>
+            </a>
+            <a href="#placement" class="bg-dark-soft-surface border border-dark-soft-border rounded-lg p-unit-4 flex flex-col justify-between gap-unit-3 hover:border-dark-primary">
+              <div class="flex items-center justify-between">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">code</span>
+                <span class="font-mono text-mono-sm text-dark-soft-on-surface-muted" data-design-text-token="mono-sm">AI L3</span>
+              </div>
+              <div>
+                <h3 class="font-headline text-headline-sm text-dark-soft-on-surface" data-design-text-token="headline-sm">Placement &amp; Career</h3>
+                <p class="font-body text-body-md text-dark-soft-on-surface-muted" data-design-text-token="body-md">DSA roadmap, coding tracker, mocks &amp; applications.</p>
+              </div>
+            </a>
+            <a href="#tuition" class="bg-dark-soft-surface border border-dark-soft-border rounded-lg p-unit-4 flex flex-col justify-between gap-unit-3 hover:border-dark-primary">
+              <div class="flex items-center justify-between">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">school</span>
+                <span class="font-mono text-mono-sm text-dark-soft-on-surface-muted" data-design-text-token="mono-sm">AI L1</span>
+              </div>
+              <div>
+                <h3 class="font-headline text-headline-sm text-dark-soft-on-surface" data-design-text-token="headline-sm">RM Tuition Center</h3>
+                <p class="font-body text-body-md text-dark-soft-on-surface-muted" data-design-text-token="body-md">Batches, attendance, question bank, tests &amp; fees.</p>
+              </div>
+            </a>
+            <a href="#eduspark" class="bg-dark-soft-surface border border-dark-soft-border rounded-lg p-unit-4 flex flex-col justify-between gap-unit-3 hover:border-dark-primary">
+              <div class="flex items-center justify-between">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">rocket_launch</span>
+                <span class="font-mono text-mono-sm text-dark-soft-on-surface-muted" data-design-text-token="mono-sm">AI L2</span>
+              </div>
+              <div>
+                <h3 class="font-headline text-headline-sm text-dark-soft-on-surface" data-design-text-token="headline-sm">EduSpark</h3>
+                <p class="font-body text-body-md text-dark-soft-on-surface-muted" data-design-text-token="body-md">Mentorship, workshops, outreach &amp; impact analytics.</p>
+              </div>
+            </a>
+          </div>
+        </section>
+
+        <!-- Category B: Education & Personal Growth (5) -->
+        <section class="flex flex-col gap-unit-3">
+          <h2 class="font-headline text-headline-md text-dark-soft-on-surface" data-design-text-token="headline-md">Category B — Education &amp; Personal Growth</h2>
+          <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-unit-4">
+            <a href="#college" class="bg-dark-soft-surface border border-dark-soft-border rounded-lg p-unit-4 flex flex-col gap-unit-2 hover:border-dark-primary">
+              <div class="flex items-center justify-between"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu_book</span><span class="font-mono text-mono-sm text-dark-soft-on-surface-muted">AI L2</span></div>
+              <h3 class="font-headline text-headline-sm text-dark-soft-on-surface">College &amp; Academics</h3>
+              <p class="font-label text-label-sm text-dark-soft-on-surface-muted">Semesters, CGPA, OD &amp; labs.</p>
+            </a>
+            <a href="#personal-dev" class="bg-dark-soft-surface border border-dark-soft-border rounded-lg p-unit-4 flex flex-col gap-unit-2 hover:border-dark-primary">
+              <div class="flex items-center justify-between"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">psychology</span><span class="font-mono text-mono-sm text-dark-soft-on-surface-muted">AI L2</span></div>
+              <h3 class="font-headline text-headline-sm text-dark-soft-on-surface">Personal Development</h3>
+              <p class="font-label text-label-sm text-dark-soft-on-surface-muted">Leadership, reading &amp; mindset.</p>
+            </a>
+            <a href="#english" class="bg-dark-soft-surface border border-dark-soft-border rounded-lg p-unit-4 flex flex-col gap-unit-2 hover:border-dark-primary">
+              <div class="flex items-center justify-between"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">record_voice_over</span><span class="font-mono text-mono-sm text-dark-soft-on-surface-muted">AI L3</span></div>
+              <h3 class="font-headline text-headline-sm text-dark-soft-on-surface">English &amp; Speaking</h3>
+              <p class="font-label text-label-sm text-dark-soft-on-surface-muted">Speaking studio &amp; business English.</p>
+            </a>
+            <a href="#knowledge" class="bg-dark-soft-surface border border-dark-soft-border rounded-lg p-unit-4 flex flex-col gap-unit-2 hover:border-dark-primary">
+              <div class="flex items-center justify-between"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">library_books</span><span class="font-mono text-mono-sm text-dark-soft-on-surface-muted">AI L2</span></div>
+              <h3 class="font-headline text-headline-sm text-dark-soft-on-surface">Knowledge Hub</h3>
+              <p class="font-label text-label-sm text-dark-soft-on-surface-muted">Notes, flashcards &amp; graph.</p>
+            </a>
+            <a href="#achievements" class="bg-dark-soft-surface border border-dark-soft-border rounded-lg p-unit-4 flex flex-col gap-unit-2 hover:border-dark-primary">
+              <div class="flex items-center justify-between"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">workspace_premium</span><span class="font-mono text-mono-sm text-dark-soft-on-surface-muted">AI L2</span></div>
+              <h3 class="font-headline text-headline-sm text-dark-soft-on-surface">Achievements</h3>
+              <p class="font-label text-label-sm text-dark-soft-on-surface-muted">Certificates &amp; milestone vault.</p>
+            </a>
+          </div>
+        </section>
+
+        <!-- Category C: Health & Personal Life (4) -->
+        <section class="flex flex-col gap-unit-3">
+          <h2 class="font-headline text-headline-md text-dark-soft-on-surface text-balance" data-design-text-token="headline-md">Category C — Health &amp; Personal Life</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-unit-4">
+            <a href="#health" class="bg-dark-soft-surface border border-dark-soft-border rounded-lg p-unit-4 flex flex-col gap-unit-2 hover:border-dark-primary">
+              <div class="flex items-center justify-between"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">fitness_center</span><span class="font-mono text-mono-sm text-dark-soft-on-surface-muted">AI L1</span></div>
+              <h3 class="font-headline text-headline-sm text-dark-soft-on-surface">Health &amp; Fitness</h3>
+              <p class="font-label text-label-sm text-dark-soft-on-surface-muted">Workouts, nutrition, sleep &amp; hydration.</p>
+            </a>
+            <a href="#finance" class="bg-dark-soft-surface border border-dark-soft-border rounded-lg p-unit-4 flex flex-col gap-unit-2 hover:border-dark-primary">
+              <div class="flex items-center justify-between"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">account_balance_wallet</span><span class="font-mono text-mono-sm text-dark-soft-on-surface-muted">AI L1</span></div>
+              <h3 class="font-headline text-headline-sm text-dark-soft-on-surface">Personal Finance</h3>
+              <p class="font-label text-label-sm text-dark-soft-on-surface-muted">Budgets, savings, assets &amp; EMI.</p>
+            </a>
+            <a href="#family" class="bg-dark-soft-surface border border-dark-soft-border rounded-lg p-unit-4 flex flex-col gap-unit-2 hover:border-dark-primary">
+              <div class="flex items-center justify-between"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">diversity_1</span><span class="font-mono text-mono-sm text-dark-soft-on-surface-muted">AI L1</span></div>
+              <h3 class="font-headline text-headline-sm text-dark-soft-on-surface">Family &amp; Relationships</h3>
+              <p class="font-label text-label-sm text-dark-soft-on-surface-muted">Occasions, outings &amp; protected time.</p>
+            </a>
+            <a href="#recreation" class="bg-dark-soft-surface border border-dark-soft-border rounded-lg p-unit-4 flex flex-col gap-unit-2 hover:border-dark-primary">
+              <div class="flex items-center justify-between"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">sports_esports</span><span class="font-mono text-mono-sm text-dark-soft-on-surface-muted">AI L2</span></div>
+              <h3 class="font-headline text-headline-sm text-dark-soft-on-surface">Entertainment &amp; Recreation</h3>
+              <p class="font-label text-label-sm text-dark-soft-on-surface-muted">Media, hobbies, travel &amp; relaxation.</p>
+            </a>
+          </div>
+        </section>
+
+        <!-- Category D & E: Productivity & Intelligence (6) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-unit-6">
+          <section class="lg:col-span-8 flex flex-col gap-unit-3">
+            <h2 class="font-headline text-headline-md text-dark-soft-on-surface" data-design-text-token="headline-md">Category D — Productivity &amp; Life Planning</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-unit-4">
+              <a href="#planner" class="bg-dark-soft-surface border border-dark-soft-border rounded-lg p-unit-4 flex flex-col gap-unit-2 hover:border-dark-primary">
+                <div class="flex items-center justify-between"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">calendar_today</span><span class="font-mono text-mono-sm text-dark-soft-on-surface-muted">AI L3</span></div>
+                <h3 class="font-headline text-headline-sm text-dark-soft-on-surface">Daily Planner &amp; Calendar</h3>
+                <p class="font-label text-label-sm text-dark-soft-on-surface-muted">15 Day Modes, Focus Studio &amp; workload.</p>
+              </a>
+              <a href="#goals" class="bg-dark-soft-surface border border-dark-soft-border rounded-lg p-unit-4 flex flex-col gap-unit-2 hover:border-dark-primary">
+                <div class="flex items-center justify-between"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">flag</span><span class="font-mono text-mono-sm text-dark-soft-on-surface-muted">AI L3</span></div>
+                <h3 class="font-headline text-headline-sm text-dark-soft-on-surface">Goals &amp; Vision Board</h3>
+                <p class="font-label text-label-sm text-dark-soft-on-surface-muted">Life vision, roadmaps &amp; milestones.</p>
+              </a>
+              <a href="#habits" class="bg-dark-soft-surface border border-dark-soft-border rounded-lg p-unit-4 flex flex-col gap-unit-2 hover:border-dark-primary">
+                <div class="flex items-center justify-between"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">check_circle</span><span class="font-mono text-mono-sm text-dark-soft-on-surface-muted">AI L3</span></div>
+                <h3 class="font-headline text-headline-sm text-dark-soft-on-surface">Habits &amp; Routine Tracker</h3>
+                <p class="font-label text-label-sm text-dark-soft-on-surface-muted">Daily check-ins &amp; consistency heatmaps.</p>
+              </a>
+              <a href="#journal" class="bg-dark-soft-surface border border-dark-soft-border rounded-lg p-unit-4 flex flex-col gap-unit-2 hover:border-dark-primary">
+                <div class="flex items-center justify-between"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">lock</span><span class="font-mono text-mono-sm text-dark-warning">AI L0 · Private</span></div>
+                <h3 class="font-headline text-headline-sm text-dark-soft-on-surface">Journal &amp; Self Reflection</h3>
+                <p class="font-label text-label-sm text-dark-soft-on-surface-muted">Private reflection, mood &amp; decision log.</p>
+              </a>
+            </div>
+          </section>
+
+          <section class="lg:col-span-4 flex flex-col gap-unit-3">
+            <h2 class="font-headline text-headline-md text-dark-soft-on-surface" data-design-text-token="headline-md">Category E — Intelligence</h2>
+            <div class="flex flex-col gap-unit-4">
+              <a href="#ai" class="bg-dark-soft-surface border border-dark-soft-border rounded-lg p-unit-4 flex flex-col gap-unit-2 hover:border-dark-primary">
+                <div class="flex items-center justify-between"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">auto_awesome</span><span class="font-mono text-mono-sm text-dark-soft-on-surface-muted">AI L2</span></div>
+                <h3 class="font-headline text-headline-sm text-dark-soft-on-surface">AI Personal Assistant</h3>
+                <p class="font-label text-label-sm text-dark-soft-on-surface-muted">Plan, analyse, decide &amp; automate.</p>
+              </a>
+              <a href="#analytics" class="bg-dark-soft-surface border border-dark-soft-border rounded-lg p-unit-4 flex flex-col gap-unit-2 hover:border-dark-primary">
+                <div class="flex items-center justify-between"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">insights</span><span class="font-mono text-mono-sm text-dark-soft-on-surface-muted">AI L2</span></div>
+                <h3 class="font-headline text-headline-sm text-dark-soft-on-surface">Life Analytics &amp; Performance</h3>
+                <p class="font-label text-label-sm text-dark-soft-on-surface-muted">Time intelligence &amp; life balance radar.</p>
+              </a>
+            </div>
+          </section>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+
+</body></html>

@@ -1,0 +1,308 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>M360 — Vision Board Gallery</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent-blue': '#2563EB',
+        'accent-purple': '#8B5CF6',
+        'accent-green': '#10B981',
+        'accent-amber': '#F59E0B',
+        'accent-pink': '#EC4899',
+        'accent-cyan': '#06B6D4',
+        'accent-red': '#EF4444',
+        'accent-neutral': '#737373',
+        'light-background': '#F5F5F7',
+        'light-surface': '#FFFFFF',
+        'light-surface-secondary': '#F0F0F2',
+        'light-primary': '#171717',
+        'light-on-primary': '#FFFFFF',
+        'light-on-surface': '#171717',
+        'light-on-surface-muted': '#686868',
+        'light-border': '#E5E5E5',
+        'light-border-subtle': '#EBEBED',
+        'light-success': '#0B7C57',
+        'light-warning': '#935E06',
+        'light-error': '#D83D3D',
+        'light-info': '#2563EB',
+        'dark-background': '#000000',
+        'dark-surface': '#101010',
+        'dark-surface-secondary': '#181818',
+        'dark-soft-background': '#18181B',
+        'dark-soft-surface': '#242427',
+        'dark-soft-surface-secondary': '#27272A',
+        'dark-soft-border': '#3F3F46',
+        'dark-primary': '#FFFFFF',
+        'dark-on-primary': '#101010',
+        'dark-on-surface': '#FFFFFF',
+        'dark-on-surface-muted': '#A3A3A3',
+        'dark-soft-on-surface': '#FAFAFA',
+        'dark-soft-on-surface-muted': '#A1A1AA',
+        'dark-border': '#262626',
+        'dark-success': '#10B981',
+        'dark-warning': '#F59E0B',
+        'dark-error': '#EF4444',
+        'dark-info': '#3E75ED',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        'dock': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'unit-1': '4px',
+        'unit-2': '8px',
+        'unit-3': '12px',
+        'unit-4': '16px',
+        'unit-5': '20px',
+        'unit-6': '24px',
+        'unit-8': '32px',
+        'unit-10': '40px',
+        'unit-12': '48px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['26px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.15px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+        'progress-fill': '300ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+        'progress-fill': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'progress-fill': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Manrope:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex w-full" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Primary Navigation Rail (68px) -->
+    <aside aria-label="Primary Navigation" class="w-[68px] shrink-0 bg-light-surface border-r border-light-border flex flex-col items-center justify-between py-unit-4 min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col items-center gap-unit-6 w-full">
+        <a href="#home" aria-label="M360 Home" class="w-unit-10 h-unit-10 rounded bg-light-primary text-light-on-primary flex items-center justify-center font-display text-label-lg">M3</a>
+        <nav class="flex flex-col items-center gap-unit-2 w-full px-unit-2">
+          <a href="#home" title="Home" class="w-unit-10 h-unit-10 rounded text-light-on-surface-muted hover:bg-light-surface-secondary flex items-center justify-center"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span></a>
+          <a href="#planner" title="Daily Planner" class="w-unit-10 h-unit-10 rounded text-light-on-surface-muted hover:bg-light-surface-secondary flex items-center justify-center"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">calendar_today</span></a>
+          <a href="#modules" aria-current="page" title="Goals &amp; Vision" class="w-unit-10 h-unit-10 rounded bg-light-primary text-light-on-primary flex items-center justify-center"><span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">grid_view</span></a>
+          <a href="#ai" title="AI Assistant" class="w-unit-10 h-unit-10 rounded text-light-on-surface-muted hover:bg-light-surface-secondary flex items-center justify-center"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">auto_awesome</span></a>
+        </nav>
+      </div>
+      <div class="flex flex-col items-center gap-unit-2 w-full px-unit-2">
+        <button type="button" aria-label="Madhavan Profile" class="w-unit-10 h-unit-10 rounded-full bg-light-surface-secondary border border-light-border text-light-on-surface font-display text-label-lg flex items-center justify-center">M</button>
+      </div>
+    </aside>
+
+    <!-- Secondary Sidebar (240px) -->
+    <aside aria-label="Goals &amp; Vision Navigation" class="hidden lg:flex w-[240px] shrink-0 bg-light-surface border-r border-light-border flex-col justify-between p-unit-4 min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-unit-5">
+        <div class="flex items-center gap-unit-2">
+          <span class="material-symbols-outlined text-[18px] text-light-on-surface" aria-hidden="true">flag</span>
+          <span class="font-headline text-headline-sm text-light-on-surface">Goals &amp; Vision</span>
+        </div>
+        <nav class="flex flex-col gap-unit-1">
+          <span class="px-unit-2 pb-unit-1 font-label text-label-sm text-light-on-surface-muted">Vision Boards</span>
+          <a href="#vb-gallery" aria-current="page" class="px-unit-3 py-unit-2 rounded bg-light-surface-secondary text-light-on-surface font-label text-label-lg">Vision Board Gallery</a>
+          <a href="#vb-studio" class="px-unit-3 py-unit-2 rounded text-light-on-surface-muted hover:bg-light-surface-secondary font-label text-label-lg">Vision Board Studio</a>
+          <a href="#vb-present" class="px-unit-3 py-unit-2 rounded text-light-on-surface-muted hover:bg-light-surface-secondary font-label text-label-lg">Presentation Mode</a>
+        </nav>
+        <nav class="flex flex-col gap-unit-1">
+          <span class="px-unit-2 pb-unit-1 font-label text-label-sm text-light-on-surface-muted">Roadmaps &amp; Execution</span>
+          <a href="#roadmap" class="px-unit-3 py-unit-2 rounded text-light-on-surface-muted hover:bg-light-surface-secondary font-label text-label-lg">Goal Roadmap Studio</a>
+          <a href="#milestones" class="px-unit-3 py-unit-2 rounded text-light-on-surface-muted hover:bg-light-surface-secondary font-label text-label-lg">Milestones Centre</a>
+          <a href="#action-plan" class="px-unit-3 py-unit-2 rounded text-light-on-surface-muted hover:bg-light-surface-secondary font-label text-label-lg">Action Plan Studio</a>
+        </nav>
+      </div>
+      <div class="pt-unit-4 border-t border-light-border-subtle flex items-center justify-between">
+        <span class="font-label text-label-sm text-light-on-surface-muted">Privacy</span>
+        <span class="font-mono text-mono-sm text-light-on-surface">Private Only</span>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="h-[56px] bg-light-surface border-b border-light-border px-unit-6 flex items-center justify-between gap-unit-4">
+        <nav aria-label="Breadcrumb" class="flex items-center gap-unit-2 font-label text-label-sm text-light-on-surface-muted min-w-0">
+          <span class="hidden sm:inline">M360</span>
+          <span class="hidden sm:inline" aria-hidden="true">/</span>
+          <span class="hidden sm:inline">Goals &amp; Vision Board</span>
+          <span class="hidden sm:inline" aria-hidden="true">/</span>
+          <span class="text-light-on-surface whitespace-nowrap">Vision Board Gallery</span>
+        </nav>
+        <div class="flex items-center gap-unit-2 shrink-0">
+          <div class="inline-flex rounded bg-light-surface border border-light-border p-unit-1">
+            <button type="button" class="px-unit-2 py-unit-1 rounded bg-light-primary text-light-on-primary font-label text-label-sm">Grid</button>
+            <button type="button" class="px-unit-2 py-unit-1 rounded text-light-on-surface-muted font-label text-label-sm">List</button>
+          </div>
+          <button type="button" class="inline-flex items-center gap-unit-2 min-h-[36px] px-unit-4 py-unit-1 rounded bg-light-primary text-light-on-primary font-label text-label-lg shrink-0 whitespace-nowrap">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            <span>Create Vision Board</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="flex-1 p-unit-6 flex flex-col gap-unit-6 max-w-[1440px] w-full mx-auto">
+        <!-- Search & Category Filters -->
+        <section class="bg-light-surface border border-light-border rounded-lg p-unit-4 flex flex-col gap-unit-3">
+          <div class="flex flex-wrap items-center justify-between gap-unit-3">
+            <input type="search" aria-label="Search vision boards" placeholder="Search boards by title, category, or linked goal..." class="flex-1 min-w-[240px] rounded bg-light-surface border border-light-border px-unit-3 py-unit-2 font-body text-body-md text-light-on-surface">
+            <div class="flex flex-wrap items-center gap-unit-2">
+              <select aria-label="Filter by Category" class="rounded bg-light-surface border border-light-border px-unit-3 py-unit-2 font-label text-label-sm text-light-on-surface">
+                <option>All Categories (11)</option>
+                <option>Personal Life</option>
+                <option>Annual (2026 / 2027)</option>
+                <option>Long-Term (3–10 Yr)</option>
+                <option>Business (ZENTRO)</option>
+                <option>Career (SWE)</option>
+                <option>Health &amp; Fitness</option>
+                <option>Financial (Private)</option>
+                <option>Personal Development</option>
+              </select>
+              <button type="button" class="min-h-[36px] px-unit-3 rounded bg-light-surface border border-light-border font-label text-label-sm text-light-on-surface">Favourites Only (3)</button>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-unit-2">
+            <span class="px-unit-3 py-unit-1 rounded bg-light-surface-secondary border border-light-border font-label text-label-sm text-light-on-surface">All Boards (11)</span>
+            <span class="px-unit-3 py-unit-1 rounded bg-light-surface border border-light-border font-label text-label-sm text-light-on-surface-muted">Personal Life</span>
+            <span class="px-unit-3 py-unit-1 rounded bg-light-surface border border-light-border font-label text-label-sm text-light-on-surface-muted">Business</span>
+            <span class="px-unit-3 py-unit-1 rounded bg-light-surface border border-light-border font-label text-label-sm text-light-on-surface-muted">Career</span>
+            <span class="px-unit-3 py-unit-1 rounded bg-light-surface border border-light-border font-label text-label-sm text-light-on-surface-muted">Health &amp; Fitness</span>
+            <span class="px-unit-3 py-unit-1 rounded bg-light-surface border border-light-border font-label text-label-sm text-light-on-surface-muted">Financial</span>
+            <span class="px-unit-3 py-unit-1 rounded bg-light-surface border border-light-border font-label text-label-sm text-light-on-surface-muted">Custom</span>
+          </div>
+        </section>
+
+        <!-- Vision Boards Grid -->
+        <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-unit-4 items-stretch">
+          <!-- Board 1 -->
+          <article class="bg-light-surface border border-light-border rounded-lg overflow-hidden flex flex-col justify-between">
+            <div class="h-32 bg-light-surface-secondary border-b border-light-border p-unit-4 flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <span class="px-unit-2 py-unit-1 rounded-sm bg-light-surface border border-light-border font-mono text-mono-sm text-light-on-surface">Personal Life · Fav</span>
+                <span class="material-symbols-outlined text-[18px] text-light-on-surface" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+              </div>
+              <span class="font-mono text-mono-sm text-light-on-surface-muted">Updated 2h ago · Bento Layout</span>
+            </div>
+            <div class="p-unit-4 flex flex-col gap-unit-3">
+              <div>
+                <h2 class="font-headline text-headline-sm text-light-on-surface">2026–2030 North Star Architecture</h2>
+                <p class="font-label text-label-sm text-light-on-surface-muted">Long-term personal, engineering, and teaching vision.</p>
+              </div>
+              <div class="flex items-center justify-between font-mono text-mono-sm text-light-on-surface-muted">
+                <span class="tabular-nums">12 Linked Goals</span>
+                <span class="text-light-success tabular-nums">68% Progress</span>
+              </div>
+              <div class="flex items-center justify-between pt-unit-2 border-t border-light-border-subtle gap-unit-2">
+                <a href="#vb-studio" class="flex-1 text-center py-unit-1 rounded bg-light-primary text-light-on-primary font-label text-label-sm">Open Studio</a>
+                <button type="button" class="px-unit-2 py-unit-1 rounded bg-light-surface border border-light-border font-label text-label-sm text-light-on-surface">Duplicate</button>
+                <button type="button" aria-label="Archive or delete" class="px-unit-2 py-unit-1 rounded bg-light-surface border border-light-border font-label text-label-sm text-light-on-surface-muted">More</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Board 2 -->
+          <article class="bg-light-surface border border-light-border rounded-lg overflow-hidden flex flex-col justify-between">
+            <div class="h-32 bg-light-surface-secondary border-b border-light-border p-unit-4 flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <span class="px-unit-2 py-unit-1 rounded-sm bg-light-surface border border-light-border font-mono text-mono-sm text-light-on-surface">Business · ZENTRO</span>
+                <span class="material-symbols-outlined text-[18px] text-light-on-surface" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+              </div>
+              <span class="font-mono text-mono-sm text-light-on-surface-muted">Updated Dec 12 · Moodboard</span>
+            </div>
+            <div class="p-unit-4 flex flex-col gap-unit-3">
+              <div>
+                <h2 class="font-headline text-headline-sm text-light-on-surface">ZENTRO Networks Studio &amp; Product</h2>
+                <p class="font-label text-label-sm text-light-on-surface-muted">Client delivery standards, architecture aesthetic, and ARR milestones.</p>
+              </div>
+              <div class="flex items-center justify-between font-mono text-mono-sm text-light-on-surface-muted">
+                <span class="tabular-nums">4 Linked Goals</span>
+                <span class="text-light-warning tabular-nums">65% Progress</span>
+              </div>
+              <div class="flex items-center justify-between pt-unit-2 border-t border-light-border-subtle gap-unit-2">
+                <a href="#vb-studio" class="flex-1 text-center py-unit-1 rounded bg-light-primary text-light-on-primary font-label text-label-sm">Open Studio</a>
+                <button type="button" class="px-unit-2 py-unit-1 rounded bg-light-surface border border-light-border font-label text-label-sm text-light-on-surface">Duplicate</button>
+                <button type="button" aria-label="Archive or delete" class="px-unit-2 py-unit-1 rounded bg-light-surface border border-light-border font-label text-label-sm text-light-on-surface-muted">More</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Board 3 -->
+          <article class="bg-light-surface border border-light-border rounded-lg overflow-hidden flex flex-col justify-between">
+            <div class="h-32 bg-light-surface-secondary border-b border-light-border p-unit-4 flex flex-col justify-between">
+              <div class="flex items-center justify-between">
+                <span class="px-unit-2 py-unit-1 rounded-sm bg-light-surface border border-light-border font-mono text-mono-sm text-light-on-surface">Career · Placement</span>
+                <span class="material-symbols-outlined text-[18px] text-light-on-surface-muted" aria-hidden="true">star_border</span>
+              </div>
+              <span class="font-mono text-mono-sm text-light-on-surface-muted">Updated Dec 10 · Timeline</span>
+            </div>
+            <div class="p-unit-4 flex flex-col gap-unit-3">
+              <div>
+                <h2 class="font-headline text-headline-sm text-light-on-surface">Tier-1 SWE Engineering Target</h2>
+                <p class="font-label text-label-sm text-light-on-surface-muted">System design, 300 DSA mastery, and technical mock milestones.</p>
+              </div>
+              <div class="flex items-center justify-between font-mono text-mono-sm text-light-on-surface-muted">
+                <span class="tabular-nums">4 Linked Goals</span>
+                <span class="text-light-success tabular-nums">71% Progress</span>
+              </div>
+              <div class="flex items-center justify-between pt-unit-2 border-t border-light-border-subtle gap-unit-2">
+                <a href="#vb-studio" class="flex-1 text-center py-unit-1 rounded bg-light-primary text-light-on-primary font-label text-label-sm">Open Studio</a>
+                <button type="button" class="px-unit-2 py-unit-1 rounded bg-light-surface border border-light-border font-label text-label-sm text-light-on-surface">Duplicate</button>
+                <button type="button" aria-label="Archive or delete" class="px-unit-2 py-unit-1 rounded bg-light-surface border border-light-border font-label text-label-sm text-light-on-surface-muted">More</button>
+              </div>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+
+
+</body></html>

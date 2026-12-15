@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="14" fill="#101010"/>
+  <!-- 360° Precision Orbital Ring with architectural aperture -->
+  <path d="M32 10 A22 22 0 1 1 13.4 20.3" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round"/>
+  <circle cx="17.5" cy="15.5" r="2.2" fill="#FFFFFF"/>
+  <!-- Geometric M Monogram -->
+  <path d="M20 43V23L32 34L44 23V43" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="32" cy="43" r="1.8" fill="#FFFFFF" opacity="0.75"/>
+</svg>

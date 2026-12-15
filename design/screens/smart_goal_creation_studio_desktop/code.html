@@ -1,0 +1,281 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>M360 — SMART Goal Creation Studio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent-blue': '#2563EB',
+        'accent-purple': '#8B5CF6',
+        'accent-green': '#10B981',
+        'accent-amber': '#F59E0B',
+        'accent-pink': '#EC4899',
+        'accent-cyan': '#06B6D4',
+        'accent-red': '#EF4444',
+        'accent-neutral': '#737373',
+        'light-background': '#F5F5F7',
+        'light-surface': '#FFFFFF',
+        'light-surface-secondary': '#F0F0F2',
+        'light-primary': '#171717',
+        'light-on-primary': '#FFFFFF',
+        'light-on-surface': '#171717',
+        'light-on-surface-muted': '#686868',
+        'light-border': '#E5E5E5',
+        'light-border-subtle': '#EBEBED',
+        'light-success': '#0B7C57',
+        'light-warning': '#935E06',
+        'light-error': '#D83D3D',
+        'light-info': '#2563EB',
+        'dark-background': '#000000',
+        'dark-surface': '#101010',
+        'dark-surface-secondary': '#181818',
+        'dark-soft-background': '#18181B',
+        'dark-soft-surface': '#242427',
+        'dark-soft-surface-secondary': '#27272A',
+        'dark-soft-border': '#3F3F46',
+        'dark-primary': '#FFFFFF',
+        'dark-on-primary': '#101010',
+        'dark-on-surface': '#FFFFFF',
+        'dark-on-surface-muted': '#A3A3A3',
+        'dark-soft-on-surface': '#FAFAFA',
+        'dark-soft-on-surface-muted': '#A1A1AA',
+        'dark-border': '#262626',
+        'dark-success': '#10B981',
+        'dark-warning': '#F59E0B',
+        'dark-error': '#EF4444',
+        'dark-info': '#3E75ED',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        'dock': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'unit-1': '4px',
+        'unit-2': '8px',
+        'unit-3': '12px',
+        'unit-4': '16px',
+        'unit-5': '20px',
+        'unit-6': '24px',
+        'unit-8': '32px',
+        'unit-10': '40px',
+        'unit-12': '48px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['26px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.15px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+        'progress-fill': '300ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+        'progress-fill': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'progress-fill': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Manrope:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col w-full" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Task Flow Header (Back button + Title + Save Draft) -->
+    <header class="h-[56px] bg-light-surface border-b border-light-border px-unit-6 flex items-center justify-between gap-unit-4">
+      <div class="flex items-center gap-unit-3">
+        <a href="#directory" aria-label="Back to Goal Directory" class="w-unit-9 h-unit-9 rounded border border-light-border bg-light-surface hover:bg-light-surface-secondary flex items-center justify-center text-light-on-surface">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+        </a>
+        <div class="flex items-center gap-unit-2">
+          <span class="font-headline text-headline-sm text-light-on-surface">SMART Goal Creation Studio</span>
+          <span class="hidden sm:inline font-mono text-mono-sm text-light-on-surface-muted">· 6-Step Builder</span>
+        </div>
+      </div>
+      <div class="flex items-center gap-unit-2">
+        <button type="button" class="min-h-[36px] px-unit-3 rounded bg-light-surface border border-light-border font-label text-label-sm text-light-on-surface">Save as Draft</button>
+        <button type="button" class="min-h-[36px] px-unit-4 rounded bg-light-primary text-light-on-primary font-label text-label-lg">Create &amp; Schedule</button>
+      </div>
+    </header>
+
+    <main class="flex-1 p-unit-6 max-w-[1160px] w-full mx-auto flex flex-col gap-unit-6">
+      <!-- 6-Step Progress Rail -->
+      <nav aria-label="Creation Steps" class="bg-light-surface border border-light-border rounded-lg p-unit-4 overflow-x-auto">
+        <ol class="grid grid-cols-6 min-w-[780px] gap-unit-2">
+          <li class="p-unit-2 rounded bg-light-surface-secondary border border-light-border flex flex-col gap-unit-1">
+            <span class="font-mono text-mono-sm text-light-success tabular-nums">Step 1</span>
+            <span class="font-label text-label-sm text-light-on-surface">Identity</span>
+          </li>
+          <li class="p-unit-2 rounded bg-light-surface-secondary border border-light-border flex flex-col gap-unit-1">
+            <span class="font-mono text-mono-sm text-light-success tabular-nums">Step 2</span>
+            <span class="font-label text-label-sm text-light-on-surface">SMART Definition</span>
+          </li>
+          <li class="p-unit-2 rounded bg-light-surface-secondary border border-light-border flex flex-col gap-unit-1">
+            <span class="font-mono text-mono-sm text-light-success tabular-nums">Step 3</span>
+            <span class="font-label text-label-sm text-light-on-surface">Measurement</span>
+          </li>
+          <li class="p-unit-2 rounded bg-light-surface-secondary border border-light-border flex flex-col gap-unit-1">
+            <span class="font-mono text-mono-sm text-light-success tabular-nums">Step 4</span>
+            <span class="font-label text-label-sm text-light-on-surface">Timeline &amp; Risk</span>
+          </li>
+          <li class="p-unit-2 rounded bg-light-surface-secondary border border-light-border flex flex-col gap-unit-1">
+            <span class="font-mono text-mono-sm text-light-success tabular-nums">Step 5</span>
+            <span class="font-label text-label-sm text-light-on-surface">Action Planning</span>
+          </li>
+          <li class="p-unit-2 rounded bg-light-primary text-light-on-primary flex flex-col gap-unit-1">
+            <span class="font-mono text-mono-sm tabular-nums">Step 6</span>
+            <span class="font-label text-label-sm">Review &amp; Confirm</span>
+          </li>
+        </ol>
+      </nav>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-unit-5 items-start">
+        <!-- Left 7 cols: Step 6 Review + Summary of Steps 1-5 -->
+        <section class="lg:col-span-7 flex flex-col gap-unit-4">
+          <article class="bg-light-surface border border-light-border rounded-lg p-unit-5 flex flex-col gap-unit-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <span class="font-mono text-mono-sm text-light-on-surface-muted uppercase">Step 6 · Final Review</span>
+                <h1 class="font-headline text-headline-md text-light-on-surface">System Design Mastery &amp; 12 Mock Interviews</h1>
+              </div>
+              <span class="px-unit-2 py-unit-1 rounded bg-light-surface border border-light-border font-mono text-mono-sm text-light-on-surface">P1 · Placement Prep</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-unit-3 pt-unit-2 border-t border-light-border-subtle">
+              <div class="flex flex-col gap-unit-1">
+                <span class="font-label text-label-sm text-light-on-surface-muted">Measurement Config</span>
+                <span class="font-mono text-mono-sm text-light-on-surface tabular-nums">0 → 12 Mock Interviews (Milestone + Manual)</span>
+              </div>
+              <div class="flex flex-col gap-unit-1">
+                <span class="font-label text-label-sm text-light-on-surface-muted">Timeline &amp; Commitment</span>
+                <span class="font-mono text-mono-sm text-light-on-surface tabular-nums">Dec 15, 2026 – Feb 28, 2027 · 4h / week</span>
+              </div>
+            </div>
+
+            <!-- SMART Breakdown -->
+            <div class="flex flex-col gap-unit-2 pt-unit-2 border-t border-light-border-subtle">
+              <span class="font-headline text-headline-sm text-light-on-surface">SMART Criteria Summary</span>
+              <div class="grid grid-cols-1 gap-unit-2">
+                <div class="p-unit-3 rounded bg-light-surface-secondary flex items-start gap-unit-3">
+                  <span class="font-mono text-mono-sm text-light-on-surface font-medium w-6">S</span>
+                  <span class="font-body text-body-md text-light-on-surface-muted">Complete 12 full-length system design case studies &amp; peer mocks.</span>
+                </div>
+                <div class="p-unit-3 rounded bg-light-surface-secondary flex items-start gap-unit-3">
+                  <span class="font-mono text-mono-sm text-light-on-surface font-medium w-6">M</span>
+                  <span class="font-body text-body-md text-light-on-surface-muted">Quantitative count: 12 verified mock scorecards + architecture notes.</span>
+                </div>
+                <div class="p-unit-3 rounded bg-light-surface-secondary flex items-start gap-unit-3">
+                  <span class="font-mono text-mono-sm text-light-on-surface font-medium w-6">A</span>
+                  <span class="font-body text-body-md text-light-on-surface-muted">4h/week fits within dynamic capacity without cutting sleep or tuition.</span>
+                </div>
+                <div class="p-unit-3 rounded bg-light-surface-secondary flex items-start gap-unit-3">
+                  <span class="font-mono text-mono-sm text-light-on-surface font-medium w-6">R</span>
+                  <span class="font-body text-body-md text-light-on-surface-muted">Directly supports Q1 2027 Senior/SDE placement objective.</span>
+                </div>
+                <div class="p-unit-3 rounded bg-light-surface-secondary flex items-start gap-unit-3">
+                  <span class="font-mono text-mono-sm text-light-on-surface font-medium w-6">T</span>
+                  <span class="font-body text-body-md text-light-on-surface-muted">Target completion: February 28, 2027 (11 weeks).</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Action Plan Preview -->
+            <div class="flex flex-col gap-unit-2 pt-unit-2 border-t border-light-border-subtle">
+              <span class="font-headline text-headline-sm text-light-on-surface">Planned Milestones &amp; Linked Tasks</span>
+              <div class="flex flex-col gap-unit-2">
+                <div class="p-unit-3 rounded bg-light-surface border border-light-border flex items-center justify-between">
+                  <span class="font-label text-label-lg text-light-on-surface">M1: Rate Limiter &amp; Cache Architecture</span>
+                  <span class="font-mono text-mono-sm text-light-on-surface-muted tabular-nums">Dec 28 · 3 tasks</span>
+                </div>
+                <div class="p-unit-3 rounded bg-light-surface border border-light-border flex items-center justify-between">
+                  <span class="font-mono text-mono-sm text-light-on-surface">M2: Distributed Queue &amp; Sharding</span>
+                  <span class="font-mono text-mono-sm text-light-on-surface-muted tabular-nums">Jan 18 · 4 tasks</span>
+                </div>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- Right 5 cols: Workload Feasibility + AI Improvement Suggestions -->
+        <aside class="lg:col-span-5 flex flex-col gap-unit-4">
+          <article class="bg-light-surface border border-light-border rounded-lg p-unit-5 flex flex-col gap-unit-3">
+            <div class="flex items-center justify-between">
+              <h2 class="font-headline text-headline-sm text-light-on-surface">Workload Feasibility Check</h2>
+              <span class="font-mono text-mono-sm text-light-success">Feasible</span>
+            </div>
+            <p class="font-body text-body-md text-light-on-surface-muted">4h/week fits your non-college, non-tuition discretionary slots. Protected sleep (7.5h) and family dinner remain untouched.</p>
+            <div class="p-unit-3 rounded bg-light-surface-secondary flex items-center justify-between">
+              <span class="font-label text-label-sm text-light-on-surface-muted">Obstacles &amp; Risk</span>
+              <span class="font-mono text-mono-sm text-light-warning">Low · Jan Exam Week</span>
+            </div>
+          </article>
+
+          <article class="bg-light-surface border border-light-border rounded-lg p-unit-5 flex flex-col gap-unit-3">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-unit-2">
+                <span class="material-symbols-outlined text-[18px] text-light-on-surface" aria-hidden="true">auto_awesome</span>
+                <h2 class="font-headline text-headline-sm text-light-on-surface">AI Improvement Suggestion</h2>
+              </div>
+              <span class="font-mono text-mono-sm text-light-on-surface-muted">Optional</span>
+            </div>
+            <p class="font-body text-body-md text-light-on-surface-muted">Add a mid-point calibration milestone on Jan 20 to verify mock feedback before final 6 sessions.</p>
+            <div class="flex items-center gap-unit-2">
+              <button type="button" class="px-unit-3 py-unit-2 rounded bg-light-primary text-light-on-primary font-label text-label-sm">Approve &amp; Add Milestone</button>
+              <button type="button" class="px-unit-3 py-unit-2 rounded bg-light-surface border border-light-border font-label text-label-sm text-light-on-surface">Skip</button>
+            </div>
+          </article>
+
+          <div class="flex items-center gap-unit-2">
+            <button type="button" class="flex-1 min-h-[44px] rounded bg-light-surface border border-light-border font-label text-label-lg text-light-on-surface">Create Goal</button>
+            <button type="button" class="flex-1 min-h-[44px] rounded bg-light-primary text-light-on-primary font-label text-label-lg">Create &amp; Schedule</button>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+
+</body></html>

@@ -1,0 +1,3 @@
+# Export inspection
+
+Actual uploaded ZIP contains 535 HTML files and 3 Markdown files. All original file contents are preserved. No standalone component sticker sheets, tailwind.config.js, image assets, package.json or application source are present in this export. Tailwind configuration is embedded in at least the Command Centre HTML. The original audit describes a larger workspace, not necessarily the exported ZIP. Do not assume its legacy duplicate paths exist here. Reconcile reported module totals against the actual manifest before assigning routes. The manifest is a file inventory, not verified functional coverage or a visual audit.

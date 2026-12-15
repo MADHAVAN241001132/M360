@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="14" fill="#101010"/>
+  <!-- 3-Arc Dimensional 360° Ring -->
+  <path d="M32 10 A22 22 0 0 1 51.05 43" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round"/>
+  <path d="M47.5 47.5 A22 22 0 0 1 16.5 47.5" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" opacity="0.65"/>
+  <path d="M12.95 43 A22 22 0 0 1 27 10.6" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" opacity="0.85"/>
+  <!-- Bold Monoline M -->
+  <path d="M20.5 42V23.5L32 35L43.5 23.5V42" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="square" stroke-linejoin="miter"/>
+</svg>

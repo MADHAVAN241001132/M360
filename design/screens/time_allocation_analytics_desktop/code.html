@@ -1,0 +1,556 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>M360 — Time Allocation Analytics</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent-blue': '#2563EB',
+        'accent-purple': '#8B5CF6',
+        'accent-green': '#10B981',
+        'accent-amber': '#F59E0B',
+        'accent-pink': '#EC4899',
+        'accent-cyan': '#06B6D4',
+        'accent-red': '#EF4444',
+        'accent-neutral': '#737373',
+        'light-background': '#F5F5F7',
+        'light-surface': '#FFFFFF',
+        'light-surface-secondary': '#F0F0F2',
+        'light-primary': '#171717',
+        'light-on-primary': '#FFFFFF',
+        'light-on-surface': '#171717',
+        'light-on-surface-muted': '#686868',
+        'light-border': '#E5E5E5',
+        'light-border-subtle': '#EBEBED',
+        'light-success': '#0B7C57',
+        'light-warning': '#935E06',
+        'light-error': '#D83D3D',
+        'light-info': '#2563EB',
+        'dark-background': '#000000',
+        'dark-surface': '#101010',
+        'dark-surface-secondary': '#181818',
+        'dark-soft-background': '#18181B',
+        'dark-soft-surface': '#242427',
+        'dark-soft-surface-secondary': '#27272A',
+        'dark-soft-border': '#3F3F46',
+        'dark-primary': '#FFFFFF',
+        'dark-on-primary': '#101010',
+        'dark-on-surface': '#FFFFFF',
+        'dark-on-surface-muted': '#A3A3A3',
+        'dark-soft-on-surface': '#FAFAFA',
+        'dark-soft-on-surface-muted': '#A1A1AA',
+        'dark-border': '#262626',
+        'dark-success': '#10B981',
+        'dark-warning': '#F59E0B',
+        'dark-error': '#EF4444',
+        'dark-info': '#3E75ED',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        'dock': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'unit-1': '4px',
+        'unit-2': '8px',
+        'unit-3': '12px',
+        'unit-4': '16px',
+        'unit-5': '20px',
+        'unit-6': '24px',
+        'unit-8': '32px',
+        'unit-10': '40px',
+        'unit-12': '48px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['26px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.15px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+        'progress-fill': '300ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+        'progress-fill': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'progress-fill': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Manrope:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex w-full" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Primary Navigation Rail (68px) -->
+    <aside aria-label="Primary Navigation" class="w-[68px] shrink-0 bg-light-surface border-r border-light-border flex flex-col items-center justify-between py-unit-4 min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col items-center gap-unit-6 w-full">
+        <a href="#home" aria-label="M360 Home" class="w-unit-10 h-unit-10 rounded bg-light-primary text-light-on-primary flex items-center justify-center font-display text-label-lg">
+          <span data-design-text-token="label-lg">M3</span>
+        </a>
+        <nav class="flex flex-col items-center gap-unit-2 w-full px-unit-2">
+          <a href="#home" title="Home" class="w-unit-10 h-unit-10 rounded text-light-on-surface-muted hover:bg-light-surface-secondary hover:text-light-on-surface flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+          </a>
+          <a href="#planner" aria-current="page" title="Daily Planner" class="w-unit-10 h-unit-10 rounded bg-light-primary text-light-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">calendar_today</span>
+          </a>
+          <a href="#modules" title="All 19 Modules" class="w-unit-10 h-unit-10 rounded text-light-on-surface-muted hover:bg-light-surface-secondary hover:text-light-on-surface flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">grid_view</span>
+          </a>
+          <a href="#ai" title="AI Personal Assistant" class="w-unit-10 h-unit-10 rounded text-light-on-surface-muted hover:bg-light-surface-secondary hover:text-light-on-surface flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">auto_awesome</span>
+          </a>
+          <a href="#search" title="Universal Search" class="w-unit-10 h-unit-10 rounded text-light-on-surface-muted hover:bg-light-surface-secondary hover:text-light-on-surface flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">search</span>
+          </a>
+        </nav>
+      </div>
+      <div class="flex flex-col items-center gap-unit-2 w-full px-unit-2">
+        <a href="#notifications" title="Notifications" class="relative w-unit-10 h-unit-10 rounded text-light-on-surface-muted hover:bg-light-surface-secondary flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+          <span class="absolute top-2 right-2 w-unit-2 h-unit-2 rounded-full bg-accent-blue" aria-hidden="true"></span>
+        </a>
+        <a href="#settings" title="Settings" class="w-unit-10 h-unit-10 rounded text-light-on-surface-muted hover:bg-light-surface-secondary flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+        </a>
+        <button type="button" aria-label="Madhavan Profile" class="w-unit-10 h-unit-10 rounded-full bg-light-surface-secondary border border-light-border text-light-on-surface font-display text-label-lg flex items-center justify-center">
+          <span data-design-text-token="label-lg">M</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Planner Secondary Contextual Sidebar (240px) -->
+    <aside aria-label="Planner Navigation" class="hidden lg:flex w-[240px] shrink-0 bg-light-surface border-r border-light-border flex-col justify-between p-unit-4 min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-unit-5">
+        <div class="flex items-center justify-between gap-unit-2">
+          <div class="flex items-center gap-unit-2">
+            <span class="material-symbols-outlined text-[18px] text-light-on-surface" aria-hidden="true">calendar_today</span>
+            <span class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Daily Planner</span>
+          </div>
+          <button type="button" aria-label="Collapse sidebar" class="w-unit-8 h-unit-8 rounded text-light-on-surface-muted hover:bg-light-surface-secondary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">left_panel_close</span>
+          </button>
+        </div>
+
+        <nav class="flex flex-col gap-unit-1">
+          <span class="px-unit-2 pb-unit-1 font-label text-label-sm text-light-on-surface-muted">Schedule</span>
+          <a href="#overview" class="px-unit-3 py-unit-2 rounded text-light-on-surface-muted hover:bg-light-surface-secondary hover:text-light-on-surface font-label text-label-lg">Overview</a>
+          <a href="#today" class="px-unit-3 py-unit-2 rounded text-light-on-surface-muted hover:bg-light-surface-secondary hover:text-light-on-surface font-label text-label-lg">Today&#39;s Timeline</a>
+          <a href="#weekly" class="px-unit-3 py-unit-2 rounded text-light-on-surface-muted hover:bg-light-surface-secondary hover:text-light-on-surface font-label text-label-lg">Weekly Planner</a>
+          <a href="#monthly" class="px-unit-3 py-unit-2 rounded text-light-on-surface-muted hover:bg-light-surface-secondary hover:text-light-on-surface font-label text-label-lg">Monthly &amp; Yearly</a>
+        </nav>
+
+        <nav class="flex flex-col gap-unit-1">
+          <span class="px-unit-2 pb-unit-1 font-label text-label-sm text-light-on-surface-muted">Tasks &amp; Focus</span>
+          <a href="#tasks" class="flex items-center justify-between px-unit-3 py-unit-2 rounded text-light-on-surface-muted hover:bg-light-surface-secondary hover:text-light-on-surface font-label text-label-lg">
+            <span>Task Inbox &amp; Kanban</span>
+            <span class="font-mono text-mono-sm tabular-nums">12</span>
+          </a>
+          <a href="#focus" class="px-unit-3 py-unit-2 rounded text-light-on-surface-muted hover:bg-light-surface-secondary hover:text-light-on-surface font-label text-label-lg">Focus Studio</a>
+        </nav>
+
+        <nav class="flex flex-col gap-unit-1">
+          <span class="px-unit-2 pb-unit-1 font-label text-label-sm text-light-on-surface-muted">Intelligence &amp; Ops</span>
+          <a href="#time-analytics" aria-current="page" class="px-unit-3 py-unit-2 rounded bg-light-surface-secondary text-light-on-surface font-label text-label-lg">Time Allocation</a>
+          <a href="#prod-analytics" class="px-unit-3 py-unit-2 rounded text-light-on-surface-muted hover:bg-light-surface-secondary hover:text-light-on-surface font-label text-label-lg">Productivity &amp; Focus</a>
+          <a href="#reports" class="px-unit-3 py-unit-2 rounded text-light-on-surface-muted hover:bg-light-surface-secondary hover:text-light-on-surface font-label text-label-lg">Report Studio &amp; Export</a>
+          <a href="#integrations" class="px-unit-3 py-unit-2 rounded text-light-on-surface-muted hover:bg-light-surface-secondary hover:text-light-on-surface font-label text-label-lg">Calendar Integrations</a>
+          <a href="#preferences" class="px-unit-3 py-unit-2 rounded text-light-on-surface-muted hover:bg-light-surface-secondary hover:text-light-on-surface font-label text-label-lg">Reminders &amp; Settings</a>
+        </nav>
+      </div>
+
+      <div class="pt-unit-4 border-t border-light-border-subtle flex items-center justify-between">
+        <span class="font-label text-label-sm text-light-on-surface-muted">AI Access</span>
+        <span class="px-unit-2 py-unit-1 rounded-sm bg-light-surface-secondary border border-light-border font-mono text-mono-sm text-light-on-surface">Level 3</span>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="h-[56px] bg-light-surface border-b border-light-border px-unit-6 flex items-center justify-between gap-unit-4">
+        <nav aria-label="Breadcrumb" class="flex items-center gap-unit-2 font-label text-label-sm text-light-on-surface-muted">
+          <span class="hidden sm:inline">M360</span>
+          <span class="hidden sm:inline" aria-hidden="true">/</span>
+          <span class="hidden sm:inline">Daily Planner</span>
+          <span class="hidden sm:inline" aria-hidden="true">/</span>
+          <span class="text-light-on-surface whitespace-nowrap" data-design-text-token="label-sm">Time Allocation Analytics</span>
+        </nav>
+        <div class="flex items-center gap-unit-3">
+          <span class="hidden sm:inline-flex items-center gap-unit-2 px-unit-3 py-unit-1 rounded-sm bg-light-surface-secondary border border-light-border text-light-on-surface font-label text-label-sm">
+            <span class="w-1.5 h-1.5 rounded-full bg-accent-blue" aria-hidden="true"></span>
+            <span>College + Evening Tuition</span>
+          </span>
+          <button type="button" class="inline-flex items-center gap-unit-2 min-h-[36px] px-unit-4 py-unit-1 rounded bg-light-primary text-light-on-primary font-label text-label-lg shrink-0 whitespace-nowrap">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">ios_share</span>
+            <span>Export Time Report</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="flex-1 p-unit-6 flex flex-col gap-unit-6 max-w-[1440px] w-full mx-auto">
+        <!-- Title & Date Range Controls -->
+        <section class="flex flex-wrap items-end justify-between gap-unit-4">
+          <div>
+            <span class="font-mono text-mono-sm text-light-on-surface-muted uppercase tracking-wider">Dec 08 – Dec 14, 2026 · 168.0h Total Envelope</span>
+            <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Time Allocation Analytics</h1>
+          </div>
+          <div class="flex flex-wrap items-center gap-unit-2">
+            <div class="inline-flex rounded bg-light-surface border border-light-border p-unit-1 gap-unit-1">
+              <button type="button" class="px-unit-3 py-unit-1 rounded-sm text-light-on-surface-muted font-label text-label-sm">Daily</button>
+              <button type="button" class="px-unit-3 py-unit-1 rounded-sm bg-light-primary text-light-on-primary font-label text-label-sm">Weekly</button>
+              <button type="button" class="px-unit-3 py-unit-1 rounded-sm text-light-on-surface-muted font-label text-label-sm">Monthly</button>
+              <button type="button" class="px-unit-3 py-unit-1 rounded-sm text-light-on-surface-muted font-label text-label-sm">Quarterly</button>
+              <button type="button" class="px-unit-3 py-unit-1 rounded-sm text-light-on-surface-muted font-label text-label-sm">Yearly</button>
+              <button type="button" class="px-unit-3 py-unit-1 rounded-sm text-light-on-surface-muted font-label text-label-sm">Custom</button>
+            </div>
+            <button type="button" class="inline-flex items-center gap-unit-2 min-h-[36px] px-unit-3 rounded bg-light-surface border border-light-border text-light-on-surface font-label text-label-sm">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">filter_list</span>
+              <span>All 19 Modules</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Partial Data Notice -->
+        <section class="bg-light-surface border border-light-border rounded-lg p-unit-3 flex flex-wrap items-center justify-between gap-unit-3">
+          <div class="flex items-center gap-unit-3">
+            <span class="material-symbols-outlined text-[18px] text-light-warning" aria-hidden="true">info</span>
+            <p class="font-body text-body-md text-light-on-surface">
+              <strong class="font-medium">Partial telemetry notice:</strong> EduSpark logs for Dec 12–13 are pending manual sync and are shown as <span class="font-mono text-mono-sm">Unavailable</span> rather than 0.0h.
+            </p>
+          </div>
+          <button type="button" class="px-unit-3 py-unit-1 rounded bg-light-surface-secondary border border-light-border font-label text-label-sm text-light-on-surface shrink-0">Sync Now</button>
+        </section>
+
+        <!-- Top 4 KPI Bento Row -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-unit-4 items-stretch">
+          <article class="bg-light-surface border border-light-border rounded-lg p-unit-4 flex flex-col justify-between gap-unit-2">
+            <span class="font-label text-label-sm text-light-on-surface-muted">Planned vs Actual Work</span>
+            <span class="font-display text-headline-lg text-light-on-surface tabular-nums">44.2h <span class="font-body text-body-md text-light-on-surface-muted">/ 46.5h</span></span>
+            <span class="font-mono text-mono-sm text-light-success tabular-nums">95.1% schedule adherence</span>
+          </article>
+          <article class="bg-light-surface border border-light-border rounded-lg p-unit-4 flex flex-col justify-between gap-unit-2">
+            <span class="font-label text-label-sm text-light-on-surface-muted">Deep Work &amp; Focus</span>
+            <span class="font-display text-headline-lg text-light-on-surface tabular-nums">14.5h</span>
+            <span class="font-mono text-mono-sm text-light-on-surface-muted tabular-nums">+2.1h vs last week</span>
+          </article>
+          <article class="bg-light-surface border border-light-border rounded-lg p-unit-4 flex flex-col justify-between gap-unit-2">
+            <span class="font-label text-label-sm text-light-on-surface-muted">Protected Recovery &amp; Sleep</span>
+            <span class="font-display text-headline-lg text-light-on-surface tabular-nums">65.5h</span>
+            <span class="font-mono text-mono-sm text-light-success">Essential recovery · Not idle</span>
+          </article>
+          <article class="bg-light-surface border border-light-border rounded-lg p-unit-4 flex flex-col justify-between gap-unit-2">
+            <span class="font-label text-label-sm text-light-on-surface-muted">Estimation Accuracy</span>
+            <span class="font-display text-headline-lg text-light-on-surface tabular-nums">88.4%</span>
+            <span class="font-mono text-mono-sm text-light-warning">ZENTRO tasks +18m avg</span>
+          </article>
+        </section>
+
+        <!-- Category Breakdown (Productive vs Fixed vs Recovery vs Unallocated) + Trend Chart -->
+        <section class="grid grid-cols-1 xl:grid-cols-12 gap-unit-4 items-stretch">
+          <!-- Life Time Envelope Breakdown -->
+          <article class="xl:col-span-5 bg-light-surface border border-light-border rounded-lg p-unit-5 flex flex-col gap-unit-4">
+            <div class="flex items-center justify-between">
+              <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">168h Weekly Envelope</h2>
+              <span class="font-mono text-mono-sm text-light-on-surface-muted tabular-nums">100% Accounted</span>
+            </div>
+
+            <div class="w-full h-3 rounded-full bg-light-surface-secondary overflow-hidden flex">
+              <div class="bg-light-primary h-full" style="width: 19%" title="Productive Output 31.0h"></div>
+              <div class="bg-accent-blue h-full" style="width: 12%" title="Fixed Commitments 20.5h"></div>
+              <div class="bg-accent-green h-full" style="width: 39%" title="Protected Recovery 65.5h"></div>
+              <div class="bg-accent-amber h-full" style="width: 22%" title="Daily Living &amp; Routines 38.2h"></div>
+              <div class="bg-light-border h-full" style="width: 8%" title="Unallocated Buffer 12.8h"></div>
+            </div>
+
+            <div class="flex flex-col gap-unit-3">
+              <div class="flex items-center justify-between py-unit-2 border-b border-light-border-subtle">
+                <div class="flex items-center gap-unit-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-light-primary" aria-hidden="true"></span>
+                  <div>
+                    <span class="font-label text-label-lg text-light-on-surface block">Productive Output</span>
+                    <span class="font-label text-label-sm text-light-on-surface-muted">ZENTRO, Placement, RM Tuition, EduSpark, Dev</span>
+                  </div>
+                </div>
+                <span class="font-mono text-mono-md text-light-on-surface tabular-nums">31.0h</span>
+              </div>
+
+              <div class="flex items-center justify-between py-unit-2 border-b border-light-border-subtle">
+                <div class="flex items-center gap-unit-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-accent-blue" aria-hidden="true"></span>
+                  <div>
+                    <span class="font-label text-label-lg text-light-on-surface block">Fixed Commitments</span>
+                    <span class="font-label text-label-sm text-light-on-surface-muted">College &amp; Academics (16.0h), Commute (4.5h)</span>
+                  </div>
+                </div>
+                <span class="font-mono text-mono-md text-light-on-surface tabular-nums">20.5h</span>
+              </div>
+
+              <div class="flex items-center justify-between py-unit-2 border-b border-light-border-subtle">
+                <div class="flex items-center gap-unit-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-accent-green" aria-hidden="true"></span>
+                  <div>
+                    <span class="font-label text-label-lg text-light-on-surface block">Protected Recovery &amp; Rest</span>
+                    <span class="font-label text-label-sm text-light-success">Sleep (51.0h), Fitness (5.5h), Family (9.0h)</span>
+                  </div>
+                </div>
+                <span class="font-mono text-mono-md text-light-on-surface tabular-nums">65.5h</span>
+              </div>
+
+              <div class="flex items-center justify-between py-unit-2 border-b border-light-border-subtle">
+                <div class="flex items-center gap-unit-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-accent-amber" aria-hidden="true"></span>
+                  <div>
+                    <span class="font-label text-label-lg text-light-on-surface block">Daily Living &amp; Routines</span>
+                    <span class="font-label text-label-sm text-light-on-surface-muted">Meals, Morning/Night Rituals, Admin</span>
+                  </div>
+                </div>
+                <span class="font-mono text-mono-md text-light-on-surface tabular-nums">38.2h</span>
+              </div>
+
+              <div class="flex items-center justify-between py-unit-1">
+                <div class="flex items-center gap-unit-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-light-border" aria-hidden="true"></span>
+                  <div>
+                    <span class="font-label text-label-lg text-light-on-surface block">Unallocated Buffer</span>
+                    <span class="font-label text-label-sm text-light-on-surface-muted">Flexible slack &amp; spillover</span>
+                  </div>
+                </div>
+                <span class="font-mono text-mono-md text-light-on-surface tabular-nums">12.8h</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Daily Workload & Historical Comparison Chart + Activity Heatmap -->
+          <article class="xl:col-span-7 bg-light-surface border border-light-border rounded-lg p-unit-5 flex flex-col justify-between gap-unit-4">
+            <div class="flex flex-wrap items-center justify-between gap-unit-2">
+              <div>
+                <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Planned vs Actual Daily Workload</h2>
+                <span class="font-label text-label-sm text-light-on-surface-muted">Hours per day · Excluding sleep &amp; protected recovery</span>
+              </div>
+              <div class="flex items-center gap-unit-4 font-label text-label-sm">
+                <span class="inline-flex items-center gap-unit-1"><span class="w-2.5 h-2.5 rounded-sm bg-light-border inline-block"></span> Planned</span>
+                <span class="inline-flex items-center gap-unit-1"><span class="w-2.5 h-2.5 rounded-sm bg-light-primary inline-block"></span> Actual</span>
+              </div>
+            </div>
+
+            <!-- Bar Comparison -->
+            <div class="grid grid-cols-7 gap-unit-3 items-end h-[150px] pt-unit-4 border-b border-light-border-subtle pb-unit-3">
+              <div class="flex flex-col items-center gap-unit-2 h-full justify-end">
+                <div class="flex items-end gap-unit-1 h-full w-full justify-center">
+                  <div class="w-3 bg-light-border rounded-t" style="height: 72%"></div>
+                  <div class="w-3 bg-light-primary rounded-t" style="height: 68%"></div>
+                </div>
+                <span class="font-mono text-mono-sm text-light-on-surface-muted">Mon</span>
+              </div>
+              <div class="flex flex-col items-center gap-unit-2 h-full justify-end">
+                <div class="flex items-end gap-unit-1 h-full w-full justify-center">
+                  <div class="w-3 bg-light-border rounded-t" style="height: 80%"></div>
+                  <div class="w-3 bg-light-primary rounded-t" style="height: 85%"></div>
+                </div>
+                <span class="font-mono text-mono-sm text-light-on-surface-muted">Tue</span>
+              </div>
+              <div class="flex flex-col items-center gap-unit-2 h-full justify-end">
+                <div class="flex items-end gap-unit-1 h-full w-full justify-center">
+                  <div class="w-3 bg-light-border rounded-t" style="height: 65%"></div>
+                  <div class="w-3 bg-light-primary rounded-t" style="height: 62%"></div>
+                </div>
+                <span class="font-mono text-mono-sm text-light-on-surface-muted">Wed</span>
+              </div>
+              <div class="flex flex-col items-center gap-unit-2 h-full justify-end">
+                <div class="flex items-end gap-unit-1 h-full w-full justify-center">
+                  <div class="w-3 bg-light-border rounded-t" style="height: 75%"></div>
+                  <div class="w-3 bg-light-primary rounded-t" style="height: 70%"></div>
+                </div>
+                <span class="font-mono text-mono-sm text-light-on-surface-muted">Thu</span>
+              </div>
+              <div class="flex flex-col items-center gap-unit-2 h-full justify-end">
+                <div class="flex items-end gap-unit-1 h-full w-full justify-center">
+                  <div class="w-3 bg-light-border rounded-t" style="height: 70%"></div>
+                  <div class="w-3 bg-light-primary rounded-t" style="height: 74%"></div>
+                </div>
+                <span class="font-mono text-mono-sm text-light-on-surface-muted">Fri</span>
+              </div>
+              <div class="flex flex-col items-center gap-unit-2 h-full justify-end">
+                <div class="flex items-end gap-unit-1 h-full w-full justify-center">
+                  <div class="w-3 bg-light-border rounded-t" style="height: 60%"></div>
+                  <div class="w-3 bg-light-primary rounded-t" style="height: 55%"></div>
+                </div>
+                <span class="font-mono text-mono-sm text-light-on-surface-muted">Sat</span>
+              </div>
+              <div class="flex flex-col items-center gap-unit-2 h-full justify-end">
+                <div class="flex items-end gap-unit-1 h-full w-full justify-center">
+                  <div class="w-3 bg-light-border rounded-t" style="height: 45%"></div>
+                  <div class="w-3 bg-light-primary rounded-t" style="height: 40%"></div>
+                </div>
+                <span class="font-mono text-mono-sm text-light-on-surface-muted">Sun</span>
+              </div>
+            </div>
+
+            <!-- Activity Heatmap -->
+            <div class="flex flex-col gap-unit-2">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-sm text-light-on-surface">Time-of-Day Intensity Heatmap</span>
+                <span class="font-mono text-mono-sm text-light-on-surface-muted">Low → Peak Focus</span>
+              </div>
+              <div class="grid grid-cols-7 gap-unit-2">
+                <div class="h-6 rounded-sm bg-light-surface-secondary"></div>
+                <div class="h-6 rounded-sm bg-light-primary opacity-40"></div>
+                <div class="h-6 rounded-sm bg-light-primary opacity-80"></div>
+                <div class="h-6 rounded-sm bg-light-primary"></div>
+                <div class="h-6 rounded-sm bg-light-primary opacity-75"></div>
+                <div class="h-6 rounded-sm bg-light-primary opacity-50"></div>
+                <div class="h-6 rounded-sm bg-light-surface-secondary"></div>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <!-- Module-Wise Distribution Table + AI Insights -->
+        <section class="grid grid-cols-1 xl:grid-cols-12 gap-unit-4">
+          <article class="xl:col-span-8 bg-light-surface border border-light-border rounded-lg p-unit-5 flex flex-col gap-unit-4">
+            <div class="flex items-center justify-between">
+              <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Module-Wise Time Distribution (19 Modules)</h2>
+              <span class="font-mono text-mono-sm text-light-on-surface-muted">Sorted by Hours</span>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse min-w-[600px]">
+                <thead>
+                  <tr class="border-b border-light-border font-label text-label-sm text-light-on-surface-muted">
+                    <th class="py-unit-2 pr-unit-4">Module</th>
+                    <th class="py-unit-2 px-unit-3">Category</th>
+                    <th class="py-unit-2 px-unit-3 text-right">Planned</th>
+                    <th class="py-unit-2 px-unit-3 text-right">Actual</th>
+                    <th class="py-unit-2 pl-unit-3 text-right">Accuracy</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-light-border-subtle font-body text-body-md">
+                  <tr>
+                    <td class="py-unit-3 pr-unit-4 flex items-center gap-unit-2"><span class="w-2 h-2 rounded-full bg-accent-blue"></span><span>College &amp; Academics</span></td>
+                    <td class="py-unit-3 px-unit-3 text-light-on-surface-muted">Fixed</td>
+                    <td class="py-unit-3 px-unit-3 text-right font-mono text-mono-sm tabular-nums">16.0h</td>
+                    <td class="py-unit-3 px-unit-3 text-right font-mono text-mono-sm tabular-nums">16.0h</td>
+                    <td class="py-unit-3 pl-unit-3 text-right font-mono text-mono-sm text-light-success tabular-nums">100%</td>
+                  </tr>
+                  <tr>
+                    <td class="py-unit-3 pr-unit-4 flex items-center gap-unit-2"><span class="w-2 h-2 rounded-full bg-light-primary"></span><span>ZENTRO Networks</span></td>
+                    <td class="py-unit-3 px-unit-3 text-light-on-surface-muted">Venture</td>
+                    <td class="py-unit-3 px-unit-3 text-right font-mono text-mono-sm tabular-nums">10.5h</td>
+                    <td class="py-unit-3 px-unit-3 text-right font-mono text-mono-sm tabular-nums">11.5h</td>
+                    <td class="py-unit-3 pl-unit-3 text-right font-mono text-mono-sm text-light-warning tabular-nums">91% (+1.0h)</td>
+                  </tr>
+                  <tr>
+                    <td class="py-unit-3 pr-unit-4 flex items-center gap-unit-2"><span class="w-2 h-2 rounded-full bg-accent-purple"></span><span>Placement Preparation</span></td>
+                    <td class="py-unit-3 px-unit-3 text-light-on-surface-muted">Career</td>
+                    <td class="py-unit-3 px-unit-3 text-right font-mono text-mono-sm tabular-nums">10.0h</td>
+                    <td class="py-unit-3 px-unit-3 text-right font-mono text-mono-sm tabular-nums">9.0h</td>
+                    <td class="py-unit-3 pl-unit-3 text-right font-mono text-mono-sm text-light-on-surface tabular-nums">90%</td>
+                  </tr>
+                  <tr>
+                    <td class="py-unit-3 pr-unit-4 flex items-center gap-unit-2"><span class="w-2 h-2 rounded-full bg-accent-amber"></span><span>RM Tuition Center</span></td>
+                    <td class="py-unit-3 px-unit-3 text-light-on-surface-muted">Teaching</td>
+                    <td class="py-unit-3 px-unit-3 text-right font-mono text-mono-sm tabular-nums">6.0h</td>
+                    <td class="py-unit-3 px-unit-3 text-right font-mono text-mono-sm tabular-nums">6.0h</td>
+                    <td class="py-unit-3 pl-unit-3 text-right font-mono text-mono-sm text-light-success tabular-nums">100%</td>
+                  </tr>
+                  <tr>
+                    <td class="py-unit-3 pr-unit-4 flex items-center gap-unit-2"><span class="w-2 h-2 rounded-full bg-accent-green"></span><span>Fitness &amp; Recovery</span></td>
+                    <td class="py-unit-3 px-unit-3 text-light-on-surface-muted">Recovery</td>
+                    <td class="py-unit-3 px-unit-3 text-right font-mono text-mono-sm tabular-nums">5.5h</td>
+                    <td class="py-unit-3 px-unit-3 text-right font-mono text-mono-sm tabular-nums">5.5h</td>
+                    <td class="py-unit-3 pl-unit-3 text-right font-mono text-mono-sm text-light-success tabular-nums">100%</td>
+                  </tr>
+                  <tr>
+                    <td class="py-unit-3 pr-unit-4 flex items-center gap-unit-2"><span class="w-2 h-2 rounded-full bg-accent-cyan"></span><span>EduSpark</span></td>
+                    <td class="py-unit-3 px-unit-3 text-light-on-surface-muted">Venture</td>
+                    <td class="py-unit-3 px-unit-3 text-right font-mono text-mono-sm tabular-nums">3.0h</td>
+                    <td class="py-unit-3 px-unit-3 text-right font-mono text-mono-sm text-light-warning tabular-nums">2.5h*</td>
+                    <td class="py-unit-3 pl-unit-3 text-right font-mono text-mono-sm text-light-on-surface-muted">Partial</td>
+                  </tr>
+                  <tr>
+                    <td class="py-unit-3 pr-unit-4 flex items-center gap-unit-2"><span class="w-2 h-2 rounded-full bg-accent-neutral"></span><span>Remaining 13 Modules</span></td>
+                    <td class="py-unit-3 px-unit-3 text-light-on-surface-muted">Mixed</td>
+                    <td class="py-unit-3 px-unit-3 text-right font-mono text-mono-sm tabular-nums">16.5h</td>
+                    <td class="py-unit-3 px-unit-3 text-right font-mono text-mono-sm tabular-nums">15.7h</td>
+                    <td class="py-unit-3 pl-unit-3 text-right font-mono text-mono-sm text-light-on-surface tabular-nums">95%</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <!-- AI Time Management Insights -->
+          <article class="xl:col-span-4 bg-light-surface border border-light-border rounded-lg p-unit-5 flex flex-col gap-unit-4">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-unit-2">
+                <span class="material-symbols-outlined text-[18px] text-light-on-surface" aria-hidden="true">auto_awesome</span>
+                <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">AI Time Insights</h2>
+              </div>
+              <span class="font-mono text-mono-sm text-light-on-surface-muted">Dec W2</span>
+            </div>
+
+            <div class="flex flex-col gap-unit-3">
+              <div class="p-unit-3 rounded bg-light-surface-secondary border border-light-border-subtle flex flex-col gap-unit-1">
+                <span class="font-label text-label-sm text-light-on-surface">ZENTRO Scope Creep</span>
+                <p class="font-body text-body-md text-light-on-surface-muted">Client deployment reviews ran 22% over estimate on Tue/Thu. Add a 20m buffer before RM Tuition.</p>
+              </div>
+              <div class="p-unit-3 rounded bg-light-surface-secondary border border-light-border-subtle flex flex-col gap-unit-1">
+                <span class="font-label text-label-sm text-light-on-surface">Optimal DSA Window</span>
+                <p class="font-body text-body-md text-light-on-surface-muted">Your 14:30–16:30 post-college slot delivered 92% focus completion vs 64% after 21:00.</p>
+              </div>
+              <div class="p-unit-3 rounded bg-light-surface border border-light-border flex flex-col gap-unit-1">
+                <span class="font-label text-label-sm text-light-success">Recovery Balance Healthy</span>
+                <p class="font-body text-body-md text-light-on-surface-muted">Sleep averaged 7h 17m with zero missed protected family blocks.</p>
+              </div>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+
+
+</body></html>

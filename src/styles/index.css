@@ -1,0 +1,171 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --m360-bg: #f5f5f7;
+  --m360-surface: #ffffff;
+  --m360-surface-secondary: #f0f0f2;
+  --m360-text: #171717;
+  --m360-text-muted: #686868;
+  --m360-border: #e5e5e5;
+  --m360-border-subtle: #ebebed;
+  --m360-primary: #171717;
+  --m360-on-primary: #ffffff;
+  --m360-accent: #2563eb;
+  --m360-success: #0b7c57;
+  --m360-warning: #935e06;
+  --m360-error: #d83d3d;
+}
+
+html.dark.theme-oled {
+  --m360-bg: #000000;
+  --m360-surface: #101010;
+  --m360-surface-secondary: #181818;
+  --m360-text: #ffffff;
+  --m360-text-muted: #a3a3a3;
+  --m360-border: #262626;
+  --m360-border-subtle: #1c1c1c;
+  --m360-primary: #ffffff;
+  --m360-on-primary: #101010;
+  --m360-success: #10b981;
+  --m360-warning: #f59e0b;
+  --m360-error: #ef4444;
+}
+
+html.dark.theme-soft-dark {
+  --m360-bg: #18181b;
+  --m360-surface: #242427;
+  --m360-surface-secondary: #27272a;
+  --m360-text: #fafafa;
+  --m360-text-muted: #a1a1aa;
+  --m360-border: #3f3f46;
+  --m360-border-subtle: #2e2e34;
+  --m360-primary: #ffffff;
+  --m360-on-primary: #101010;
+  --m360-success: #10b981;
+  --m360-warning: #f59e0b;
+  --m360-error: #ef4444;
+}
+
+html.font-scale-sm {
+  font-size: 14px;
+}
+html.font-scale-md {
+  font-size: 16px;
+}
+html.font-scale-lg {
+  font-size: 18px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+html.reduced-motion *,
+html.reduced-motion *::before,
+html.reduced-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+body {
+  background-color: var(--m360-bg);
+  color: var(--m360-text);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.m360-card {
+  background-color: var(--m360-surface);
+  border: 1px solid var(--m360-border);
+  border-radius: 12px;
+}
+
+.m360-focus-ring:focus-visible {
+  outline: 2px solid var(--m360-accent);
+  outline-offset: 2px;
+}
+
+/* Issue 04: Transparent, distraction-free scrollbars across Light, OLED Black, and Soft Dark */
+html:not(.accessible-scrollbars),
+html:not(.accessible-scrollbars) * {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html:not(.accessible-scrollbars) *::-webkit-scrollbar,
+html:not(.accessible-scrollbars)::-webkit-scrollbar {
+  width: 0px;
+  height: 0px;
+  background: transparent;
+}
+
+html:not(.accessible-scrollbars) *::-webkit-scrollbar-track,
+html:not(.accessible-scrollbars) *::-webkit-scrollbar-thumb,
+html:not(.accessible-scrollbars) *::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+html:not(.accessible-scrollbars) *::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+/* Optional subtle overlay scrollbar on hover for wide tables/drawers */
+html:not(.accessible-scrollbars) .m360-scroll-subtle:hover {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(128, 128, 128, 0.25) transparent;
+}
+
+html:not(.accessible-scrollbars) .m360-scroll-subtle:hover::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+html:not(.accessible-scrollbars) .m360-scroll-subtle:hover::-webkit-scrollbar-thumb {
+  background: rgba(128, 128, 128, 0.25);
+  border-radius: 9999px;
+}
+
+/* Accessibility preference: always show subtle slim scrollbars without white tracks */
+html.accessible-scrollbars,
+html.accessible-scrollbars * {
+  scrollbar-width: thin;
+  scrollbar-color: var(--m360-border) transparent;
+}
+
+html.accessible-scrollbars *::-webkit-scrollbar,
+html.accessible-scrollbars::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+  background: transparent;
+}
+
+html.accessible-scrollbars *::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+html.accessible-scrollbars *::-webkit-scrollbar-thumb {
+  background: var(--m360-border);
+  border-radius: 9999px;
+}
+
+html.accessible-scrollbars *::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}

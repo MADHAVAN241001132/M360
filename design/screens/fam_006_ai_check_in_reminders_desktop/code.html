@@ -1,0 +1,177 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>M360 — AI Check-In Reminders</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent-blue': '#2563EB',
+        'accent-purple': '#8B5CF6',
+        'accent-green': '#10B981',
+        'accent-amber': '#F59E0B',
+        'accent-pink': '#EC4899',
+        'accent-cyan': '#06B6D4',
+        'accent-red': '#EF4444',
+        'accent-neutral': '#737373',
+        'light-background': '#F5F5F7',
+        'light-surface': '#FFFFFF',
+        'light-surface-secondary': '#F0F0F2',
+        'light-primary': '#171717',
+        'light-on-primary': '#FFFFFF',
+        'light-on-surface': '#171717',
+        'light-on-surface-muted': '#686868',
+        'light-border': '#E5E5E5',
+        'light-border-subtle': '#EBEBED',
+        'light-success': '#0B7C57',
+        'light-warning': '#935E06',
+        'light-error': '#D83D3D',
+        'light-info': '#2563EB',
+        'dark-background': '#000000',
+        'dark-surface': '#101010',
+        'dark-surface-secondary': '#181818',
+        'dark-soft-background': '#18181B',
+        'dark-soft-surface': '#242427',
+        'dark-soft-surface-secondary': '#27272A',
+        'dark-soft-border': '#3F3F46',
+        'dark-primary': '#FFFFFF',
+        'dark-on-primary': '#101010',
+        'dark-on-surface': '#FFFFFF',
+        'dark-on-surface-muted': '#A3A3A3',
+        'dark-soft-on-surface': '#FAFAFA',
+        'dark-soft-on-surface-muted': '#A1A1AA',
+        'dark-border': '#262626',
+        'dark-success': '#10B981',
+        'dark-warning': '#F59E0B',
+        'dark-error': '#EF4444',
+        'dark-info': '#3E75ED',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        'dock': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'unit-1': '4px',
+        'unit-2': '8px',
+        'unit-3': '12px',
+        'unit-4': '16px',
+        'unit-5': '20px',
+        'unit-6': '24px',
+        'unit-8': '32px',
+        'unit-10': '40px',
+        'unit-12': '48px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['26px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.15px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+        'progress-fill': '300ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+        'progress-fill': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'progress-fill': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Manrope:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex w-full" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <aside aria-label="Primary Navigation" class="w-[68px] shrink-0 bg-light-surface border-r border-light-border flex flex-col items-center justify-between py-unit-4 min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col items-center gap-unit-6 w-full">
+        <a href="#home" aria-label="M360 Home" class="w-unit-10 h-unit-10 rounded bg-light-primary text-light-on-primary flex items-center justify-center font-display text-label-lg">M3</a>
+        <nav class="flex flex-col items-center gap-unit-2 w-full px-unit-2">
+          <a href="#home" class="w-unit-10 h-unit-10 rounded text-light-on-surface-muted hover:bg-light-surface-secondary flex items-center justify-center"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span></a>
+          <a href="#planner" class="w-unit-10 h-unit-10 rounded text-light-on-surface-muted hover:bg-light-surface-secondary flex items-center justify-center"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">calendar_today</span></a>
+          <a href="#modules" aria-current="page" class="w-unit-10 h-unit-10 rounded bg-light-primary text-light-on-primary flex items-center justify-center"><span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">grid_view</span></a>
+          <a href="#ai" class="w-unit-10 h-unit-10 rounded text-light-on-surface-muted hover:bg-light-surface-secondary flex items-center justify-center"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">auto_awesome</span></a>
+        </nav>
+      </div>
+      <button type="button" aria-label="Madhavan Profile" class="w-unit-10 h-unit-10 rounded-full bg-light-surface-secondary border border-light-border text-light-on-surface font-display text-label-lg flex items-center justify-center">M</button>
+    </aside>
+
+    <aside aria-label="Family Navigation" class="hidden lg:flex w-[240px] shrink-0 bg-light-surface border-r border-light-border flex-col justify-between p-unit-4 min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-unit-5">
+        <div class="flex items-center gap-unit-2"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">diversity_1</span><span class="font-headline text-headline-sm">Family &amp; Circle</span></div>
+        <nav class="flex flex-col gap-unit-1">
+          <a href="#overview" class="px-unit-3 py-unit-2 rounded text-light-on-surface-muted hover:bg-light-surface-secondary font-label text-label-lg">Overview</a>
+          <a href="#circle" class="px-unit-3 py-unit-2 rounded text-light-on-surface-muted hover:bg-light-surface-secondary font-label text-label-lg">Family Circle</a>
+          <a href="#friends" class="px-unit-3 py-unit-2 rounded text-light-on-surface-muted hover:bg-light-surface-secondary font-label text-label-lg">Friends &amp; Mentors</a>
+          <a href="#events" class="px-unit-3 py-unit-2 rounded text-light-on-surface-muted hover:bg-light-surface-secondary font-label text-label-lg">Shared Events</a>
+          <a href="#gifts" class="px-unit-3 py-unit-2 rounded text-light-on-surface-muted hover:bg-light-surface-secondary font-label text-label-lg">Gifts &amp; Appreciation</a>
+          <a href="#ai" aria-current="page" class="px-unit-3 py-unit-2 rounded bg-light-surface-secondary text-light-on-surface font-label text-label-lg">AI Reminders</a>
+          <a href="#reports" class="px-unit-3 py-unit-2 rounded text-light-on-surface-muted hover:bg-light-surface-secondary font-label text-label-lg">Privacy &amp; Export</a>
+        </nav>
+      </div>
+      <div class="pt-unit-4 border-t border-light-border-subtle flex items-center justify-between"><span class="font-label text-label-sm text-light-on-surface-muted">AI Access</span><span class="px-unit-2 py-unit-1 rounded-sm bg-light-surface-secondary border border-light-border font-mono text-mono-sm">Level 1</span></div>
+    </aside>
+
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="h-[56px] bg-light-surface border-b border-light-border px-unit-6 flex items-center justify-between gap-unit-4">
+        <nav aria-label="Breadcrumb" class="flex items-center gap-unit-2 font-label text-label-sm text-light-on-surface-muted min-w-0">
+          <span class="hidden sm:inline">Module 15 · Family &amp; Relationships</span><span class="hidden sm:inline">/</span>
+          <span class="text-light-on-surface truncate min-w-0">AI Reminders</span>
+        </nav>
+        <span class="px-unit-2 py-unit-1 rounded-sm bg-light-surface-secondary border border-light-border font-mono text-mono-sm shrink-0">Level 1 · Aggregate Only</span>
+      </header>
+
+      <main class="flex-1 p-unit-6 max-w-[1440px] w-full mx-auto flex flex-col gap-unit-6">
+        <div><span class="font-mono text-mono-sm text-light-on-surface-muted uppercase">FAM-006 · Date-Only Reminders (Private Notes Excluded)</span><h1 class="font-headline text-headline-lg text-light-on-surface text-balance">AI Check-In Reminders</h1></div>
+        <article class="bg-light-surface border border-light-border rounded-lg p-unit-5 flex flex-col gap-unit-3">
+          <span class="font-mono text-mono-sm text-light-info">LEVEL 1 AGGREGATE REMINDER</span>
+          <h2 class="font-headline text-headline-sm text-balance">Upcoming Date Nudge</h2>
+          <p class="font-body text-body-md text-light-on-surface-muted text-pretty">2 upcoming key dates in the next 14 days (1 family birthday, 1 monthly mentor catch-up). Private family notes, gift details, and personal reflections are never read by AI.</p>
+        </article>
+      </main>
+    </div>
+  </div>
+
+
+</body></html>

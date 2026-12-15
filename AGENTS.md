@@ -1,0 +1,10 @@
+# M360 engineering rules
+
+- Read START_HERE.md and the original documentation before edits. Preserve design/screens and original docs unchanged.
+- Private single owner; no public registration or separate staff/student accounts. Enforce ownership with RLS and server-side authorization; private storage and signed URLs. Never trust UI-only locks.
+- AI privacy: Level 0 Journal and medical vault: no AI reads, embeddings, retrieval or indirect leakage. Level 1 RM Tuition, Health, Finance, Family: approved aggregates only. Level 2 ZENTRO, EduSpark, College, Personal Development, Knowledge, Achievements, Recreation, AI Assistant, Analytics: authorized read only. Level 3 Placement, English, Planner, Goals, Habits: validated approval-based actions. Level 4 none by default. Apply target-module permissions to every action; redact sensitive context and never send credentials. Audit approvals and prevent replay.
+- Verify passkey/MFA support and encryption/key recovery architecture before promising it. No bank credentials or automatic transfers. Integrations require supported APIs, authorization and honest unavailable states. HealthKit/Health Connect require supported native bridge or import.
+- Offline: explicit sensitive-cache opt-in, versioned idempotent mutation queue, conflict handling, foreground sync fallback, logout cleanup. No guaranteed background sync. Backups must include media and verified restoration; plan-dependent PITR and worker infrastructure must be documented.
+- Use Monochrome Intelligence, four themes, responsive desktop/mobile/tablet, accessible keyboard/focus/contrast, reduced motion. Generate missing approved brand assets or request source logo; do not silently replace branding.
+- Stage gates: real CRUD, navigation, validation, permissions, loading/empty/error/offline states, linked workflows, tests, build and documentation. Keep incomplete features explicitly tracked. Never report tests not run.
+- Vercel-first from stage 1. Keep reference HTML out of the deployed bundle. Never commit secrets. No destructive migration or production deployment without authorization.

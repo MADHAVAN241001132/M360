@@ -1,0 +1,516 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>M360 — Command Centre (Desktop)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent-blue': '#2563EB',
+        'accent-purple': '#8B5CF6',
+        'accent-green': '#10B981',
+        'accent-amber': '#F59E0B',
+        'accent-pink': '#EC4899',
+        'accent-cyan': '#06B6D4',
+        'accent-red': '#EF4444',
+        'accent-neutral': '#737373',
+        'light-background': '#F5F5F7',
+        'light-surface': '#FFFFFF',
+        'light-surface-secondary': '#F0F0F2',
+        'light-primary': '#171717',
+        'light-on-primary': '#FFFFFF',
+        'light-on-surface': '#171717',
+        'light-on-surface-muted': '#686868',
+        'light-border': '#E5E5E5',
+        'light-border-subtle': '#EBEBED',
+        'light-success': '#0B7C57',
+        'light-warning': '#935E06',
+        'light-error': '#D83D3D',
+        'light-info': '#2563EB',
+        'dark-background': '#000000',
+        'dark-surface': '#101010',
+        'dark-surface-secondary': '#181818',
+        'dark-soft-background': '#18181B',
+        'dark-soft-surface': '#242427',
+        'dark-soft-surface-secondary': '#27272A',
+        'dark-soft-border': '#3F3F46',
+        'dark-primary': '#FFFFFF',
+        'dark-on-primary': '#101010',
+        'dark-on-surface': '#FFFFFF',
+        'dark-on-surface-muted': '#A3A3A3',
+        'dark-soft-on-surface': '#FAFAFA',
+        'dark-soft-on-surface-muted': '#A1A1AA',
+        'dark-border': '#262626',
+        'dark-success': '#10B981',
+        'dark-warning': '#F59E0B',
+        'dark-error': '#EF4444',
+        'dark-info': '#3E75ED',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        'dock': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'unit-1': '4px',
+        'unit-2': '8px',
+        'unit-3': '12px',
+        'unit-4': '16px',
+        'unit-5': '20px',
+        'unit-6': '24px',
+        'unit-8': '32px',
+        'unit-10': '40px',
+        'unit-12': '48px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['26px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['15px', { lineHeight: '20px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.15px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+        'progress-fill': '300ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+        'progress-fill': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'progress-fill': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Manrope:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex w-full" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Primary Navigation Rail (68px) -->
+    <aside aria-label="Primary Navigation" class="w-[68px] shrink-0 bg-light-surface border-r border-light-border flex flex-col items-center justify-between py-unit-4 min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col items-center gap-unit-6 w-full">
+        <!-- M360 Geometric Monochrome Mark -->
+        <a href="#home" aria-label="M360 Home" class="w-unit-10 h-unit-10 rounded bg-light-primary text-light-on-primary flex items-center justify-center font-display text-label-lg tracking-tight">
+          <span data-design-text-token="label-lg">M3</span>
+        </a>
+
+        <nav class="flex flex-col items-center gap-unit-2 w-full px-unit-2">
+          <a href="#home" aria-current="page" title="Home" class="w-unit-10 h-unit-10 rounded bg-light-primary text-light-on-primary flex items-center justify-center transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">dashboard</span>
+          </a>
+          <a href="#planner" title="Daily Planner" class="w-unit-10 h-unit-10 rounded text-light-on-surface-muted hover:bg-light-surface-secondary hover:text-light-on-surface flex items-center justify-center transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">calendar_today</span>
+          </a>
+          <a href="#modules" title="All 19 Modules" class="w-unit-10 h-unit-10 rounded text-light-on-surface-muted hover:bg-light-surface-secondary hover:text-light-on-surface flex items-center justify-center transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">grid_view</span>
+          </a>
+          <a href="#ai" title="AI Personal Assistant" class="w-unit-10 h-unit-10 rounded text-light-on-surface-muted hover:bg-light-surface-secondary hover:text-light-on-surface flex items-center justify-center transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">auto_awesome</span>
+          </a>
+          <a href="#search" title="Universal Search" class="w-unit-10 h-unit-10 rounded text-light-on-surface-muted hover:bg-light-surface-secondary hover:text-light-on-surface flex items-center justify-center transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">search</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="flex flex-col items-center gap-unit-2 w-full px-unit-2">
+        <a href="#notifications" title="Notifications" class="relative w-unit-10 h-unit-10 rounded text-light-on-surface-muted hover:bg-light-surface-secondary hover:text-light-on-surface flex items-center justify-center transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+          <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Unread notifications" class="absolute top-2 right-2 w-unit-2 h-unit-2 rounded-full bg-accent-blue"></span>
+        </a>
+        <a href="#settings" title="Settings" class="w-unit-10 h-unit-10 rounded text-light-on-surface-muted hover:bg-light-surface-secondary hover:text-light-on-surface flex items-center justify-center transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+        </a>
+        <button type="button" aria-label="Madhavan Profile" class="w-unit-10 h-unit-10 rounded-full bg-light-surface-secondary border border-light-border text-light-on-surface font-display text-label-lg flex items-center justify-center">
+          <span data-design-text-token="label-lg">M</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Secondary Contextual Sidebar (240px) -->
+    <aside aria-label="Command Centre Context" class="hidden lg:flex w-[240px] shrink-0 bg-light-surface border-r border-light-border flex-col justify-between p-unit-4 min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-unit-6">
+        <div class="flex items-center justify-between gap-unit-2">
+          <div class="flex items-center gap-unit-2">
+            <span class="material-symbols-outlined text-[18px] text-light-on-surface" aria-hidden="true">space_dashboard</span>
+            <span class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Command Centre</span>
+          </div>
+          <button type="button" aria-label="Collapse sidebar" class="w-unit-8 h-unit-8 rounded text-light-on-surface-muted hover:bg-light-surface-secondary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">left_panel_close</span>
+          </button>
+        </div>
+
+        <div class="flex flex-col gap-unit-1">
+          <span class="px-unit-2 font-label text-label-sm text-light-on-surface-muted" data-design-text-token="label-sm">Views</span>
+          <a href="#overview" class="flex items-center justify-between px-unit-3 py-unit-2 rounded bg-light-surface-secondary text-light-on-surface font-label text-label-lg">
+            <span data-design-text-token="label-lg">Overview</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-light-primary" aria-hidden="true"></span>
+          </a>
+          <a href="#briefing" class="flex items-center justify-between px-unit-3 py-unit-2 rounded text-light-on-surface-muted hover:bg-light-surface-secondary hover:text-light-on-surface font-label text-label-lg">
+            <span data-design-text-token="label-lg">AI Daily Briefing</span>
+          </a>
+          <a href="#workload" class="flex items-center justify-between px-unit-3 py-unit-2 rounded text-light-on-surface-muted hover:bg-light-surface-secondary hover:text-light-on-surface font-label text-label-lg">
+            <span data-design-text-token="label-lg">Day Modes &amp; Load</span>
+          </a>
+        </div>
+
+        <div class="flex flex-col gap-unit-2">
+          <span class="px-unit-2 font-label text-label-sm text-light-on-surface-muted" data-design-text-token="label-sm">Dashboard Presets</span>
+          <div class="grid grid-cols-2 gap-unit-2">
+            <button type="button" class="px-unit-2 py-unit-2 rounded bg-light-primary text-light-on-primary font-label text-label-sm text-left">
+              <span data-design-text-token="label-sm">Complete Life</span>
+            </button>
+            <button type="button" class="px-unit-2 py-unit-2 rounded bg-light-surface border border-light-border text-light-on-surface-muted hover:text-light-on-surface font-label text-label-sm text-left">
+              <span data-design-text-token="label-sm">CEO</span>
+            </button>
+            <button type="button" class="px-unit-2 py-unit-2 rounded bg-light-surface border border-light-border text-light-on-surface-muted hover:text-light-on-surface font-label text-label-sm text-left">
+              <span data-design-text-token="label-sm">Placement</span>
+            </button>
+            <button type="button" class="px-unit-2 py-unit-2 rounded bg-light-surface border border-light-border text-light-on-surface-muted hover:text-light-on-surface font-label text-label-sm text-left">
+              <span data-design-text-token="label-sm">Academic</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-unit-1">
+          <span class="px-unit-2 font-label text-label-sm text-light-on-surface-muted" data-design-text-token="label-sm">Pinned Modules</span>
+          <a href="#zentro" class="flex items-center gap-unit-2 px-unit-3 py-unit-2 rounded text-light-on-surface hover:bg-light-surface-secondary font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px] text-light-on-surface-muted" aria-hidden="true">hub</span>
+            <span data-design-text-token="label-lg">ZENTRO Networks</span>
+          </a>
+          <a href="#placement" class="flex items-center gap-unit-2 px-unit-3 py-unit-2 rounded text-light-on-surface hover:bg-light-surface-secondary font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px] text-light-on-surface-muted" aria-hidden="true">code</span>
+            <span data-design-text-token="label-lg">Placement &amp; DSA</span>
+          </a>
+          <a href="#tuition" class="flex items-center gap-unit-2 px-unit-3 py-unit-2 rounded text-light-on-surface hover:bg-light-surface-secondary font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px] text-light-on-surface-muted" aria-hidden="true">school</span>
+            <span data-design-text-token="label-lg">RM Tuition Center</span>
+          </a>
+          <a href="#college" class="flex items-center gap-unit-2 px-unit-3 py-unit-2 rounded text-light-on-surface hover:bg-light-surface-secondary font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px] text-light-on-surface-muted" aria-hidden="true">menu_book</span>
+            <span data-design-text-token="label-lg">College &amp; Academics</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="pt-unit-4 border-t border-light-border-subtle flex flex-col gap-unit-2">
+        <span class="font-mono text-mono-sm text-light-on-surface-muted" data-design-text-token="mono-sm">M360 OS · v2.4 PWA</span>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- Compact Global Header (56px) -->
+      <header class="h-[56px] bg-light-surface border-b border-light-border px-unit-6 flex items-center justify-between gap-unit-4">
+        <div class="flex items-center gap-unit-3 min-w-0 flex-1 max-w-md">
+          <div class="relative flex items-center w-full">
+            <span class="material-symbols-outlined text-[18px] text-light-on-surface-muted absolute left-unit-3 pointer-events-none" aria-hidden="true">search</span>
+            <input type="search" placeholder="Search 19 modules, tasks, notes..." aria-label="Universal Search" class="w-full h-[36px] pl-unit-10 pr-unit-12 rounded bg-light-surface-secondary border border-light-border text-body-md text-light-on-surface placeholder:text-light-on-surface-muted focus:bg-light-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            <kbd class="absolute right-unit-2 px-unit-2 py-0.5 rounded-sm bg-light-surface border border-light-border font-mono text-mono-sm text-light-on-surface-muted">Cmd+K</kbd>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-unit-3 shrink-0">
+          <!-- Day Mode Pill -->
+          <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-unit-2 px-unit-3 py-unit-1 rounded-sm bg-light-surface-secondary border border-light-border text-light-on-surface font-label text-label-sm">
+            <span class="w-1.5 h-1.5 rounded-full bg-accent-blue" aria-hidden="true"></span>
+            <span data-design-text-token="label-sm">College + Evening Tuition</span>
+          </span>
+
+          <!-- Sync Status -->
+          <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-unit-1 px-unit-2 py-unit-1 rounded-sm bg-light-surface border border-light-border text-light-success font-label text-label-sm">
+            <span class="w-1.5 h-1.5 rounded-full bg-light-success" aria-hidden="true"></span>
+            <span data-design-text-token="label-sm">Synced</span>
+          </span>
+
+          <!-- Theme Switcher -->
+          <button type="button" aria-label="Switch appearance mode" class="inline-flex items-center justify-center w-[36px] h-[36px] rounded bg-light-surface border border-light-border text-light-on-surface hover:bg-light-surface-secondary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">contrast</span>
+          </button>
+
+          <!-- Quick Capture CTA -->
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-unit-2 h-[36px] px-unit-4 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-90">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            <span data-design-text-token="label-lg">Quick Capture</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Bento Content -->
+      <main class="flex-1 p-unit-6 flex flex-col gap-unit-6 max-w-[1440px] w-full mx-auto">
+
+        <!-- Dashboard Header -->
+        <section class="flex flex-wrap items-end justify-between gap-unit-4">
+          <div class="flex flex-col gap-unit-1">
+            <span class="font-mono text-mono-sm text-light-on-surface-muted uppercase tracking-wider" data-design-text-token="mono-sm">Mon, Dec 14, 2026 · Personal Command Centre</span>
+            <h1 class="font-display text-display-lg text-light-on-surface" data-design-text-token="display-lg">Good morning, Madhavan</h1>
+          </div>
+          <div class="flex items-center gap-unit-2">
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-unit-2 min-h-[40px] px-unit-4 py-unit-2 rounded bg-light-surface text-light-on-surface border border-light-border font-label text-label-lg hover:bg-light-surface-secondary">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
+              <span data-design-text-token="label-lg">Customize Widgets (40)</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Primary Bento Grid (12 Columns) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-unit-4 items-stretch">
+
+          <!-- AI Daily Briefing (5 cols) -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="lg:col-span-5 bg-light-surface border border-light-border rounded-lg p-unit-5 flex flex-col justify-between gap-unit-4">
+            <div class="flex flex-col gap-unit-3">
+              <header class="flex items-start justify-between gap-unit-3">
+                <div class="flex items-center gap-unit-2">
+                  <span class="material-symbols-outlined text-[20px] text-light-on-surface" aria-hidden="true">auto_awesome</span>
+                  <div>
+                    <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">AI Morning Briefing</h2>
+                    <p class="font-label text-label-sm text-light-on-surface-muted" data-design-text-token="label-sm">Adaptive Schedule &amp; Conflict Check</p>
+                  </div>
+                </div>
+                <span class="px-unit-2 py-unit-1 rounded-sm bg-light-surface-secondary text-light-warning font-label text-label-sm" data-design-text-token="label-sm">1 Conflict</span>
+              </header>
+
+              <p class="font-body text-body-md text-light-on-surface-muted" data-design-text-token="body-md">
+                College OS Lab runs 09:00–12:00, followed by Class 12 Physics batch at 17:30. Moving the ZENTRO sprint review to 20:30 preserves 45m commute and dinner buffer.
+              </p>
+
+              <div class="grid grid-cols-2 gap-unit-2 pt-unit-1">
+                <div class="p-unit-3 rounded bg-light-surface-secondary border border-light-border-subtle">
+                  <span class="font-label text-label-sm text-light-on-surface-muted block" data-design-text-token="label-sm">Allocated Load</span>
+                  <span class="font-display text-headline-md text-light-on-surface tabular-nums" data-design-text-token="headline-md">6.5h / 8.0h</span>
+                </div>
+                <div class="p-unit-3 rounded bg-light-surface-secondary border border-light-border-subtle">
+                  <span class="font-label text-label-sm text-light-on-surface-muted block" data-design-text-token="label-sm">Protected Sleep</span>
+                  <span class="font-display text-headline-md text-light-on-surface tabular-nums" data-design-text-token="headline-md">23:00 – 06:30</span>
+                </div>
+              </div>
+            </div>
+
+            <footer class="flex items-center gap-unit-2 pt-unit-3 border-t border-light-border-subtle">
+              <button type="button" class="inline-flex items-center justify-center px-unit-3 py-unit-2 rounded bg-light-primary text-light-on-primary font-label text-label-sm">
+                <span data-design-text-token="label-sm">Approve Reschedule</span>
+              </button>
+              <button type="button" class="inline-flex items-center justify-center px-unit-3 py-unit-2 rounded bg-light-surface-secondary text-light-on-surface font-label text-label-sm">
+                <span data-design-text-token="label-sm">Open AI Workspace</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Today's Timeline (4 cols) -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="lg:col-span-4 bg-light-surface border border-light-border rounded-lg p-unit-5 flex flex-col gap-unit-4">
+            <header class="flex items-center justify-between gap-unit-2">
+              <div>
+                <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Today&#39;s Timeline</h2>
+                <p class="font-label text-label-sm text-light-on-surface-muted" data-design-text-token="label-sm">Fixed &amp; Flexible Blocks</p>
+              </div>
+              <a href="#planner" class="font-label text-label-sm text-light-on-surface underline" data-design-text-token="label-sm">Planner</a>
+            </header>
+
+            <div class="flex flex-col gap-unit-2">
+              <div class="flex items-center justify-between p-unit-3 rounded bg-light-surface-secondary border border-light-border-subtle">
+                <div class="flex items-center gap-unit-3">
+                  <span class="font-mono text-mono-sm text-light-on-surface-muted tabular-nums" data-design-text-token="mono-sm">09:00</span>
+                  <div>
+                    <span class="font-body text-body-md text-light-on-surface block" data-design-text-token="body-md">OS Lab &amp; Compiler Lecture</span>
+                    <span class="font-label text-label-sm text-light-on-surface-muted" data-design-text-token="label-sm">College · Fixed</span>
+                  </div>
+                </div>
+                <span class="w-2 h-2 rounded-full bg-accent-blue" aria-hidden="true"></span>
+              </div>
+
+              <div class="flex items-center justify-between p-unit-3 rounded bg-light-surface border border-light-border">
+                <div class="flex items-center gap-unit-3">
+                  <span class="font-mono text-mono-sm text-light-on-surface-muted tabular-nums" data-design-text-token="mono-sm">14:30</span>
+                  <div>
+                    <span class="font-body text-body-md text-light-on-surface block" data-design-text-token="body-md">DSA: Graphs &amp; LRU Cache</span>
+                    <span class="font-label text-label-sm text-light-on-surface-muted" data-design-text-token="label-sm">Placement · Flexible</span>
+                  </div>
+                </div>
+                <span class="w-2 h-2 rounded-full bg-accent-purple" aria-hidden="true"></span>
+              </div>
+
+              <div class="flex items-center justify-between p-unit-3 rounded bg-light-surface-secondary border border-light-border-subtle">
+                <div class="flex items-center gap-unit-3">
+                  <span class="font-mono text-mono-sm text-light-on-surface-muted tabular-nums" data-design-text-token="mono-sm">17:30</span>
+                  <div>
+                    <span class="font-body text-body-md text-light-on-surface block" data-design-text-token="body-md">Class 12 Physics Batch A</span>
+                    <span class="font-label text-label-sm text-light-on-surface-muted" data-design-text-token="label-sm">RM Tuition · Fixed</span>
+                  </div>
+                </div>
+                <span class="w-2 h-2 rounded-full bg-accent-amber" aria-hidden="true"></span>
+              </div>
+
+              <div class="flex items-center justify-between p-unit-3 rounded bg-light-surface border border-light-border">
+                <div class="flex items-center gap-unit-3">
+                  <span class="font-mono text-mono-sm text-light-on-surface-muted tabular-nums" data-design-text-token="mono-sm">20:30</span>
+                  <div>
+                    <span class="font-body text-body-md text-light-on-surface block" data-design-text-token="body-md">ZENTRO Sprint Review</span>
+                    <span class="font-label text-label-sm text-light-on-surface-muted" data-design-text-token="label-sm">Proposed Slot</span>
+                  </div>
+                </div>
+                <span class="w-2 h-2 rounded-full bg-light-primary" aria-hidden="true"></span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Top Priorities (3 cols) -->
+          <article data-component-id="card-bento-priorities" data-component-type="card" data-component-variant="elevated" class="lg:col-span-3 bg-light-surface border border-light-border rounded-lg p-unit-5 flex flex-col gap-unit-4">
+            <header class="flex items-center justify-between gap-unit-2">
+              <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Top Priorities</h2>
+              <span class="font-mono text-mono-sm text-light-on-surface-muted tabular-nums" data-design-text-token="mono-sm">2 / 4</span>
+            </header>
+
+            <ul class="flex flex-col gap-unit-3">
+              <li class="flex items-start gap-unit-2">
+                <span class="material-symbols-outlined text-[18px] text-light-success mt-0.5" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_box</span>
+                <span class="font-body text-body-md text-light-on-surface-muted line-through" data-design-text-token="body-md">Send Apex Logistics quote</span>
+              </li>
+              <li class="flex items-start gap-unit-2">
+                <span class="material-symbols-outlined text-[18px] text-light-success mt-0.5" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_box</span>
+                <span class="font-body text-body-md text-light-on-surface-muted line-through" data-design-text-token="body-md">Upload OS Lab record</span>
+              </li>
+              <li class="flex items-start gap-unit-2">
+                <span class="material-symbols-outlined text-[18px] text-light-on-surface mt-0.5" aria-hidden="true">check_box_outline_blank</span>
+                <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Solve 3 Graph DP problems</span>
+              </li>
+              <li class="flex items-start gap-unit-2">
+                <span class="material-symbols-outlined text-[18px] text-light-on-surface mt-0.5" aria-hidden="true">check_box_outline_blank</span>
+                <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Grade Batch A mock tests</span>
+              </li>
+            </ul>
+          </article>
+        </div>
+
+        <!-- Module Snapshot Bento Row (3 Equal Cards) -->
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-unit-4 items-stretch">
+          <a href="#zentro" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full bg-light-surface border border-light-border rounded-lg p-unit-5 flex flex-col justify-between gap-unit-4 hover:border-light-primary transition-colors duration-state-change">
+            <header class="flex items-center justify-between gap-unit-3">
+              <div class="flex items-center gap-unit-3">
+                <div class="w-unit-10 h-unit-10 rounded bg-light-surface-secondary border border-light-border flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[20px] text-light-on-surface" aria-hidden="true">hub</span>
+                </div>
+                <div>
+                  <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">ZENTRO Networks</h3>
+                  <p class="font-label text-label-sm text-light-on-surface-muted" data-design-text-token="label-sm">CEO Workspace</p>
+                </div>
+              </div>
+              <span class="material-symbols-outlined text-[18px] text-light-on-surface-muted" aria-hidden="true">arrow_forward</span>
+            </header>
+            <div class="flex items-baseline justify-between gap-unit-2 pt-unit-2 border-t border-light-border-subtle">
+              <span class="font-display text-headline-md text-light-on-surface tabular-nums" data-design-text-token="headline-md">4 Active Sprints</span>
+              <span class="font-mono text-mono-sm text-light-on-surface-muted tabular-nums" data-design-text-token="mono-sm">₹3.85L Pipeline</span>
+            </div>
+          </a>
+
+          <a href="#placement" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full bg-light-surface border border-light-border rounded-lg p-unit-5 flex flex-col justify-between gap-unit-4 hover:border-light-primary transition-colors duration-state-change">
+            <header class="flex items-center justify-between gap-unit-3">
+              <div class="flex items-center gap-unit-3">
+                <div class="w-unit-10 h-unit-10 rounded bg-light-surface-secondary border border-light-border flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[20px] text-light-on-surface" aria-hidden="true">code</span>
+                </div>
+                <div>
+                  <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Placement &amp; Career</h3>
+                  <p class="font-label text-label-sm text-light-on-surface-muted" data-design-text-token="label-sm">DSA &amp; System Design</p>
+                </div>
+              </div>
+              <span class="material-symbols-outlined text-[18px] text-light-on-surface-muted" aria-hidden="true">arrow_forward</span>
+            </header>
+            <div class="flex items-baseline justify-between gap-unit-2 pt-unit-2 border-t border-light-border-subtle">
+              <span class="font-display text-headline-md text-light-on-surface tabular-nums" data-design-text-token="headline-md">78% Readiness</span>
+              <span class="font-mono text-mono-sm text-light-on-surface-muted tabular-nums" data-design-text-token="mono-sm">142 / 180 Solved</span>
+            </div>
+          </a>
+
+          <a href="#tuition" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full bg-light-surface border border-light-border rounded-lg p-unit-5 flex flex-col justify-between gap-unit-4 hover:border-light-primary transition-colors duration-state-change">
+            <header class="flex items-center justify-between gap-unit-3">
+              <div class="flex items-center gap-unit-3">
+                <div class="w-unit-10 h-unit-10 rounded bg-light-surface-secondary border border-light-border flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[20px] text-light-on-surface" aria-hidden="true">school</span>
+                </div>
+                <div>
+                  <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">RM Tuition Center</h3>
+                  <p class="font-label text-label-sm text-light-on-surface-muted" data-design-text-token="label-sm">Next: 17:30 Physics</p>
+                </div>
+              </div>
+              <span class="material-symbols-outlined text-[18px] text-light-on-surface-muted" aria-hidden="true">arrow_forward</span>
+            </header>
+            <div class="flex items-baseline justify-between gap-unit-2 pt-unit-2 border-t border-light-border-subtle">
+              <span class="font-display text-headline-md text-light-on-surface tabular-nums" data-design-text-token="headline-md">18 Students</span>
+              <span class="font-mono text-mono-sm text-light-success tabular-nums" data-design-text-token="mono-sm">94% Attendance</span>
+            </div>
+          </a>
+        </section>
+
+        <!-- Wellness, Habits & Personal Finance Micro-Row (3 Equal Cards) -->
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-unit-4 items-stretch">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface border border-light-border rounded-lg p-unit-4 flex items-center justify-between gap-unit-3">
+            <div>
+              <span class="font-label text-label-sm text-light-on-surface-muted block" data-design-text-token="label-sm">Sleep &amp; Hydration</span>
+              <span class="font-display text-headline-md text-light-on-surface tabular-nums" data-design-text-token="headline-md">7h 20m · 1.8L</span>
+            </div>
+            <span class="material-symbols-outlined text-[22px] text-light-on-surface-muted" aria-hidden="true">water_drop</span>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface border border-light-border rounded-lg p-unit-4 flex items-center justify-between gap-unit-3">
+            <div>
+              <span class="font-label text-label-sm text-light-on-surface-muted block" data-design-text-token="label-sm">Habit Consistency</span>
+              <span class="font-display text-headline-md text-light-on-surface tabular-nums" data-design-text-token="headline-md">12-Day Streak</span>
+            </div>
+            <span class="material-symbols-outlined text-[22px] text-light-on-surface-muted" aria-hidden="true">local_fire_department</span>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface border border-light-border rounded-lg p-unit-4 flex items-center justify-between gap-unit-3">
+            <div>
+              <span class="font-label text-label-sm text-light-on-surface-muted block" data-design-text-token="label-sm">Personal Budget Left</span>
+              <span class="font-display text-headline-md text-light-on-surface tabular-nums" data-design-text-token="headline-md">₹18,400</span>
+            </div>
+            <span class="material-symbols-outlined text-[22px] text-light-on-surface-muted" aria-hidden="true">account_balance_wallet</span>
+          </article>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+
+</body></html>
