@@ -438,7 +438,7 @@ export function ModuleCrudPage({
       {/* Filter, Sort & View Mode Toolbar */}
       <div className="m360-card p-3 flex flex-col md:flex-row md:items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2 flex-1">
-          <div className="flex items-center gap-2 flex-1 min-w-[200px] max-w-sm px-3 py-1.5 rounded border border-[var(--m360-border)] bg-[var(--m360-surface-secondary)]">
+          <div className="flex items-center gap-2 w-full sm:flex-1 sm:min-w-[180px] sm:max-w-sm px-3 py-2 sm:py-1.5 rounded border border-[var(--m360-border)] bg-[var(--m360-surface-secondary)]">
             <Search className="w-3.5 h-3.5 text-[var(--m360-text-muted)]" />
             <input
               value={search}

@@ -78,7 +78,7 @@ export function RecordDetailDrawer({
 
   return (
     <div className="fixed inset-0 z-50 bg-black/55 backdrop-blur-xs flex justify-end">
-      <div className="w-full max-w-xl bg-[var(--m360-surface)] border-l border-[var(--m360-border)] h-full flex flex-col shadow-2xl">
+      <div className="w-full sm:max-w-xl bg-[var(--m360-surface)] border-l border-[var(--m360-border)] h-[100dvh] flex flex-col shadow-2xl">
         {/* Header */}
         <div className="px-6 py-4 border-b border-[var(--m360-border)] flex items-start justify-between gap-3">
           <div className="min-w-0">

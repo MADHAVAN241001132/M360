@@ -212,13 +212,13 @@ function ConversationStudio() {
         </p>
       </div>
 
-      <div className="m360-card p-4 space-y-4">
-        <div className="flex flex-wrap gap-2.5 items-center pb-3 border-b border-[var(--m360-border)]">
+      <div className="m360-card p-3 sm:p-4 space-y-4">
+        <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2 items-center pb-3 border-b border-[var(--m360-border)]">
           <select
             value={provider}
             onChange={(e) => handleProviderChange(e.target.value as typeof provider)}
             aria-label="AI Provider"
-            className="px-2.5 py-1.5 text-xs rounded border border-[var(--m360-border)] bg-[var(--m360-surface-secondary)]"
+            className="w-full sm:w-auto px-2.5 py-2 sm:py-1.5 text-xs rounded border border-[var(--m360-border)] bg-[var(--m360-surface-secondary)]"
           >
             <option value="gemini">Google Gemini</option>
             <option value="openai">OpenAI</option>
@@ -230,7 +230,7 @@ function ConversationStudio() {
             onChange={(e) => setModel(e.target.value)}
             disabled={loadingModels || availableModels.length === 0}
             aria-label="AI Model"
-            className="px-2.5 py-1.5 text-xs rounded border border-[var(--m360-border)] bg-[var(--m360-surface-secondary)] font-mono max-w-[230px]"
+            className="w-full sm:w-auto px-2.5 py-2 sm:py-1.5 text-xs rounded border border-[var(--m360-border)] bg-[var(--m360-surface-secondary)] font-mono sm:max-w-[230px]"
           >
             {loadingModels ? (
               <option value="">Discovering models...</option>

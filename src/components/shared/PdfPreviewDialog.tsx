@@ -97,8 +97,8 @@ export function PdfPreviewDialog({
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-      <div className="m360-card w-full max-w-4xl max-h-[90vh] flex flex-col overflow-hidden">
+    <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-0 sm:p-4">
+      <div className="m360-card w-full max-w-4xl h-[100dvh] sm:h-auto sm:max-h-[90dvh] rounded-none sm:rounded-xl flex flex-col overflow-hidden">
         <div className="px-5 py-3.5 border-b border-[var(--m360-border)] flex items-center justify-between">
           <div className="flex items-center gap-2">
             <FileText className="w-4 h-4" />

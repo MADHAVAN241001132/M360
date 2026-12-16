@@ -668,7 +668,7 @@ function QuestionPaperStudio() {
         </div>
 
         <div className="flex flex-wrap items-center gap-3 pt-2">
-          <input value={title} onChange={(e) => setTitle(e.target.value)} className="flex-1 min-w-[240px] px-3 py-2 text-sm rounded border border-[var(--m360-border)] bg-[var(--m360-surface-secondary)]" />
+          <input value={title} onChange={(e) => setTitle(e.target.value)} className="w-full sm:flex-1 sm:min-w-[240px] px-3 py-2 text-sm rounded border border-[var(--m360-border)] bg-[var(--m360-surface-secondary)]" />
           <label className="inline-flex items-center gap-1.5 text-xs cursor-pointer">
             <input type="checkbox" checked={includeAnswerKey} onChange={(e) => setIncludeAnswerKey(e.target.checked)} />
             Include Answer Key
