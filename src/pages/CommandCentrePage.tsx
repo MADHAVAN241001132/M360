@@ -26,7 +26,7 @@ import {
 } from 'recharts';
 import { supabase } from '@/lib/supabase';
 import { useAuth } from '@/providers/AuthProvider';
-import { useAppStore } from '@/stores/app-store';
+import { useAppStore, type DashboardPreset } from '@/stores/app-store';
 import { useTasks } from '@/hooks/use-tasks';
 import { ADAPTIVE_DAY_MODES, calculateRealisticCapacity } from '@/engines/day-modes';
 import { M360_MODULES } from '@/lib/module-registry';
@@ -81,6 +81,18 @@ export const COMMAND_CENTRE_WIDGETS_40: WidgetMeta[] = [
   { id: 40, key: 'ai_quick_chat', title: 'AI quick conversation', span: 'lg:col-span-6' },
 ];
 
+const PRESET_VISIBLE_KEYS: Record<DashboardPreset, string[] | 'all'> = {
+  complete: 'all',
+  ceo: ['greeting', 'ai_briefing', 'top_priorities', 'zentro_overview', 'today_tasks', 'pending_tasks', 'deadlines', 'focus_timer', 'finance_summary', 'ai_quick_chat'],
+  placement: ['greeting', 'top_priorities', 'placement_readiness', 'coding_progress', 'today_tasks', 'focus_timer', 'habit_consistency', 'goal_progress', 'ai_quick_chat'],
+  teaching: ['greeting', 'tuition_overview', 'eduspark_overview', 'today_tasks', 'timeline', 'deadlines', 'quick_creation', 'ai_quick_chat'],
+  academic: ['greeting', 'college_overview', 'today_tasks', 'deadlines', 'focus_timer', 'workload_capacity', 'goal_progress', 'ai_quick_chat'],
+  wellness: ['greeting', 'workout_summary', 'sleep_summary', 'water_intake', 'mood_energy', 'habit_consistency', 'life_radar', 'family_commitments', 'recreation_plans'],
+  focus: ['greeting', 'focus_timer', 'top_priorities', 'today_tasks', 'workload_capacity', 'ai_quick_chat'],
+  weekend: ['greeting', 'family_commitments', 'recreation_plans', 'reading', 'quote', 'habit_consistency', 'life_radar', 'achievements'],
+  custom: 'all',
+};
+
 export function CommandCentrePage() {
   const { user } = useAuth();
   const {
@@ -91,6 +103,8 @@ export function CommandCentrePage() {
     setQuickCaptureOpen,
     setCommandPaletteOpen,
     hideFinancialBalances,
+    dashboardPreset,
+    setDashboardPreset,
   } = useAppStore();
   const { tasks, toggleDone } = useTasks();
 
@@ -450,19 +464,50 @@ export function CommandCentrePage() {
           </p>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          <select
+            value={dashboardPreset}
+            onChange={(e) => {
+              const next = e.target.value as DashboardPreset;
+              setDashboardPreset(next);
+              const allowed = PRESET_VISIBLE_KEYS[next];
+              if (allowed === 'all') {
+                setHiddenWidgets([]);
+                localStorage.setItem('m360-hidden-widgets', '[]');
+              } else {
+                const nextHidden = COMMAND_CENTRE_WIDGETS_40.filter((w) => !allowed.includes(w.key)).map((w) => w.key);
+                setHiddenWidgets(nextHidden);
+                localStorage.setItem('m360-hidden-widgets', JSON.stringify(nextHidden));
+              }
+            }}
+            aria-label="Dashboard Preset"
+            className="px-2.5 py-1.5 rounded-lg border border-[var(--m360-border)] bg-[var(--m360-surface)] text-xs font-medium"
+          >
+            <option value="complete">Preset: Complete Life</option>
+            <option value="ceo">Preset: CEO Mode</option>
+            <option value="placement">Preset: Placement Mode</option>
+            <option value="teaching">Preset: Teaching Mode</option>
+            <option value="academic">Preset: Academic Mode</option>
+            <option value="wellness">Preset: Wellness Mode</option>
+            <option value="focus">Preset: Focus Mode</option>
+            <option value="weekend">Preset: Weekend Mode</option>
+            <option value="custom">Preset: Custom</option>
+          </select>
           <button
             type="button"
             onClick={() => setCustomizing((c) => !c)}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-[var(--m360-border)] bg-[var(--m360-surface)] text-xs font-medium"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[var(--m360-border)] bg-[var(--m360-surface)] text-xs font-medium"
           >
             <SlidersHorizontal className="w-3.5 h-3.5" />
             {customizing ? 'Done Customizing' : 'Customize Widgets'}
           </button>
           <button
             type="button"
-            onClick={resetLayout}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-[var(--m360-border)] text-xs text-[var(--m360-text-muted)]"
+            onClick={() => {
+              setDashboardPreset('complete');
+              resetLayout();
+            }}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[var(--m360-border)] text-xs text-[var(--m360-text-muted)]"
           >
             <RotateCcw className="w-3.5 h-3.5" /> Reset
           </button>

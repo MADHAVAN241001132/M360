@@ -1,4 +1,4 @@
-import { useAppStore, type ThemeMode, type FontScale } from '@/stores/app-store';
+import { useAppStore, type ThemeMode, type FontScale, type CardDensity, type RadiusStyle } from '@/stores/app-store';
 import { SHARED_ENGINES_25 } from '@/engines/engine-registry';
 import { M360Logo } from '@/components/brand/M360Logo';
 
@@ -20,6 +20,10 @@ export function SettingsPage() {
     setAccentColor,
     fontScale,
     setFontScale,
+    cardDensity,
+    setCardDensity,
+    radiusStyle,
+    setRadiusStyle,
     reducedMotion,
     setReducedMotion,
     accessibleScrollbars,
@@ -41,13 +45,16 @@ export function SettingsPage() {
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <div className="m360-card p-5 space-y-4">
-          <h3 className="font-headline text-sm font-semibold">Appearance (4 Modes)</h3>
-          <div className="grid grid-cols-2 gap-2">
+          <h3 className="font-headline text-sm font-semibold">Appearance (7 Themes + Custom)</h3>
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
             {(
               [
+                { id: 'oled', label: 'OLED Monochrome' },
+                { id: 'midnight', label: 'Midnight Intelligence' },
+                { id: 'sage', label: 'Sage Balance' },
+                { id: 'cosmic', label: 'Cosmic Violet' },
                 { id: 'light', label: 'Premium Light' },
-                { id: 'oled', label: 'OLED Black (#000)' },
-                { id: 'soft-dark', label: 'Soft Dark (#18181B)' },
+                { id: 'soft-dark', label: 'Soft Graphite' },
                 { id: 'system', label: 'System Appearance' },
               ] as Array<{ id: ThemeMode; label: string }>
             ).map((t) => (
@@ -55,7 +62,7 @@ export function SettingsPage() {
                 key={t.id}
                 type="button"
                 onClick={() => setThemeMode(t.id)}
-                className={`px-3 py-2 rounded text-xs font-medium border text-left ${
+                className={`px-3 py-2 rounded-lg text-xs font-medium border text-left ${
                   themeMode === t.id
                     ? 'bg-[var(--m360-primary)] text-[var(--m360-on-primary)] border-[var(--m360-primary)]'
                     : 'border-[var(--m360-border)]'
@@ -64,6 +71,43 @@ export function SettingsPage() {
                 {t.label}
               </button>
             ))}
+          </div>
+
+          <div className="grid grid-cols-2 gap-3 pt-1">
+            <div>
+              <div className="text-[11px] font-medium text-[var(--m360-text-muted)] mb-1">Card Density</div>
+              <div className="flex gap-1.5">
+                {(['comfortable', 'compact'] as CardDensity[]).map((d) => (
+                  <button
+                    key={d}
+                    type="button"
+                    onClick={() => setCardDensity(d)}
+                    className={`flex-1 px-2.5 py-1.5 rounded text-xs capitalize border ${
+                      cardDensity === d ? 'bg-[var(--m360-primary)] text-[var(--m360-on-primary)]' : 'border-[var(--m360-border)]'
+                    }`}
+                  >
+                    {d}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div>
+              <div className="text-[11px] font-medium text-[var(--m360-text-muted)] mb-1">Corner Radius</div>
+              <div className="flex gap-1.5">
+                {(['sharp', 'rounded', 'pill'] as RadiusStyle[]).map((r) => (
+                  <button
+                    key={r}
+                    type="button"
+                    onClick={() => setRadiusStyle(r)}
+                    className={`flex-1 px-2 py-1.5 rounded text-xs capitalize border ${
+                      radiusStyle === r ? 'bg-[var(--m360-primary)] text-[var(--m360-on-primary)]' : 'border-[var(--m360-border)]'
+                    }`}
+                  >
+                    {r}
+                  </button>
+                ))}
+              </div>
+            </div>
           </div>
 
           <div className="space-y-2 pt-2">

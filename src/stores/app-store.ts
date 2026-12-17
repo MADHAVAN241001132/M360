@@ -1,14 +1,36 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 
-export type ThemeMode = 'light' | 'oled' | 'soft-dark' | 'system';
+export type ThemeMode =
+  | 'light'
+  | 'oled'
+  | 'soft-dark'
+  | 'midnight'
+  | 'sage'
+  | 'cosmic'
+  | 'system';
 export type FontScale = 'sm' | 'md' | 'lg';
+export type CardDensity = 'comfortable' | 'compact';
+export type RadiusStyle = 'sharp' | 'rounded' | 'pill';
+export type DashboardPreset =
+  | 'complete'
+  | 'ceo'
+  | 'placement'
+  | 'teaching'
+  | 'academic'
+  | 'wellness'
+  | 'focus'
+  | 'weekend'
+  | 'custom';
 
 interface AppState {
   themeMode: ThemeMode;
   accentColor: string;
   moduleAccentsEnabled: boolean;
   fontScale: FontScale;
+  cardDensity: CardDensity;
+  radiusStyle: RadiusStyle;
+  dashboardPreset: DashboardPreset;
   reducedMotion: boolean;
   accessibleScrollbars: boolean;
   lowBandwidthMode: boolean;
@@ -26,6 +48,9 @@ interface AppState {
   setAccentColor: (color: string) => void;
   setModuleAccentsEnabled: (v: boolean) => void;
   setFontScale: (scale: FontScale) => void;
+  setCardDensity: (density: CardDensity) => void;
+  setRadiusStyle: (radius: RadiusStyle) => void;
+  setDashboardPreset: (preset: DashboardPreset) => void;
   setReducedMotion: (v: boolean) => void;
   setAccessibleScrollbars: (v: boolean) => void;
   setLowBandwidthMode: (v: boolean) => void;
@@ -47,6 +72,9 @@ export const useAppStore = create<AppState>()(
       accentColor: '#2563EB',
       moduleAccentsEnabled: true,
       fontScale: 'md',
+      cardDensity: 'comfortable',
+      radiusStyle: 'rounded',
+      dashboardPreset: 'complete',
       reducedMotion: false,
       accessibleScrollbars: false,
       lowBandwidthMode: false,
@@ -64,6 +92,9 @@ export const useAppStore = create<AppState>()(
       setAccentColor: (accentColor) => set({ accentColor }),
       setModuleAccentsEnabled: (moduleAccentsEnabled) => set({ moduleAccentsEnabled }),
       setFontScale: (fontScale) => set({ fontScale }),
+      setCardDensity: (cardDensity) => set({ cardDensity }),
+      setRadiusStyle: (radiusStyle) => set({ radiusStyle }),
+      setDashboardPreset: (dashboardPreset) => set({ dashboardPreset }),
       setReducedMotion: (reducedMotion) => set({ reducedMotion }),
       setAccessibleScrollbars: (accessibleScrollbars) => set({ accessibleScrollbars }),
       setLowBandwidthMode: (lowBandwidthMode) => set({ lowBandwidthMode }),
@@ -92,6 +123,9 @@ export const useAppStore = create<AppState>()(
         accentColor: state.accentColor,
         moduleAccentsEnabled: state.moduleAccentsEnabled,
         fontScale: state.fontScale,
+        cardDensity: state.cardDensity,
+        radiusStyle: state.radiusStyle,
+        dashboardPreset: state.dashboardPreset,
         reducedMotion: state.reducedMotion,
         accessibleScrollbars: state.accessibleScrollbars,
         lowBandwidthMode: state.lowBandwidthMode,

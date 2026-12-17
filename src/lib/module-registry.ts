@@ -291,5 +291,6 @@ export const SYSTEM_WORKSPACES = [
   { id: 'sync', name: 'Offline & Sync Centre', route: '/system/sync', prefix: 'SYN' },
   { id: 'security', name: 'Security & Audit Centre', route: '/system/security', prefix: 'SEC' },
   { id: 'automation', name: 'Automation Studio', route: '/system/automation', prefix: 'AUT' },
+  { id: 'documents', name: 'Document & Media Centre', route: '/system/documents', prefix: 'DOC' },
   { id: 'settings', name: 'System Settings & PWA', route: '/settings', prefix: 'SET' },
 ];

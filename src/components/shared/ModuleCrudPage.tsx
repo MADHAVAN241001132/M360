@@ -859,6 +859,8 @@ export function ModuleCrudPage({
       <RecordDetailDrawer
         record={selectedRecord}
         title={displayTitle}
+        moduleId={moduleId}
+        entityType={tableName}
         fields={fields}
         onClose={() => setSelectedRecord(null)}
         onEdit={openEditForm}

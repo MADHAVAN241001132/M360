@@ -1,9 +1,12 @@
-import { Calendar, Copy, Edit3, Archive, RotateCcw, Trash2, X, FileText, Clock } from 'lucide-react';
+import { Calendar, Copy, Edit3, Archive, RotateCcw, Trash2, X, FileText, Clock, Paperclip } from 'lucide-react';
 import type { FieldSpec } from './ModuleCrudPage';
+import { UniversalFileManager } from './UniversalFileManager';
 
 interface RecordDetailDrawerProps {
   record: (Record<string, unknown> & { id: string }) | null;
   title: string;
+  moduleId?: string;
+  entityType?: string;
   fields: FieldSpec[];
   onClose: () => void;
   onEdit: (row: Record<string, unknown> & { id: string }) => void;
@@ -43,6 +46,8 @@ function formatFieldValue(key: string, val: unknown): string {
 export function RecordDetailDrawer({
   record,
   title,
+  moduleId = 'knowledge',
+  entityType = 'record',
   fields,
   onClose,
   onEdit,
@@ -165,6 +170,19 @@ export function RecordDetailDrawer({
                   </div>
                 );
               })}
+          </div>
+
+          {/* Linked Documents & Attachments */}
+          <div className="pt-4 border-t border-[var(--m360-border)] space-y-3">
+            <div className="text-[11px] font-semibold uppercase tracking-wider text-[var(--m360-text-muted)] flex items-center gap-1.5">
+              <Paperclip className="w-3.5 h-3.5" /> Linked Files & Attachments
+            </div>
+            <UniversalFileManager
+              moduleId={moduleId}
+              entityType={entityType}
+              entityId={record.id}
+              compact
+            />
           </div>
 
           {/* Activity & Timestamps */}

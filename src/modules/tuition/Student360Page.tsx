@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, Calendar, CheckCircle2, FileText, MessageSquare, Phone, User, Wallet } from 'lucide-react';
 import { useSupabaseTable } from '@/hooks/use-supabase-table';
 import { PdfPreviewDialog } from '@/components/shared/PdfPreviewDialog';
+import { UniversalFileManager } from '@/components/shared/UniversalFileManager';
 
 interface StudentRow {
   id: string;
@@ -411,6 +412,17 @@ export function Student360Page() {
             </div>
           )}
         </div>
+      </div>
+
+      {/* Student Documents & Report Attachments */}
+      <div className="m360-card p-5 space-y-3">
+        <h3 className="font-headline text-sm font-semibold">Student Documents & Attachments</h3>
+        <UniversalFileManager
+          moduleId="tuition"
+          entityType="tuition_students"
+          entityId={student.id}
+          compact
+        />
       </div>
 
       <PdfPreviewDialog

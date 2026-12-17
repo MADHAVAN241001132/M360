@@ -96,8 +96,9 @@ export function AppShell({ children }: { children: ReactNode }) {
   const isPinned = pinnedRoutes.includes(location.pathname);
 
   const cycleTheme = () => {
-    const order = ['light', 'oled', 'soft-dark', 'system'] as const;
-    const next = order[(order.indexOf(themeMode) + 1) % order.length];
+    const order = ['light', 'oled', 'soft-dark', 'midnight', 'sage', 'cosmic', 'system'] as const;
+    const idx = order.indexOf(themeMode);
+    const next = order[(idx === -1 ? 0 : idx + 1) % order.length];
     setThemeMode(next);
   };
 
