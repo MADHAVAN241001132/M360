@@ -19,6 +19,7 @@ import { useAuth } from '@/providers/AuthProvider';
 import { Student360Page } from './Student360Page';
 import { BatchDetailsPage } from './BatchDetailsPage';
 import { logGlobalActivity } from '@/engines/relationship-engine';
+import { ModuleHeroBanner } from '@/components/shared/ModuleHeroBanner';
 
 interface TuitionBatch {
   id: string;
@@ -92,29 +93,40 @@ function TuitionDashboard() {
   const students = useSupabaseTable<TuitionStudent>('tuition_students');
   const batches = useSupabaseTable<TuitionBatch>('tuition_batches');
   const tests = useSupabaseTable<TuitionTest>('tuition_tests');
-  const syllabus = useSupabaseTable<{ id: string; status: string }>('tuition_syllabus');
+  const syllabus = useSupabaseTable<{ id: string; subject: string; status: string }>('tuition_syllabus');
   const activeStudents = students.data.filter((s) => s.status !== 'archived');
   const pendingFees = activeStudents.filter((s) => s.fee_status !== 'paid').length;
   const taughtCount = syllabus.data.filter((s) => s.status === 'taught' || s.status === 'revised').length;
 
+  const subjectProgress = (['Physics', 'Mathematics', 'Chemistry'] as const).map((subj) => {
+    const items = syllabus.data.filter((s) => s.subject === subj);
+    const done = items.filter((s) => s.status === 'taught' || s.status === 'revised').length;
+    const pct = items.length > 0 ? Math.round((done / items.length) * 100) : 0;
+    return { subject: subj, total: items.length, done, pct };
+  });
+
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div>
-          <h2 className="font-headline text-xl font-semibold">RM Tuition Center</h2>
-          <p className="text-xs text-[var(--m360-text-muted)]">
-            Tamil Nadu State Board Class 11 & 12 Physics, Mathematics & Chemistry · Student 360° Connected Ecosystem
-          </p>
-        </div>
-        <div className="flex flex-wrap gap-2">
-          <Link to="/tuition/students" className="px-3.5 py-2 rounded border border-[var(--m360-border)] text-xs font-medium">
-            Manage Students
-          </Link>
-          <Link to="/tuition/paper-studio" className="px-3.5 py-2 rounded bg-[var(--m360-primary)] text-[var(--m360-on-primary)] text-xs font-medium">
-            70-Mark Paper Studio
-          </Link>
-        </div>
-      </div>
+      <ModuleHeroBanner
+        badge="06 · RM Tuition Center"
+        title="Teach. Inspire. Transform."
+        subtitle="Tamil Nadu State Board Class 11 & 12 Physics, Mathematics & Chemistry · Student 360° Connected Ecosystem"
+        accentHex="#8B5CF6"
+        privacyLevel={1}
+        actions={
+          <>
+            <Link to="/tuition/students" className="px-3.5 py-2 rounded-xl border border-[var(--m360-border)] bg-[var(--m360-surface)] text-xs font-medium">
+              Manage Students
+            </Link>
+            <Link to="/tuition/attendance" className="px-3.5 py-2 rounded-xl border border-[var(--m360-border)] bg-[var(--m360-surface)] text-xs font-medium">
+              Take Attendance
+            </Link>
+            <Link to="/tuition/paper-studio" className="px-3.5 py-2 rounded-xl bg-[var(--m360-primary)] text-[var(--m360-on-primary)] text-xs font-medium">
+              70-Mark Paper Studio
+            </Link>
+          </>
+        }
+      />
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
         <div className="m360-card p-4">
@@ -137,13 +149,68 @@ function TuitionDashboard() {
         </div>
       </div>
 
+      {/* Batch Roster Distribution & Subject Syllabus Progress */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div className="m360-card p-5 space-y-3">
+          <div className="flex items-center justify-between">
+            <h3 className="font-headline text-sm font-semibold">Batch-wise Student Count</h3>
+            <Link to="/tuition/batches" className="text-xs text-[var(--m360-text-muted)] hover:underline">View Batches →</Link>
+          </div>
+          {batches.data.length === 0 ? (
+            <p className="text-xs text-[var(--m360-text-muted)]">No batches created yet.</p>
+          ) : (
+            <div className="space-y-2.5">
+              {batches.data.map((b) => {
+                const count = activeStudents.filter((s) => s.batch_id === b.id).length;
+                const pct = activeStudents.length > 0 ? Math.round((count / activeStudents.length) * 100) : 0;
+                return (
+                  <Link key={b.id} to={`/tuition/batches/${b.id}`} className="block space-y-1 group">
+                    <div className="flex justify-between text-xs">
+                      <span className="font-medium group-hover:underline">{b.name} ({b.grade} · {b.subject})</span>
+                      <span className="font-mono tabular-nums">{count} students</span>
+                    </div>
+                    <div className="h-2 rounded-full bg-[var(--m360-surface-secondary)] overflow-hidden">
+                      <div className="h-full bg-violet-500 rounded-full" style={{ width: `${Math.max(4, pct)}%` }} />
+                    </div>
+                  </Link>
+                );
+              })}
+            </div>
+          )}
+        </div>
+
+        <div className="m360-card p-5 space-y-3">
+          <div className="flex items-center justify-between">
+            <h3 className="font-headline text-sm font-semibold">Subject-wise Syllabus Progress (PCM)</h3>
+            <Link to="/tuition/syllabus" className="text-xs text-[var(--m360-text-muted)] hover:underline">Syllabus →</Link>
+          </div>
+          <div className="space-y-3">
+            {subjectProgress.map((sp) => (
+              <div key={sp.subject} className="space-y-1">
+                <div className="flex justify-between text-xs">
+                  <span className="font-medium">{sp.subject}</span>
+                  <span className="font-mono tabular-nums text-[var(--m360-text-muted)]">
+                    {sp.total > 0 ? `${sp.done}/${sp.total} (${sp.pct}%)` : 'Not tracked yet'}
+                  </span>
+                </div>
+                <div className="h-2 rounded-full bg-[var(--m360-surface-secondary)] overflow-hidden">
+                  <div className="h-full bg-emerald-500 rounded-full" style={{ width: `${sp.pct}%` }} />
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
       <div className="m360-card p-5 space-y-3">
         <h3 className="font-headline text-sm font-semibold flex items-center gap-2"><FileSpreadsheet className="w-4 h-4" /> Tuition Workspaces</h3>
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2 text-xs">
           {[
             { label: 'Students & 360° Profiles', to: '/tuition/students' },
-            { label: 'Batches', to: '/tuition/batches' },
-            { label: 'Attendance Roster', to: '/tuition/attendance' },
+            { label: 'Batches & Rosters', to: '/tuition/batches' },
+            { label: 'Class Scheduling', to: '/tuition/classes' },
+            { label: 'Subjects (PCM)', to: '/tuition/subjects' },
+            { label: 'Attendance Workflow', to: '/tuition/attendance' },
             { label: 'Syllabus (PCM)', to: '/tuition/syllabus' },
             { label: 'Homework', to: '/tuition/homework' },
             { label: 'Question Bank', to: '/tuition/questions' },
@@ -154,7 +221,7 @@ function TuitionDashboard() {
             { label: 'Parent Comms', to: '/tuition/parents' },
             { label: 'Study Materials', to: '/tuition/materials' },
           ].map((item) => (
-            <Link key={item.to} to={item.to} className="flex items-center justify-between px-3 py-2 rounded border border-[var(--m360-border)] hover:bg-[var(--m360-surface-secondary)]">
+            <Link key={item.to} to={item.to} className="flex items-center justify-between px-3 py-2.5 rounded-xl border border-[var(--m360-border)] hover:bg-[var(--m360-surface-secondary)]">
               <span>{item.label}</span>
               <ArrowUpRight className="w-3.5 h-3.5 text-[var(--m360-text-muted)]" />
             </Link>

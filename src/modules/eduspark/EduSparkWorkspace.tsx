@@ -4,6 +4,7 @@ import { ArrowUpRight, GraduationCap, Users, Calendar, Building2 } from 'lucide-
 import { ModuleCrudPage } from '@/components/shared/ModuleCrudPage';
 import { useSupabaseTable } from '@/hooks/use-supabase-table';
 import { Institution360Page, Mentee360Page, ProgramDetailsPage } from './EduSparkProfiles';
+import { ModuleHeroBanner } from '@/components/shared/ModuleHeroBanner';
 
 function EduSparkDashboard() {
   const mentees = useSupabaseTable<{ id: string }>('eduspark_mentees');
@@ -19,17 +20,18 @@ function EduSparkDashboard() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div>
-          <h2 className="font-headline text-xl font-semibold">EduSpark · Founder Command Centre</h2>
-          <p className="text-xs text-[var(--m360-text-muted)]">
-            Independent educational initiative · Mentorship, workshops, outreach & verified social impact
-          </p>
-        </div>
-        <Link to="/eduspark/sessions" className="px-3.5 py-2 rounded bg-[var(--m360-primary)] text-[var(--m360-on-primary)] text-xs font-medium">
-          + Schedule Session
-        </Link>
-      </div>
+      <ModuleHeroBanner
+        badge="07 · EduSpark Initiative"
+        title="Inspire. Mentor. Empower."
+        subtitle="Mentorship sessions, career roadmaps, school/college outreach, workshops & verified social impact"
+        accentHex="#10B981"
+        privacyLevel={2}
+        actions={
+          <Link to="/eduspark/sessions" className="px-3.5 py-2 rounded-xl bg-[var(--m360-primary)] text-[var(--m360-on-primary)] text-xs font-medium">
+            + Schedule Session
+          </Link>
+        }
+      />
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
         <div className="m360-card p-4">

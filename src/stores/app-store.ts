@@ -68,8 +68,8 @@ interface AppState {
 export const useAppStore = create<AppState>()(
   persist(
     (set) => ({
-      themeMode: 'light',
-      accentColor: '#2563EB',
+      themeMode: 'midnight',
+      accentColor: '#8B5CF6',
       moduleAccentsEnabled: true,
       fontScale: 'md',
       cardDensity: 'comfortable',

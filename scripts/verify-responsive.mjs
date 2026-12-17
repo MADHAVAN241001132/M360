@@ -124,11 +124,20 @@ async function main() {
   await page.waitForSelector('text=M360_BROWSER_AI_OK', { timeout: 25_000 });
   await page.screenshot({ path: path.join(screenshotDir, 'mobile-ai-390x844.png') });
 
-  // Desktop screenshot at 1440x900
+  // Desktop screenshots at 1440x900 across redesigned modules
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto(`${BASE_URL}/`, { waitUntil: 'networkidle' });
-  await page.waitForTimeout(500);
-  await page.screenshot({ path: path.join(screenshotDir, 'desktop-command-centre-1440x900.png') });
+  for (const shot of [
+    { route: '/', file: 'desktop-command-centre-1440x900.png' },
+    { route: '/tuition', file: 'desktop-tuition-1440x900.png' },
+    { route: '/zentro', file: 'desktop-zentro-1440x900.png' },
+    { route: '/placement', file: 'desktop-placement-1440x900.png' },
+    { route: '/eduspark', file: 'desktop-eduspark-1440x900.png' },
+    { route: '/settings', file: 'desktop-settings-1440x900.png' },
+  ]) {
+    await page.goto(`${BASE_URL}${shot.route}`, { waitUntil: 'networkidle' });
+    await page.waitForTimeout(450);
+    await page.screenshot({ path: path.join(screenshotDir, shot.file) });
+  }
 
   await browser.close();
 

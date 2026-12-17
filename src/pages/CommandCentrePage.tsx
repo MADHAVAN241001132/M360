@@ -116,6 +116,7 @@ export function CommandCentrePage() {
     }
   });
   const [customizing, setCustomizing] = useState(false);
+  const [balanceTab, setBalanceTab] = useState<'universe' | 'progress' | 'balance'>('universe');
   const [pomodoroSec, setPomodoroSec] = useState(25 * 60);
   const [pomodoroRunning, setPomodoroRunning] = useState(false);
   const [quickNote, setQuickNote] = useState(() => localStorage.getItem('m360-quick-note') ?? '');
@@ -583,35 +584,73 @@ export function CommandCentrePage() {
         </div>
 
         <div className="m360-card p-5 lg:col-span-5 space-y-3">
-          <div className="flex items-center justify-between">
+          <div className="flex items-center justify-between gap-2">
             <span className="text-[11px] font-mono uppercase tracking-wider text-[var(--m360-text-muted)]">
-              Life in Numbers
+              Life Balance 360°
             </span>
-            <Link to="/analytics" className="text-[11px] hover:underline text-[var(--m360-text-muted)]">
-              Analytics →
-            </Link>
+            <div className="inline-flex rounded-full border border-[var(--m360-border)] bg-[var(--m360-surface-secondary)] p-0.5 text-[10px]">
+              {(['universe', 'progress', 'balance'] as const).map((t) => (
+                <button
+                  key={t}
+                  type="button"
+                  onClick={() => setBalanceTab(t)}
+                  className={`px-2.5 py-0.5 rounded-full capitalize ${
+                    balanceTab === t ? 'bg-[var(--m360-primary)] text-[var(--m360-on-primary)] font-medium' : 'text-[var(--m360-text-muted)]'
+                  }`}
+                >
+                  {t}
+                </button>
+              ))}
+            </div>
           </div>
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-            {[
-              { label: 'Open Tasks', val: openTasks.length, to: '/planner' },
-              { label: 'Habits Today', val: `${summary.habits_done_today ?? 0}/${summary.habits_total ?? 0}`, to: '/habits' },
-              { label: 'ZENTRO Proj', val: summary.zentro_active_projects ?? 0, to: '/zentro/projects' },
-              { label: 'RM Tuition', val: summary.tuition_students ?? 0, to: '/tuition/students' },
-              { label: 'DSA Solved', val: summary.dsa_solved ?? 0, to: '/placement/problems' },
-              { label: 'Active Goals', val: summary.goals_active ?? 0, to: '/goals' },
-            ].map((tile) => (
-              <Link
-                key={tile.label}
-                to={tile.to}
-                className="p-3 rounded-xl border border-[var(--m360-border-subtle)] bg-[var(--m360-surface-secondary)]/60 hover:border-[var(--m360-primary)]/40 transition-colors"
-              >
-                <div className="font-display text-lg font-bold tabular-nums">{tile.val}</div>
-                <div className="text-[10px] uppercase tracking-wider text-[var(--m360-text-muted)] truncate">
-                  {tile.label}
+
+          {balanceTab === 'universe' ? (
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+              {[
+                { label: 'Open Tasks', val: openTasks.length, to: '/planner' },
+                { label: 'Habits Today', val: `${summary.habits_done_today ?? 0}/${summary.habits_total ?? 0}`, to: '/habits' },
+                { label: 'ZENTRO Proj', val: summary.zentro_active_projects ?? 0, to: '/zentro/projects' },
+                { label: 'RM Tuition', val: summary.tuition_students ?? 0, to: '/tuition/students' },
+                { label: 'DSA Solved', val: summary.dsa_solved ?? 0, to: '/placement/problems' },
+                { label: 'Active Goals', val: summary.goals_active ?? 0, to: '/goals' },
+              ].map((tile) => (
+                <Link
+                  key={tile.label}
+                  to={tile.to}
+                  className="p-2.5 rounded-xl border border-[var(--m360-border-subtle)] bg-[var(--m360-surface-secondary)]/70 hover:border-[var(--m360-primary)]/50 transition-colors"
+                >
+                  <div className="font-display text-lg font-bold tabular-nums">{tile.val}</div>
+                  <div className="text-[10px] uppercase tracking-wider text-[var(--m360-text-muted)] truncate">
+                    {tile.label}
+                  </div>
+                </Link>
+              ))}
+            </div>
+          ) : balanceTab === 'progress' ? (
+            <div className="space-y-2 pt-1">
+              {radarData.map((r) => (
+                <div key={r.dim} className="space-y-0.5 text-xs">
+                  <div className="flex justify-between">
+                    <span>{r.dim}</span>
+                    <span className="font-mono tabular-nums text-[var(--m360-text-muted)]">{r.score > 0 ? `${Math.round(r.score)}%` : 'Not tracked yet'}</span>
+                  </div>
+                  <div className="h-1.5 rounded-full bg-[var(--m360-surface-secondary)] overflow-hidden">
+                    <div className="h-full bg-[var(--m360-primary)] rounded-full" style={{ width: `${Math.min(100, r.score)}%` }} />
+                  </div>
                 </div>
-              </Link>
-            ))}
-          </div>
+              ))}
+            </div>
+          ) : (
+            <div className="h-44">
+              <ResponsiveContainer width="100%" height="100%">
+                <RadarChart data={radarData}>
+                  <PolarGrid stroke="var(--m360-border)" />
+                  <PolarAngleAxis dataKey="dim" tick={{ fill: 'var(--m360-text-muted)', fontSize: 10 }} />
+                  <Radar dataKey="score" stroke="var(--m360-primary)" fill="var(--m360-primary)" fillOpacity={0.3} />
+                </RadarChart>
+              </ResponsiveContainer>
+            </div>
+          )}
         </div>
       </div>
 

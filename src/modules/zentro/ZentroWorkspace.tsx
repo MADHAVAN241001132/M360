@@ -7,6 +7,7 @@ import { useSupabaseTable } from '@/hooks/use-supabase-table';
 import { useTasks } from '@/hooks/use-tasks';
 import { EntitySelector } from '@/components/shared/EntitySelector';
 import { ActionableLink } from '@/components/shared/ContactActions';
+import { ModuleHeroBanner } from '@/components/shared/ModuleHeroBanner';
 import { exportStructuredPDF } from '@/engines/export-engine';
 import { ZentroClient360Page, ZentroProject360Page, ZentroTeam360Page } from './ZentroProfiles';
 
@@ -18,7 +19,7 @@ interface FinEntry {
 }
 
 function ZentroDashboard() {
-  const projects = useSupabaseTable<{ id: string; stage: string; name: string }>('zentro_projects');
+  const projects = useSupabaseTable<{ id: string; stage: string; name: string; progress_percent?: number }>('zentro_projects');
   const products = useSupabaseTable<{ id: string; stage: string }>('zentro_products');
   const team = useSupabaseTable<{ id: string; workload_percent: number }>('zentro_team_members');
   const clients = useSupabaseTable<{ id: string }>('zentro_clients');
@@ -51,22 +52,26 @@ function ZentroDashboard() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div>
-          <h2 className="font-headline text-xl font-semibold">ZENTRO Networks · CEO Command Centre</h2>
-          <p className="text-xs text-[var(--m360-text-muted)]">
-            Private CEO operating system · Business finance strictly isolated from Personal Finance
-          </p>
-        </div>
-        <div className="flex gap-2">
-          <Link to="/zentro/projects" className="px-3 py-1.5 rounded bg-[var(--m360-primary)] text-[var(--m360-on-primary)] text-xs font-medium">
-            + Project
-          </Link>
-          <Link to="/zentro/proposals" className="px-3 py-1.5 rounded border border-[var(--m360-border)] text-xs font-medium">
-            + Quotation
-          </Link>
-        </div>
-      </div>
+      <ModuleHeroBanner
+        badge="04 · ZENTRO Networks"
+        title="Connect. Create. Conquer."
+        subtitle="CEO Command Centre · Projects, Products, CRM Pipeline, Team & Business Finance (strictly isolated from Personal Finance)"
+        accentHex="#38BDF8"
+        privacyLevel={2}
+        actions={
+          <>
+            <Link to="/zentro/projects" className="px-3.5 py-2 rounded-xl bg-[var(--m360-primary)] text-[var(--m360-on-primary)] text-xs font-medium">
+              + Project
+            </Link>
+            <Link to="/zentro/meetings" className="px-3.5 py-2 rounded-xl border border-[var(--m360-border)] bg-[var(--m360-surface)] text-xs font-medium">
+              Schedule Meeting
+            </Link>
+            <Link to="/zentro/proposals" className="px-3.5 py-2 rounded-xl border border-[var(--m360-border)] bg-[var(--m360-surface)] text-xs font-medium">
+              + Quotation
+            </Link>
+          </>
+        }
+      />
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
         <div className="m360-card p-4">

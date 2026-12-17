@@ -53,6 +53,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   const [isOnline, setIsOnline] = useState(navigator.onLine);
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
+  const [showAllModulesInSidebar, setShowAllModulesInSidebar] = useState(false);
 
   useEffect(() => {
     recordRecentRoute(location.pathname);
@@ -201,12 +202,12 @@ export function AppShell({ children }: { children: ReactNode }) {
         </div>
       </aside>
 
-      {/* Desktop Contextual Sidebar (240px, collapsible) */}
+      {/* Desktop Contextual Sidebar (240px, collapsible & context-focused) */}
       {!sidebarCollapsed && (
         <aside className="hidden xl:flex flex-col w-[240px] shrink-0 border-r border-[var(--m360-border)] bg-[var(--m360-surface)] sticky top-0 h-screen overflow-y-auto m360-scroll-hidden">
-          <div className="h-14 px-4 flex items-center justify-between border-b border-[var(--m360-border)]">
-            <span className="font-headline text-xs font-semibold uppercase tracking-wider text-[var(--m360-text-muted)]">
-              Dimensions (19)
+          <div className="h-14 px-4 flex items-center justify-between border-b border-[var(--m360-border)] shrink-0">
+            <span className="font-headline text-xs font-semibold uppercase tracking-wider text-[var(--m360-text)] truncate">
+              {currentModule ? currentModule.shortName : 'M360 Navigation'}
             </span>
             <button
               type="button"
@@ -222,8 +223,8 @@ export function AppShell({ children }: { children: ReactNode }) {
             {currentModule && MODULE_SUBMODULES[currentModule.id] && (
               <div className="pb-3 border-b border-[var(--m360-border)]">
                 <div className="px-2 pb-1.5 flex items-center justify-between">
-                  <span className="text-[11px] font-semibold uppercase tracking-wider text-[var(--m360-text)]">
-                    {currentModule.shortName} Workspaces
+                  <span className="text-[10px] font-semibold uppercase tracking-wider text-[var(--m360-text-muted)]">
+                    Workspaces
                   </span>
                   <span className="font-mono text-[10px] text-[var(--m360-text-muted)]">
                     {MODULE_SUBMODULES[currentModule.id].length}
@@ -236,9 +237,9 @@ export function AppShell({ children }: { children: ReactNode }) {
                       to={sub.route}
                       end={sub.route === currentModule.route}
                       className={({ isActive }) =>
-                        `flex items-center justify-between px-2.5 py-1.5 rounded text-xs transition-colors ${
+                        `flex items-center justify-between px-2.5 py-2 rounded-lg text-xs transition-colors ${
                           isActive
-                            ? 'bg-[var(--m360-primary)] text-[var(--m360-on-primary)] font-medium'
+                            ? 'bg-[var(--m360-primary)] text-[var(--m360-on-primary)] font-medium shadow-sm'
                             : 'text-[var(--m360-text-muted)] hover:bg-[var(--m360-surface-secondary)] hover:text-[var(--m360-text)]'
                         }`
                       }
@@ -252,11 +253,11 @@ export function AppShell({ children }: { children: ReactNode }) {
             )}
 
             <div>
-              <div className="px-2 pb-1 text-[11px] font-medium uppercase tracking-wider text-[var(--m360-text-muted)]">
+              <div className="px-2 pb-1 text-[10px] font-semibold uppercase tracking-wider text-[var(--m360-text-muted)]">
                 Pinned
               </div>
               <div className="space-y-0.5">
-                {pinnedRoutes.map((route) => {
+                {pinnedRoutes.slice(0, 6).map((route) => {
                   const mod = M360_MODULES.find((m) => m.route === route);
                   const label = route === '/' ? 'Command Centre' : mod?.shortName ?? route;
                   return (
@@ -265,7 +266,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                       to={route}
                       end={route === '/'}
                       className={({ isActive }) =>
-                        `block px-2.5 py-1.5 rounded text-xs font-medium truncate ${
+                        `block px-2.5 py-1.5 rounded-lg text-xs font-medium truncate ${
                           isActive
                             ? 'bg-[var(--m360-surface-secondary)] text-[var(--m360-text)]'
                             : 'text-[var(--m360-text-muted)] hover:text-[var(--m360-text)]'
@@ -279,55 +280,80 @@ export function AppShell({ children }: { children: ReactNode }) {
               </div>
             </div>
 
-            <div>
-              <div className="px-2 pb-1 text-[11px] font-medium uppercase tracking-wider text-[var(--m360-text-muted)]">
-                All Modules
-              </div>
-              <div className="space-y-0.5">
-                {M360_MODULES.map((m) => (
-                  <NavLink
-                    key={m.id}
-                    to={m.route}
-                    className={({ isActive }) =>
-                      `flex items-center justify-between px-2.5 py-1.5 rounded text-xs transition-colors ${
-                        isActive
-                          ? 'bg-[var(--m360-primary)] text-[var(--m360-on-primary)] font-medium'
-                          : 'text-[var(--m360-text-muted)] hover:bg-[var(--m360-surface-secondary)] hover:text-[var(--m360-text)]'
-                      }`
-                    }
-                  >
-                    <span className="truncate">
-                      <span className="font-mono text-[10px] opacity-70 mr-1.5">{m.number}</span>
-                      {m.shortName}
-                    </span>
-                    <span className="font-mono text-[10px] opacity-60">L{m.aiPrivacyLevel}</span>
-                  </NavLink>
+            {(!currentModule || showAllModulesInSidebar) && (
+              <>
+                {[
+                  { title: 'Core Workspaces', ids: ['zentro', 'tuition', 'eduspark', 'placement', 'college'] },
+                  { title: 'Personal Life', ids: ['health', 'finance', 'family', 'english', 'recreation', 'journal'] },
+                  { title: 'Growth & Intelligence', ids: ['planner', 'goals', 'habits', 'personal-dev', 'knowledge', 'achievements', 'ai', 'analytics'] },
+                ].map((group) => (
+                  <div key={group.title}>
+                    <div className="px-2 pb-1 text-[10px] font-semibold uppercase tracking-wider text-[var(--m360-text-muted)]">
+                      {group.title}
+                    </div>
+                    <div className="space-y-0.5">
+                      {M360_MODULES.filter((m) => group.ids.includes(m.id)).map((m) => (
+                        <NavLink
+                          key={m.id}
+                          to={m.route}
+                          className={({ isActive }) =>
+                            `flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs transition-colors ${
+                              isActive
+                                ? 'bg-[var(--m360-primary)] text-[var(--m360-on-primary)] font-medium'
+                                : 'text-[var(--m360-text-muted)] hover:bg-[var(--m360-surface-secondary)] hover:text-[var(--m360-text)]'
+                            }`
+                          }
+                        >
+                          <span className="truncate">{m.shortName}</span>
+                          <span className="font-mono text-[9px] opacity-60">L{m.aiPrivacyLevel}</span>
+                        </NavLink>
+                      ))}
+                    </div>
+                  </div>
                 ))}
-              </div>
-            </div>
 
-            <div>
-              <div className="px-2 pb-1 text-[11px] font-medium uppercase tracking-wider text-[var(--m360-text-muted)]">
-                System Centres
+                <div>
+                  <div className="px-2 pb-1 text-[10px] font-semibold uppercase tracking-wider text-[var(--m360-text-muted)]">
+                    System Centres
+                  </div>
+                  <div className="space-y-0.5">
+                    {SYSTEM_WORKSPACES.map((s) => (
+                      <NavLink
+                        key={s.id}
+                        to={s.route}
+                        className={({ isActive }) =>
+                          `block px-2.5 py-1.5 rounded-lg text-xs truncate ${
+                            isActive
+                              ? 'bg-[var(--m360-primary)] text-[var(--m360-on-primary)] font-medium'
+                              : 'text-[var(--m360-text-muted)] hover:bg-[var(--m360-surface-secondary)] hover:text-[var(--m360-text)]'
+                          }`
+                        }
+                      >
+                        {s.name}
+                      </NavLink>
+                    ))}
+                  </div>
+                </div>
+              </>
+            )}
+
+            {currentModule && (
+              <div className="pt-2 border-t border-[var(--m360-border)] flex flex-col gap-1">
+                <button
+                  type="button"
+                  onClick={() => setShowAllModulesInSidebar((v) => !v)}
+                  className="px-2.5 py-1.5 rounded-lg text-xs text-left text-[var(--m360-text-muted)] hover:bg-[var(--m360-surface-secondary)]"
+                >
+                  {showAllModulesInSidebar ? 'Hide All Modules' : 'Switch Module (19) ▾'}
+                </button>
+                <Link
+                  to="/modules"
+                  className="px-2.5 py-1.5 rounded-lg text-xs text-[var(--m360-text-muted)] hover:bg-[var(--m360-surface-secondary)]"
+                >
+                  Module Directory →
+                </Link>
               </div>
-              <div className="space-y-0.5">
-                {SYSTEM_WORKSPACES.map((s) => (
-                  <NavLink
-                    key={s.id}
-                    to={s.route}
-                    className={({ isActive }) =>
-                      `block px-2.5 py-1.5 rounded text-xs truncate ${
-                        isActive
-                          ? 'bg-[var(--m360-primary)] text-[var(--m360-on-primary)] font-medium'
-                          : 'text-[var(--m360-text-muted)] hover:bg-[var(--m360-surface-secondary)] hover:text-[var(--m360-text)]'
-                      }`
-                    }
-                  >
-                    {s.name}
-                  </NavLink>
-                ))}
-              </div>
-            </div>
+            )}
           </div>
         </aside>
       )}
