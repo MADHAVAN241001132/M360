@@ -292,5 +292,6 @@ export const SYSTEM_WORKSPACES = [
   { id: 'security', name: 'Security & Audit Centre', route: '/system/security', prefix: 'SEC' },
   { id: 'automation', name: 'Automation Studio', route: '/system/automation', prefix: 'AUT' },
   { id: 'documents', name: 'Document & Media Centre', route: '/system/documents', prefix: 'DOC' },
+  { id: 'activity', name: 'Global Activity Timeline', route: '/system/activity', prefix: 'ACT' },
   { id: 'settings', name: 'System Settings & PWA', route: '/settings', prefix: 'SET' },
 ];

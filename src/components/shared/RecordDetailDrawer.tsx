@@ -1,6 +1,7 @@
 import { Calendar, Copy, Edit3, Archive, RotateCcw, Trash2, X, FileText, Clock, Paperclip } from 'lucide-react';
 import type { FieldSpec } from './ModuleCrudPage';
 import { UniversalFileManager } from './UniversalFileManager';
+import { ActionableLink, ContactActions } from './ContactActions';
 
 interface RecordDetailDrawerProps {
   record: (Record<string, unknown> & { id: string }) | null;
@@ -150,6 +151,30 @@ export function RecordDetailDrawer({
 
         {/* Full Field Inspection */}
         <div className="flex-1 overflow-y-auto m360-scroll-subtle p-6 space-y-5">
+          {/* Actionable Contact & External Link Strip */}
+          {(Boolean(record.phone || record.parent_phone || record.student_phone || record.contact_phone || record.email) ||
+            Boolean(record.website || record.github_url || record.deployment_url || record.meeting_link || record.url_or_path)) && (
+            <div className="p-3.5 rounded-xl border border-[var(--m360-border)] bg-[var(--m360-surface-secondary)]/70 space-y-2.5">
+              <div className="text-[10px] font-semibold uppercase tracking-wider text-[var(--m360-text-muted)]">
+                Quick Actions
+              </div>
+              <ContactActions
+                phone={typeof record.student_phone === 'string' ? record.student_phone : typeof record.phone === 'string' ? record.phone : typeof record.contact_phone === 'string' ? record.contact_phone : null}
+                whatsapp={typeof record.whatsapp_number === 'string' ? record.whatsapp_number : null}
+                email={typeof record.email === 'string' ? record.email : null}
+              />
+              {typeof record.parent_phone === 'string' && record.parent_phone && (
+                <ContactActions label="Parent" phone={record.parent_phone} />
+              )}
+              <div className="flex flex-wrap gap-1.5">
+                <ActionableLink kind="website" url={typeof record.website === 'string' ? record.website : null} />
+                <ActionableLink kind="github" url={typeof record.github_url === 'string' ? record.github_url : null} />
+                <ActionableLink kind="deployment" url={typeof record.deployment_url === 'string' ? record.deployment_url : null} />
+                <ActionableLink kind="meeting" url={typeof record.meeting_link === 'string' ? record.meeting_link : null} />
+              </div>
+            </div>
+          )}
+
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {entries
               .filter(([k]) => k !== 'created_at' && k !== 'updated_at')

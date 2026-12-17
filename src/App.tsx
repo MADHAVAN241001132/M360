@@ -91,6 +91,9 @@ const AutomationStudio = lazy(() =>
 const UniversalFileManagerPage = lazy(() =>
   import('@/components/shared/UniversalFileManager').then((m) => ({ default: m.UniversalFileManager })),
 );
+const ActivityTimelinePage = lazy(() =>
+  import('@/modules/system/ActivityTimelinePage').then((m) => ({ default: m.ActivityTimelinePage })),
+);
 const SettingsPage = lazy(() =>
   import('@/modules/system/SettingsPage').then((m) => ({ default: m.SettingsPage })),
 );
@@ -164,6 +167,7 @@ export function App() {
                   <Route path="/system/security" element={<ProtectedRoute><SecurityCentre /></ProtectedRoute>} />
                   <Route path="/system/automation" element={<ProtectedRoute><AutomationStudio /></ProtectedRoute>} />
                   <Route path="/system/documents" element={<ProtectedRoute><UniversalFileManagerPage /></ProtectedRoute>} />
+                  <Route path="/system/activity" element={<ProtectedRoute><ActivityTimelinePage /></ProtectedRoute>} />
                   <Route path="/settings" element={<ProtectedRoute><SettingsPage /></ProtectedRoute>} />
                   <Route path="*" element={<Navigate to="/" replace />} />
                 </Routes>

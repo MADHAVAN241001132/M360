@@ -4,6 +4,7 @@ import { ArrowLeft, Calendar, CheckCircle2, FileText, MessageSquare, Phone, User
 import { useSupabaseTable } from '@/hooks/use-supabase-table';
 import { PdfPreviewDialog } from '@/components/shared/PdfPreviewDialog';
 import { UniversalFileManager } from '@/components/shared/UniversalFileManager';
+import { ContactActions } from '@/components/shared/ContactActions';
 
 interface StudentRow {
   id: string;
@@ -13,6 +14,8 @@ interface StudentRow {
   academic_year?: string | null;
   grade: string;
   enrolled_subjects?: string | null;
+  student_phone?: string | null;
+  email?: string | null;
   parent_name?: string | null;
   parent_phone?: string | null;
   monthly_fee_inr?: number;
@@ -110,10 +113,14 @@ export function Student360Page() {
 
   const attendanceStats = useMemo(() => {
     const total = studentAttendance.length;
-    const present = studentAttendance.filter((a) => a.status === 'present' || a.status === 'late').length;
-    const pct = total > 0 ? Math.round((present / total) * 100) : Number(student?.attendance_percent ?? 100);
-    return { total, present, pct };
-  }, [studentAttendance, student?.attendance_percent]);
+    const present = studentAttendance.filter((a) => a.status === 'present').length;
+    const late = studentAttendance.filter((a) => a.status === 'late').length;
+    const absent = studentAttendance.filter((a) => a.status === 'absent').length;
+    const excused = studentAttendance.filter((a) => a.status === 'excused').length;
+    const effectiveTotal = total - excused;
+    const pct = effectiveTotal > 0 ? Math.round(((present + late) / effectiveTotal) * 100) : 100;
+    return { total, present, late, absent, excused, pct };
+  }, [studentAttendance]);
 
   const studentMarks = useMemo(
     () =>
@@ -206,7 +213,15 @@ export function Student360Page() {
             </span>
           </div>
           <p className="text-xs text-[var(--m360-text-muted)]">
-            {student.grade} · {batch ? `Batch: ${batch.name} (${batch.subject})` : 'No batch assigned'} · Academic Year {student.academic_year ?? '2026-27'}
+            {student.grade} ·{' '}
+            {batch ? (
+              <Link to={`/tuition/batches/${batch.id}`} className="underline hover:text-[var(--m360-text)]">
+                Batch: {batch.name} ({batch.subject})
+              </Link>
+            ) : (
+              'No batch assigned'
+            )}{' '}
+            · Academic Year {student.academic_year ?? '2026-27'}
           </p>
         </div>
 
@@ -227,7 +242,7 @@ export function Student360Page() {
           </div>
           <div className="font-display text-2xl font-bold tabular-nums mt-1">{attendanceStats.pct}%</div>
           <div className="text-[11px] font-mono text-[var(--m360-text-muted)]">
-            {attendanceStats.present} / {attendanceStats.total} sessions
+            P:{attendanceStats.present} · L:{attendanceStats.late} · A:{attendanceStats.absent} · E:{attendanceStats.excused}
           </div>
         </div>
         <div className="m360-card p-4">
@@ -250,12 +265,13 @@ export function Student360Page() {
             Monthly: ₹{Number(student.monthly_fee_inr ?? 0).toLocaleString('en-IN')} ({student.fee_status ?? 'paid'})
           </div>
         </div>
-        <div className="m360-card p-4">
+        <div className="m360-card p-4 space-y-1.5">
           <div className="text-[11px] uppercase text-[var(--m360-text-muted)] flex items-center gap-1.5">
-            <Phone className="w-3.5 h-3.5" /> Parent Contact
+            <Phone className="w-3.5 h-3.5" /> Quick Contact
           </div>
-          <div className="font-medium text-sm mt-1 truncate">{student.parent_name || '—'}</div>
-          <div className="text-[11px] font-mono text-[var(--m360-text-muted)]">{student.parent_phone || 'No phone'}</div>
+          <div className="font-medium text-xs truncate">Parent: {student.parent_name || '—'}</div>
+          <ContactActions label="Parent" phone={student.parent_phone} compact />
+          <ContactActions label="Student" phone={student.student_phone} email={student.email} compact />
         </div>
       </div>
 

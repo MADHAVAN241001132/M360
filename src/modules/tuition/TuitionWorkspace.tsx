@@ -17,6 +17,8 @@ import { useSupabaseTable } from '@/hooks/use-supabase-table';
 import { supabase } from '@/lib/supabase';
 import { useAuth } from '@/providers/AuthProvider';
 import { Student360Page } from './Student360Page';
+import { BatchDetailsPage } from './BatchDetailsPage';
+import { logGlobalActivity } from '@/engines/relationship-engine';
 
 interface TuitionBatch {
   id: string;
@@ -57,8 +59,18 @@ interface TuitionMark {
   remarks?: string | null;
 }
 
+interface TuitionAttendanceSession {
+  id: string;
+  batch_id?: string | null;
+  session_date: string;
+  status: 'draft' | 'submitted';
+  submitted_at?: string | null;
+  last_edited_at?: string | null;
+}
+
 interface TuitionAttendance {
   id: string;
+  session_id?: string | null;
   batch_id?: string | null;
   student_id: string;
   attendance_date: string;
@@ -157,20 +169,43 @@ function AttendanceRosterView() {
   const { user } = useAuth();
   const batches = useSupabaseTable<TuitionBatch>('tuition_batches');
   const students = useSupabaseTable<TuitionStudent>('tuition_students');
+  const enrolments = useSupabaseTable<{ id: string; student_id: string; batch_id: string; status: string }>('tuition_enrolments');
+  const sessions = useSupabaseTable<TuitionAttendanceSession>('tuition_attendance_sessions');
   const attendance = useSupabaseTable<TuitionAttendance>('tuition_attendance');
 
-  const [selectedBatchId, setSelectedBatchId] = useState<string>('all');
+  const [selectedBatchId, setSelectedBatchId] = useState<string>('');
   const [date, setDate] = useState<string>(new Date().toISOString().slice(0, 10));
-  const [savingId, setSavingId] = useState<string | null>(null);
+  const [search, setSearch] = useState('');
+  const [draftStatuses, setDraftStatuses] = useState<Record<string, 'present' | 'absent' | 'late' | 'excused'>>({});
+  const [draftNotes, setDraftNotes] = useState<Record<string, string>>({});
+  const [isEditingSubmitted, setIsEditingSubmitted] = useState(false);
+  const [saving, setSaving] = useState(false);
   const [statusMsg, setStatusMsg] = useState<string | null>(null);
 
-  const activeRoster = useMemo(() => {
-    return students.data.filter(
-      (s) => s.status !== 'archived' && (selectedBatchId === 'all' || s.batch_id === selectedBatchId),
-    );
-  }, [students.data, selectedBatchId]);
+  const effectiveBatchId = selectedBatchId || batches.data[0]?.id || 'all';
 
-  const dateMap = useMemo(() => {
+  const activeRoster = useMemo(() => {
+    const enrolledIds = new Set(
+      enrolments.data
+        .filter((e) => (effectiveBatchId === 'all' ? true : e.batch_id === effectiveBatchId) && e.status === 'active')
+        .map((e) => e.student_id),
+    );
+    const q = search.trim().toLowerCase();
+    return students.data.filter((s) => {
+      if (s.status === 'archived') return false;
+      const inBatch = effectiveBatchId === 'all' || s.batch_id === effectiveBatchId || enrolledIds.has(s.id);
+      if (!inBatch) return false;
+      if (!q) return true;
+      return s.student_name.toLowerCase().includes(q) || (s.student_code ?? '').toLowerCase().includes(q);
+    });
+  }, [students.data, enrolments.data, effectiveBatchId, search]);
+
+  const currentSession = useMemo(() => {
+    const bId = effectiveBatchId === 'all' ? null : effectiveBatchId;
+    return sessions.data.find((s) => (s.batch_id ?? null) === bId && s.session_date === date);
+  }, [sessions.data, effectiveBatchId, date]);
+
+  const savedDateMap = useMemo(() => {
     const map = new Map<string, TuitionAttendance>();
     for (const a of attendance.data) {
       if (a.attendance_date === date) map.set(a.student_id, a);
@@ -178,81 +213,209 @@ function AttendanceRosterView() {
     return map;
   }, [attendance.data, date]);
 
-  const markStudent = async (student: TuitionStudent, status: 'present' | 'absent' | 'late' | 'excused') => {
-    if (!supabase || !user?.id) return;
-    setSavingId(student.id);
-    setStatusMsg(null);
-    const { error } = await supabase
-      .from('tuition_attendance')
-      .upsert(
-        {
-          owner_id: user.id,
-          batch_id: student.batch_id ?? null,
-          student_id: student.id,
-          attendance_date: date,
-          status,
-        },
-        { onConflict: 'student_id,attendance_date' },
-      );
-    setSavingId(null);
-    if (error) {
-      setStatusMsg(`Error: ${error.message}`);
-      return;
-    }
-    await attendance.refetch();
+  const getStudentStatus = (studentId: string): 'present' | 'absent' | 'late' | 'excused' | 'unmarked' => {
+    return draftStatuses[studentId] ?? savedDateMap.get(studentId)?.status ?? 'unmarked';
   };
 
-  const markAllPresent = async () => {
-    if (!supabase || !user?.id || activeRoster.length === 0) return;
-    setSavingId('bulk');
-    setStatusMsg(null);
-    const rows = activeRoster.map((s) => ({
-      owner_id: user.id,
-      batch_id: s.batch_id ?? null,
-      student_id: s.id,
-      attendance_date: date,
-      status: 'present',
-    }));
-    const { error } = await supabase
-      .from('tuition_attendance')
-      .upsert(rows, { onConflict: 'student_id,attendance_date' });
-    setSavingId(null);
-    if (error) {
-      setStatusMsg(`Bulk error: ${error.message}`);
-    } else {
-      setStatusMsg(`Marked ${activeRoster.length} students present for ${date}.`);
-      await attendance.refetch();
+  const counters = useMemo(() => {
+    let present = 0;
+    let absent = 0;
+    let late = 0;
+    let excused = 0;
+    let unmarked = 0;
+    for (const s of activeRoster) {
+      const st = getStudentStatus(s.id);
+      if (st === 'present') present++;
+      else if (st === 'absent') absent++;
+      else if (st === 'late') late++;
+      else if (st === 'excused') excused++;
+      else unmarked++;
     }
+    return { present, absent, late, excused, unmarked };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeRoster, draftStatuses, savedDateMap]);
+
+  const isLockedSubmitted = currentSession?.status === 'submitted' && !isEditingSubmitted;
+
+  const markAllPresent = () => {
+    if (isLockedSubmitted) return;
+    const next: Record<string, 'present' | 'absent' | 'late' | 'excused'> = { ...draftStatuses };
+    for (const s of activeRoster) next[s.id] = 'present';
+    setDraftStatuses(next);
+  };
+
+  const persistSession = async (targetStatus: 'draft' | 'submitted') => {
+    if (!supabase || !user?.id || activeRoster.length === 0) return;
+    if (targetStatus === 'submitted' && counters.unmarked > 0) {
+      setStatusMsg(`Cannot submit: ${counters.unmarked} student(s) are still unmarked.`);
+      return;
+    }
+
+    setSaving(true);
+    setStatusMsg(null);
+    const bId = effectiveBatchId === 'all' ? null : effectiveBatchId;
+    const nowIso = new Date().toISOString();
+
+    let sessionId = currentSession?.id;
+    if (sessionId) {
+      const { error: sErr } = await supabase
+        .from('tuition_attendance_sessions')
+        .update({
+          status: targetStatus,
+          submitted_at: targetStatus === 'submitted' ? (currentSession?.submitted_at ?? nowIso) : null,
+          last_edited_at: nowIso,
+        })
+        .eq('id', sessionId);
+      if (sErr) {
+        setSaving(false);
+        setStatusMsg(`Session error: ${sErr.message}`);
+        return;
+      }
+    } else {
+      const { data: createdSess, error: cErr } = await supabase
+        .from('tuition_attendance_sessions')
+        .insert({
+          owner_id: user.id,
+          batch_id: bId,
+          session_date: date,
+          status: targetStatus,
+          submitted_at: targetStatus === 'submitted' ? nowIso : null,
+          last_edited_at: nowIso,
+        })
+        .select('id')
+        .single();
+      if (cErr || !createdSess) {
+        setSaving(false);
+        setStatusMsg(`Session error: ${cErr?.message ?? 'Failed to create session'}`);
+        return;
+      }
+      sessionId = createdSess.id;
+    }
+
+    const rowsToUpsert = activeRoster
+      .map((s) => {
+        const st = getStudentStatus(s.id);
+        if (st === 'unmarked') return null;
+        return {
+          owner_id: user.id,
+          session_id: sessionId,
+          batch_id: bId ?? s.batch_id ?? null,
+          student_id: s.id,
+          attendance_date: date,
+          status: st,
+          notes: draftNotes[s.id] ?? savedDateMap.get(s.id)?.notes ?? null,
+          updated_at: nowIso,
+        };
+      })
+      .filter((r): r is NonNullable<typeof r> => r !== null);
+
+    if (rowsToUpsert.length > 0) {
+      const { error: aErr } = await supabase
+        .from('tuition_attendance')
+        .upsert(rowsToUpsert, { onConflict: 'student_id,attendance_date' });
+      if (aErr) {
+        setSaving(false);
+        setStatusMsg(`Attendance error: ${aErr.message}`);
+        return;
+      }
+    }
+
+    await logGlobalActivity({
+      ownerId: user.id,
+      moduleId: 'tuition',
+      entityType: 'tuition_attendance_sessions',
+      entityId: sessionId,
+      action: targetStatus === 'submitted' ? 'submit_attendance' : 'save_draft',
+      summary: `Attendance ${targetStatus} for ${date} (${counters.present}P/${counters.absent}A/${counters.late}L/${counters.excused}E)`,
+    });
+
+    await Promise.all([sessions.refetch(), attendance.refetch()]);
+    setIsEditingSubmitted(false);
+    setSaving(false);
+    setStatusMsg(
+      targetStatus === 'submitted'
+        ? `Attendance submitted and synced to Student 360° profiles (${date}).`
+        : `Draft saved for ${date}.`,
+    );
   };
 
   return (
     <div className="space-y-5">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h2 className="font-headline text-xl font-semibold">Attendance Roster</h2>
+          <div className="flex items-center gap-2">
+            <h2 className="font-headline text-xl font-semibold">Attendance Workflow</h2>
+            {currentSession && (
+              <span
+                className={`px-2 py-0.5 rounded text-[10px] font-mono uppercase border ${
+                  currentSession.status === 'submitted'
+                    ? 'border-[var(--m360-success)] text-[var(--m360-success)]'
+                    : 'border-[var(--m360-warning)] text-[var(--m360-warning)]'
+                }`}
+              >
+                {currentSession.status}
+              </span>
+            )}
+          </div>
           <p className="text-xs text-[var(--m360-text-muted)]">
-            Automatically loads active enrolled students by batch — click to mark Present, Absent, Late, or Excused.
+            Select batch & date → Mark roster → Save Draft or Submit Attendance → Edit anytime with full audit trail.
           </p>
         </div>
-        <button
-          type="button"
-          onClick={markAllPresent}
-          disabled={savingId === 'bulk' || activeRoster.length === 0}
-          className="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-[var(--m360-primary)] text-[var(--m360-on-primary)] text-xs font-medium disabled:opacity-50"
-        >
-          <CheckCircle2 className="w-3.5 h-3.5" /> Mark All Present ({activeRoster.length})
-        </button>
+        <div className="flex flex-wrap gap-2">
+          {!isLockedSubmitted && (
+            <button
+              type="button"
+              onClick={markAllPresent}
+              disabled={activeRoster.length === 0}
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-[var(--m360-border)] text-xs font-medium disabled:opacity-50"
+            >
+              <CheckCircle2 className="w-3.5 h-3.5" /> Mark All Present
+            </button>
+          )}
+          {isLockedSubmitted ? (
+            <button
+              type="button"
+              onClick={() => setIsEditingSubmitted(true)}
+              className="px-4 py-2 rounded-lg bg-[var(--m360-primary)] text-[var(--m360-on-primary)] text-xs font-medium"
+            >
+              Edit Submitted Attendance
+            </button>
+          ) : (
+            <>
+              <button
+                type="button"
+                disabled={saving || activeRoster.length === 0}
+                onClick={() => persistSession('draft')}
+                className="px-3.5 py-2 rounded-lg border border-[var(--m360-border)] text-xs font-medium disabled:opacity-50"
+              >
+                Save Draft
+              </button>
+              <button
+                type="button"
+                disabled={saving || activeRoster.length === 0 || counters.unmarked > 0}
+                onClick={() => persistSession('submitted')}
+                className="px-4 py-2 rounded-lg bg-[var(--m360-primary)] text-[var(--m360-on-primary)] text-xs font-medium disabled:opacity-50"
+              >
+                {saving ? 'Submitting...' : isEditingSubmitted ? 'Save Changes' : 'Submit Attendance'}
+              </button>
+            </>
+          )}
+        </div>
       </div>
 
       <div className="m360-card p-4 grid grid-cols-1 sm:grid-cols-3 gap-3">
         <div>
-          <label className="block text-[11px] font-medium text-[var(--m360-text-muted)] mb-1">Batch Filter</label>
+          <label className="block text-[11px] font-medium text-[var(--m360-text-muted)] mb-1">Batch</label>
           <select
-            value={selectedBatchId}
-            onChange={(e) => setSelectedBatchId(e.target.value)}
-            className="w-full px-3 py-2 text-sm rounded border border-[var(--m360-border)] bg-[var(--m360-surface-secondary)]"
+            value={effectiveBatchId}
+            onChange={(e) => {
+              setSelectedBatchId(e.target.value);
+              setDraftStatuses({});
+              setIsEditingSubmitted(false);
+            }}
+            className="w-full px-3 py-2 text-sm rounded-lg border border-[var(--m360-border)] bg-[var(--m360-surface-secondary)]"
           >
-            <option value="all">All Active Batches ({students.data.filter((s) => s.status !== 'archived').length})</option>
+            <option value="all">All Active Batches</option>
             {batches.data.map((b) => (
               <option key={b.id} value={b.id}>
                 {b.name} ({b.grade} {b.subject})
@@ -265,14 +428,46 @@ function AttendanceRosterView() {
           <input
             type="date"
             value={date}
-            onChange={(e) => setDate(e.target.value)}
-            className="w-full px-3 py-2 text-sm rounded border border-[var(--m360-border)] bg-[var(--m360-surface-secondary)]"
+            onChange={(e) => {
+              setDate(e.target.value);
+              setDraftStatuses({});
+              setIsEditingSubmitted(false);
+            }}
+            className="w-full px-3 py-2 text-sm rounded-lg border border-[var(--m360-border)] bg-[var(--m360-surface-secondary)]"
           />
         </div>
-        <div className="flex items-end text-xs text-[var(--m360-text-muted)] pb-2">
-          {statusMsg ? <span className="text-[var(--m360-text)] font-medium">{statusMsg}</span> : `${activeRoster.length} active students in roster`}
+        <div>
+          <label className="block text-[11px] font-medium text-[var(--m360-text-muted)] mb-1">Search Student</label>
+          <input
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Filter roster..."
+            className="w-full px-3 py-2 text-sm rounded-lg border border-[var(--m360-border)] bg-[var(--m360-surface-secondary)]"
+          />
         </div>
       </div>
+
+      {/* Live Attendance Summary Bar */}
+      <div className="m360-card p-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div className="flex flex-wrap gap-3 font-mono">
+          <span>Present: <strong>{counters.present}</strong></span>
+          <span>Absent: <strong>{counters.absent}</strong></span>
+          <span>Late: <strong>{counters.late}</strong></span>
+          <span>Excused: <strong>{counters.excused}</strong></span>
+          {counters.unmarked > 0 && <span className="text-[var(--m360-warning)]">Unmarked: <strong>{counters.unmarked}</strong></span>}
+        </div>
+        {currentSession?.submitted_at && (
+          <span className="text-[11px] font-mono text-[var(--m360-text-muted)]">
+            Submitted: {new Date(currentSession.submitted_at).toLocaleString('en-IN')}
+          </span>
+        )}
+      </div>
+
+      {statusMsg && (
+        <div className="m360-card p-3 text-xs font-medium border-[var(--m360-primary)]/40">
+          {statusMsg}
+        </div>
+      )}
 
       {activeRoster.length === 0 ? (
         <div className="m360-card p-10 text-center space-y-2">
@@ -284,35 +479,46 @@ function AttendanceRosterView() {
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
           {activeRoster.map((s) => {
-            const rec = dateMap.get(s.id);
+            const st = getStudentStatus(s.id);
             const batchName = batches.data.find((b) => b.id === s.batch_id)?.name ?? 'Unassigned';
+            const noteVal = draftNotes[s.id] ?? savedDateMap.get(s.id)?.notes ?? '';
             return (
-              <div key={s.id} className="m360-card p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div className="min-w-0">
-                  <Link to={`/tuition/students/${s.id}`} className="font-headline text-sm font-semibold hover:underline truncate block">
-                    {s.student_name}
-                  </Link>
-                  <div className="text-[11px] text-[var(--m360-text-muted)] font-mono">
-                    {s.grade} · {batchName}
+              <div key={s.id} className="m360-card p-4 space-y-2.5">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <div className="min-w-0">
+                    <Link to={`/tuition/students/${s.id}`} className="font-headline text-sm font-semibold hover:underline truncate block">
+                      {s.student_name}
+                    </Link>
+                    <div className="text-[11px] text-[var(--m360-text-muted)] font-mono">
+                      {s.grade} · {batchName}
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-1 shrink-0">
+                    {(['present', 'absent', 'late', 'excused'] as const).map((opt) => (
+                      <button
+                        key={opt}
+                        type="button"
+                        disabled={isLockedSubmitted}
+                        onClick={() => setDraftStatuses((prev) => ({ ...prev, [s.id]: opt }))}
+                        className={`px-2 py-1.5 rounded text-[11px] font-medium capitalize border transition-colors disabled:opacity-60 ${
+                          st === opt
+                            ? 'bg-[var(--m360-primary)] text-[var(--m360-on-primary)] border-[var(--m360-primary)]'
+                            : 'border-[var(--m360-border)] hover:bg-[var(--m360-surface-secondary)]'
+                        }`}
+                      >
+                        {opt}
+                      </button>
+                    ))}
                   </div>
                 </div>
-                <div className="flex items-center gap-1.5 shrink-0">
-                  {(['present', 'absent', 'late', 'excused'] as const).map((st) => (
-                    <button
-                      key={st}
-                      type="button"
-                      disabled={savingId === s.id}
-                      onClick={() => markStudent(s, st)}
-                      className={`px-2.5 py-1.5 rounded text-[11px] font-medium capitalize border transition-colors ${
-                        rec?.status === st
-                          ? 'bg-[var(--m360-primary)] text-[var(--m360-on-primary)] border-[var(--m360-primary)]'
-                          : 'border-[var(--m360-border)] hover:bg-[var(--m360-surface-secondary)]'
-                      }`}
-                    >
-                      {st}
-                    </button>
-                  ))}
-                </div>
+                {!isLockedSubmitted && (
+                  <input
+                    value={noteVal}
+                    onChange={(e) => setDraftNotes((prev) => ({ ...prev, [s.id]: e.target.value }))}
+                    placeholder="Optional remark (e.g. arrived 10m late)..."
+                    className="w-full px-2.5 py-1.5 text-xs rounded border border-[var(--m360-border-subtle)] bg-[var(--m360-surface-secondary)]"
+                  />
+                )}
               </div>
             );
           })}
@@ -741,9 +947,12 @@ export function TuitionWorkspace() {
               { key: 'batch_id', label: 'Assigned Batch', type: 'select', options: batchOptions },
               { key: 'grade', label: 'Class', type: 'select', options: [{ value: '12th', label: '12th' }, { value: '11th', label: '11th' }] },
               { key: 'academic_year', label: 'Academic Year', type: 'text', placeholder: '2026-27' },
+              { key: 'school_name', label: 'School Name', type: 'text' },
               { key: 'enrolled_subjects', label: 'Subjects', type: 'text', placeholder: 'Physics, Mathematics, Chemistry' },
+              { key: 'student_phone', label: 'Student Mobile', type: 'text', placeholder: '+91...' },
+              { key: 'email', label: 'Email', type: 'text' },
               { key: 'parent_name', label: 'Parent Name', type: 'text' },
-              { key: 'parent_phone', label: 'Parent Phone', type: 'text' },
+              { key: 'parent_phone', label: 'Parent Phone', type: 'text', placeholder: '+91...' },
               { key: 'monthly_fee_inr', label: 'Monthly Fee ₹', type: 'number' },
               { key: 'fee_status', label: 'Fee Status', type: 'select', options: [{ value: 'paid', label: 'Paid' }, { value: 'pending', label: 'Pending' }, { value: 'partial', label: 'Partial' }] },
               { key: 'admission_date', label: 'Admission Date', type: 'date' },
@@ -770,13 +979,14 @@ export function TuitionWorkspace() {
         }
       />
       <Route path="students/:studentId" element={<Student360Page />} />
+      <Route path="batches/:batchId" element={<BatchDetailsPage />} />
       <Route
         path="batches"
         element={
           <ModuleCrudPage
             moduleId="tuition"
             title="Batch Management"
-            subtitle="11th & 12th TN State Board batches & schedules"
+            subtitle="11th & 12th TN State Board batches & live student rosters"
             tableName="tuition_batches"
             ctaLabel="New Batch"
             fields={[
@@ -790,6 +1000,65 @@ export function TuitionWorkspace() {
               { key: 'grade', label: 'Grade' },
               { key: 'subject', label: 'Subject' },
               { key: 'schedule_summary', label: 'Schedule' },
+            ]}
+            extraRecordActions={(row) => (
+              <Link
+                to={`/tuition/batches/${row.id}`}
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-[var(--m360-primary)] text-[var(--m360-on-primary)] text-[11px] font-medium"
+              >
+                <Users className="w-3 h-3" /> Roster & Details
+              </Link>
+            )}
+          />
+        }
+      />
+      <Route
+        path="classes"
+        element={
+          <ModuleCrudPage
+            moduleId="tuition"
+            title="Class Scheduling"
+            subtitle="Schedule offline/online classes by batch and subject"
+            tableName="tuition_classes"
+            ctaLabel="Schedule Class"
+            fields={[
+              { key: 'title', label: 'Class Title', type: 'text', required: true },
+              { key: 'batch_id', label: 'Batch', type: 'select', options: batchOptions },
+              { key: 'class_date', label: 'Date', type: 'date', required: true },
+              { key: 'start_time', label: 'Start Time', type: 'text', placeholder: '18:00' },
+              { key: 'end_time', label: 'End Time', type: 'text', placeholder: '19:30' },
+              { key: 'mode', label: 'Mode', type: 'select', options: [{ value: 'offline', label: 'Offline' }, { value: 'online', label: 'Online' }, { value: 'hybrid', label: 'Hybrid' }] },
+              { key: 'location_or_link', label: 'Room / Meeting Link', type: 'text' },
+            ]}
+            columns={[
+              { key: 'title', label: 'Class' },
+              { key: 'class_date', label: 'Date' },
+              { key: 'start_time', label: 'Time' },
+              { key: 'mode', label: 'Mode' },
+            ]}
+          />
+        }
+      />
+      <Route
+        path="subjects"
+        element={
+          <ModuleCrudPage
+            moduleId="tuition"
+            title="Subject Management"
+            subtitle="Canonical TN State Board subjects (Physics, Maths, Chemistry)"
+            tableName="tuition_subjects"
+            ctaLabel="Add Subject"
+            fields={[
+              { key: 'name', label: 'Subject Name', type: 'text', required: true },
+              { key: 'code', label: 'Code', type: 'text' },
+              { key: 'grade', label: 'Class', type: 'select', options: [{ value: '12th', label: '12th' }, { value: '11th', label: '11th' }] },
+              { key: 'board', label: 'Board', type: 'text', placeholder: 'TN State Board' },
+            ]}
+            columns={[
+              { key: 'name', label: 'Subject' },
+              { key: 'code', label: 'Code' },
+              { key: 'grade', label: 'Class' },
+              { key: 'board', label: 'Board' },
             ]}
           />
         }

@@ -514,6 +514,107 @@ export function CommandCentrePage() {
         </div>
       </div>
 
+      {/* Reference-Inspired Bento Hero: Vision & Life in Numbers */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div className="m360-card p-5 sm:p-6 lg:col-span-7 flex flex-col justify-between gap-4 bg-gradient-to-br from-[var(--m360-surface)] to-[var(--m360-surface-secondary)]/70">
+          <div className="flex items-start justify-between gap-4">
+            <div className="space-y-1.5">
+              <div className="text-[11px] font-mono uppercase tracking-widest text-[var(--m360-text-muted)]">
+                M360 · {new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'short', year: 'numeric' })}
+              </div>
+              <h3 className="font-display text-2xl sm:text-3xl font-bold tracking-tight">
+                {new Date().getHours() < 12 ? 'Good morning' : new Date().getHours() < 17 ? 'Good afternoon' : 'Good evening'}, Madhavan
+              </h3>
+              <p className="text-xs text-[var(--m360-text-muted)]">
+                Your Life. In Every Dimension. · Active Mode: <strong className="text-[var(--m360-text)]">{activeMode.name}</strong>
+              </p>
+            </div>
+
+            {(() => {
+              const total = tasks.length;
+              const done = tasks.filter((t) => t.status === 'done').length;
+              const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+              const r = 24;
+              const circ = 2 * Math.PI * r;
+              const offset = circ - (pct / 100) * circ;
+              return (
+                <div className="relative w-16 h-16 shrink-0 flex items-center justify-center" title={`${done}/${total} tasks completed`}>
+                  <svg className="w-16 h-16 -rotate-90" viewBox="0 0 60 60">
+                    <circle cx="30" cy="30" r={r} fill="none" stroke="var(--m360-border)" strokeWidth="5" />
+                    <circle
+                      cx="30"
+                      cy="30"
+                      r={r}
+                      fill="none"
+                      stroke="var(--m360-accent)"
+                      strokeWidth="5"
+                      strokeDasharray={circ}
+                      strokeDashoffset={offset}
+                      strokeLinecap="round"
+                    />
+                  </svg>
+                  <span className="absolute font-mono text-xs font-bold tabular-nums">{pct}%</span>
+                </div>
+              );
+            })()}
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-[var(--m360-border-subtle)]">
+            <button
+              type="button"
+              onClick={() => setQuickCaptureOpen(true)}
+              className="px-3.5 py-1.5 rounded-full bg-[var(--m360-primary)] text-[var(--m360-on-primary)] text-xs font-medium"
+            >
+              + Quick Capture
+            </button>
+            <Link
+              to="/planner"
+              className="px-3.5 py-1.5 rounded-full border border-[var(--m360-border)] bg-[var(--m360-surface)] text-xs font-medium hover:bg-[var(--m360-surface-secondary)]"
+            >
+              {capacity.availableFocusHours}h Focus Available
+            </Link>
+            <Link
+              to="/ai"
+              className="px-3.5 py-1.5 rounded-full border border-[var(--m360-border)] bg-[var(--m360-surface)] text-xs font-medium inline-flex items-center gap-1.5 hover:bg-[var(--m360-surface-secondary)]"
+            >
+              <Sparkles className="w-3.5 h-3.5" /> AI Briefing
+            </Link>
+          </div>
+        </div>
+
+        <div className="m360-card p-5 lg:col-span-5 space-y-3">
+          <div className="flex items-center justify-between">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[var(--m360-text-muted)]">
+              Life in Numbers
+            </span>
+            <Link to="/analytics" className="text-[11px] hover:underline text-[var(--m360-text-muted)]">
+              Analytics →
+            </Link>
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+            {[
+              { label: 'Open Tasks', val: openTasks.length, to: '/planner' },
+              { label: 'Habits Today', val: `${summary.habits_done_today ?? 0}/${summary.habits_total ?? 0}`, to: '/habits' },
+              { label: 'ZENTRO Proj', val: summary.zentro_active_projects ?? 0, to: '/zentro/projects' },
+              { label: 'RM Tuition', val: summary.tuition_students ?? 0, to: '/tuition/students' },
+              { label: 'DSA Solved', val: summary.dsa_solved ?? 0, to: '/placement/problems' },
+              { label: 'Active Goals', val: summary.goals_active ?? 0, to: '/goals' },
+            ].map((tile) => (
+              <Link
+                key={tile.label}
+                to={tile.to}
+                className="p-3 rounded-xl border border-[var(--m360-border-subtle)] bg-[var(--m360-surface-secondary)]/60 hover:border-[var(--m360-primary)]/40 transition-colors"
+              >
+                <div className="font-display text-lg font-bold tabular-nums">{tile.val}</div>
+                <div className="text-[10px] uppercase tracking-wider text-[var(--m360-text-muted)] truncate">
+                  {tile.label}
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </div>
+
       {customizing && (
         <div className="m360-card p-4 space-y-3">
           <div className="text-xs font-semibold uppercase tracking-wider text-[var(--m360-text-muted)]">
