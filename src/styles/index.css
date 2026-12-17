@@ -16,18 +16,19 @@
   --m360-success: #0b7c57;
   --m360-warning: #935e06;
   --m360-error: #d83d3d;
+  --m360-radius: 16px;
 }
 
 html.dark.theme-oled {
   --m360-bg: #000000;
-  --m360-surface: #101010;
-  --m360-surface-secondary: #181818;
+  --m360-surface: #0e0e10;
+  --m360-surface-secondary: #16161a;
   --m360-text: #ffffff;
   --m360-text-muted: #a3a3a3;
-  --m360-border: #262626;
-  --m360-border-subtle: #1c1c1c;
+  --m360-border: #26262a;
+  --m360-border-subtle: #1c1c20;
   --m360-primary: #ffffff;
-  --m360-on-primary: #101010;
+  --m360-on-primary: #0e0e10;
   --m360-success: #10b981;
   --m360-warning: #f59e0b;
   --m360-error: #ef4444;
@@ -35,8 +36,8 @@ html.dark.theme-oled {
 
 html.dark.theme-soft-dark {
   --m360-bg: #18181b;
-  --m360-surface: #242427;
-  --m360-surface-secondary: #27272a;
+  --m360-surface: #222226;
+  --m360-surface-secondary: #2a2a2f;
   --m360-text: #fafafa;
   --m360-text-muted: #a1a1aa;
   --m360-border: #3f3f46;
@@ -46,6 +47,51 @@ html.dark.theme-soft-dark {
   --m360-success: #10b981;
   --m360-warning: #f59e0b;
   --m360-error: #ef4444;
+}
+
+html.dark.theme-midnight {
+  --m360-bg: #080d1b;
+  --m360-surface: #0e1629;
+  --m360-surface-secondary: #15203b;
+  --m360-text: #f8fafc;
+  --m360-text-muted: #94a3b8;
+  --m360-border: rgba(139, 92, 246, 0.22);
+  --m360-border-subtle: rgba(148, 163, 184, 0.14);
+  --m360-primary: #8b5cf6;
+  --m360-on-primary: #ffffff;
+  --m360-success: #10b981;
+  --m360-warning: #f59e0b;
+  --m360-error: #ef4444;
+}
+
+html.dark.theme-sage {
+  --m360-bg: #1d2221;
+  --m360-surface: #262c2b;
+  --m360-surface-secondary: #303836;
+  --m360-text: #f3f6f4;
+  --m360-text-muted: #a6b4b0;
+  --m360-border: #3e4846;
+  --m360-border-subtle: #2e3634;
+  --m360-primary: #e6efe9;
+  --m360-on-primary: #1d2221;
+  --m360-success: #4ade80;
+  --m360-warning: #facc15;
+  --m360-error: #f87171;
+}
+
+html.dark.theme-cosmic {
+  --m360-bg: #14122b;
+  --m360-surface: #1d1b3c;
+  --m360-surface-secondary: #27244e;
+  --m360-text: #f5f3ff;
+  --m360-text-muted: #b4afd6;
+  --m360-border: #39356b;
+  --m360-border-subtle: #282452;
+  --m360-primary: #ede9fe;
+  --m360-on-primary: #14122b;
+  --m360-success: #34d399;
+  --m360-warning: #fbbf24;
+  --m360-error: #fb7185;
 }
 
 html.font-scale-sm {
@@ -124,7 +170,13 @@ video {
 .m360-card {
   background-color: var(--m360-surface);
   border: 1px solid var(--m360-border);
-  border-radius: 12px;
+  border-radius: var(--m360-radius, 16px);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+html.density-compact .m360-card {
+  padding: 0.75rem;
 }
 
 .m360-focus-ring:focus-visible {

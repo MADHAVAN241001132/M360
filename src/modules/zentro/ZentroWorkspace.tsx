@@ -1,10 +1,15 @@
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { Link, Route, Routes } from 'react-router-dom';
-import { ArrowUpRight, Briefcase, Users, TrendingUp, Package, FileText } from 'lucide-react';
+import { ArrowUpRight, Briefcase, Users, TrendingUp, Package, FileText, Plus, CheckCircle2, Video } from 'lucide-react';
 import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip } from 'recharts';
 import { ModuleCrudPage } from '@/components/shared/ModuleCrudPage';
 import { useSupabaseTable } from '@/hooks/use-supabase-table';
 import { useTasks } from '@/hooks/use-tasks';
+import { EntitySelector } from '@/components/shared/EntitySelector';
+import { ActionableLink } from '@/components/shared/ContactActions';
+import { ModuleHeroBanner } from '@/components/shared/ModuleHeroBanner';
+import { exportStructuredPDF } from '@/engines/export-engine';
+import { ZentroClient360Page, ZentroProject360Page, ZentroTeam360Page } from './ZentroProfiles';
 
 interface FinEntry {
   id: string;
@@ -14,7 +19,7 @@ interface FinEntry {
 }
 
 function ZentroDashboard() {
-  const projects = useSupabaseTable<{ id: string; stage: string; name: string }>('zentro_projects');
+  const projects = useSupabaseTable<{ id: string; stage: string; name: string; progress_percent?: number }>('zentro_projects');
   const products = useSupabaseTable<{ id: string; stage: string }>('zentro_products');
   const team = useSupabaseTable<{ id: string; workload_percent: number }>('zentro_team_members');
   const clients = useSupabaseTable<{ id: string }>('zentro_clients');
@@ -47,22 +52,26 @@ function ZentroDashboard() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div>
-          <h2 className="font-headline text-xl font-semibold">ZENTRO Networks · CEO Command Centre</h2>
-          <p className="text-xs text-[var(--m360-text-muted)]">
-            Private CEO operating system · Business finance strictly isolated from Personal Finance
-          </p>
-        </div>
-        <div className="flex gap-2">
-          <Link to="/zentro/projects" className="px-3 py-1.5 rounded bg-[var(--m360-primary)] text-[var(--m360-on-primary)] text-xs font-medium">
-            + Project
-          </Link>
-          <Link to="/zentro/proposals" className="px-3 py-1.5 rounded border border-[var(--m360-border)] text-xs font-medium">
-            + Quotation
-          </Link>
-        </div>
-      </div>
+      <ModuleHeroBanner
+        badge="04 · ZENTRO Networks"
+        title="Connect. Create. Conquer."
+        subtitle="CEO Command Centre · Projects, Products, CRM Pipeline, Team & Business Finance (strictly isolated from Personal Finance)"
+        accentHex="#38BDF8"
+        privacyLevel={2}
+        actions={
+          <>
+            <Link to="/zentro/projects" className="px-3.5 py-2 rounded-xl bg-[var(--m360-primary)] text-[var(--m360-on-primary)] text-xs font-medium">
+              + Project
+            </Link>
+            <Link to="/zentro/meetings" className="px-3.5 py-2 rounded-xl border border-[var(--m360-border)] bg-[var(--m360-surface)] text-xs font-medium">
+              Schedule Meeting
+            </Link>
+            <Link to="/zentro/proposals" className="px-3.5 py-2 rounded-xl border border-[var(--m360-border)] bg-[var(--m360-surface)] text-xs font-medium">
+              + Quotation
+            </Link>
+          </>
+        }
+      />
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
         <div className="m360-card p-4">
@@ -141,10 +150,299 @@ function ZentroDashboard() {
   );
 }
 
+interface ZentroMeetingRow {
+  id: string;
+  title: string;
+  meeting_type?: string;
+  project_id?: string | null;
+  client_id?: string | null;
+  meeting_date?: string | null;
+  start_time?: string | null;
+  end_time?: string | null;
+  platform?: string | null;
+  meeting_link?: string | null;
+  participants?: string | null;
+  participant_member_ids?: string[];
+  agenda?: string | null;
+  minutes?: string | null;
+  decisions?: string | null;
+  status?: string;
+}
+
+function ZentroMeetingsWorkspace() {
+  const meetings = useSupabaseTable<ZentroMeetingRow>('zentro_meetings');
+  const team = useSupabaseTable<{ id: string; full_name: string; role_title: string }>('zentro_team_members');
+  const clients = useSupabaseTable<{ id: string; company_name: string }>('zentro_clients');
+  const projects = useSupabaseTable<{ id: string; name: string }>('zentro_projects');
+  const { createRecord: createTask } = useTasks('zentro');
+
+  const [showForm, setShowForm] = useState(false);
+  const [editingId, setEditingId] = useState<string | null>(null);
+  const [title, setTitle] = useState('');
+  const [meetingType, setMeetingType] = useState('internal');
+  const [projectId, setProjectId] = useState('');
+  const [clientId, setClientId] = useState('');
+  const [memberIds, setMemberIds] = useState<string[]>([]);
+  const [meetingDate, setMeetingDate] = useState(new Date().toISOString().slice(0, 10));
+  const [startTime, setStartTime] = useState('10:00');
+  const [endTime, setEndTime] = useState('11:00');
+  const [meetingLink, setMeetingLink] = useState('');
+  const [agenda, setAgenda] = useState('');
+  const [minutes, setMinutes] = useState('');
+  const [decisions, setDecisions] = useState('');
+  const [actionItemText, setActionItemText] = useState<Record<string, string>>({});
+
+  const resetForm = () => {
+    setEditingId(null);
+    setTitle('');
+    setProjectId('');
+    setClientId('');
+    setMemberIds([]);
+    setMeetingLink('');
+    setAgenda('');
+    setMinutes('');
+    setDecisions('');
+    setShowForm(false);
+  };
+
+  const handleSave = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!title.trim()) return;
+    const participantNames = team.data
+      .filter((t) => memberIds.includes(t.id))
+      .map((t) => t.full_name)
+      .join(', ');
+
+    const payload: Record<string, unknown> = {
+      title: title.trim(),
+      meeting_type: meetingType,
+      project_id: projectId || null,
+      client_id: clientId || null,
+      participant_member_ids: memberIds,
+      participants: participantNames || 'Madhavan',
+      meeting_date: meetingDate,
+      start_time: startTime,
+      end_time: endTime,
+      meeting_link: meetingLink || null,
+      agenda: agenda || null,
+      minutes: minutes || null,
+      decisions: decisions || null,
+      status: editingId ? undefined : 'scheduled',
+    };
+
+    if (editingId) {
+      await meetings.updateRecord({ id: editingId, updates: payload });
+    } else {
+      await meetings.createRecord(payload);
+    }
+    resetForm();
+  };
+
+  const startEdit = (m: ZentroMeetingRow) => {
+    setEditingId(m.id);
+    setTitle(m.title);
+    setMeetingType(m.meeting_type ?? 'internal');
+    setProjectId(m.project_id ?? '');
+    setClientId(m.client_id ?? '');
+    setMemberIds(m.participant_member_ids ?? []);
+    setMeetingDate(m.meeting_date ?? new Date().toISOString().slice(0, 10));
+    setStartTime(m.start_time ?? '10:00');
+    setEndTime(m.end_time ?? '11:00');
+    setMeetingLink(m.meeting_link ?? '');
+    setAgenda(m.agenda ?? '');
+    setMinutes(m.minutes ?? '');
+    setDecisions(m.decisions ?? '');
+    setShowForm(true);
+  };
+
+  return (
+    <div className="space-y-5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 className="font-headline text-xl font-semibold">Meetings & Minutes</h2>
+          <p className="text-xs text-[var(--m360-text-muted)]">
+            Schedule with existing team members & clients, record decisions, join calls & push follow-up tasks to Planner.
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={() => {
+            resetForm();
+            setShowForm(true);
+          }}
+          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[var(--m360-primary)] text-[var(--m360-on-primary)] text-xs font-medium"
+        >
+          <Plus className="w-3.5 h-3.5" /> Schedule Meeting
+        </button>
+      </div>
+
+      {showForm && (
+        <form onSubmit={handleSave} className="m360-card p-5 space-y-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            <div className="sm:col-span-2">
+              <label className="block text-xs font-medium text-[var(--m360-text-muted)] mb-1">Meeting Title *</label>
+              <input value={title} onChange={(e) => setTitle(e.target.value)} required className="w-full px-3 py-2 text-sm rounded-lg border border-[var(--m360-border)] bg-[var(--m360-surface-secondary)]" />
+            </div>
+            <div>
+              <label className="block text-xs font-medium text-[var(--m360-text-muted)] mb-1">Type</label>
+              <select value={meetingType} onChange={(e) => setMeetingType(e.target.value)} className="w-full px-3 py-2 text-sm rounded-lg border border-[var(--m360-border)] bg-[var(--m360-surface-secondary)]">
+                <option value="internal">Internal Sync</option>
+                <option value="client">Client Call</option>
+                <option value="sprint">Sprint Review</option>
+                <option value="strategy">CEO Strategy</option>
+              </select>
+            </div>
+            <div>
+              <label className="block text-xs font-medium text-[var(--m360-text-muted)] mb-1">Project</label>
+              <select value={projectId} onChange={(e) => setProjectId(e.target.value)} className="w-full px-3 py-2 text-sm rounded-lg border border-[var(--m360-border)] bg-[var(--m360-surface-secondary)]">
+                <option value="">None</option>
+                {projects.data.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
+              </select>
+            </div>
+            <div>
+              <label className="block text-xs font-medium text-[var(--m360-text-muted)] mb-1">Client</label>
+              <select value={clientId} onChange={(e) => setClientId(e.target.value)} className="w-full px-3 py-2 text-sm rounded-lg border border-[var(--m360-border)] bg-[var(--m360-surface-secondary)]">
+                <option value="">None</option>
+                {clients.data.map((c) => <option key={c.id} value={c.id}>{c.company_name}</option>)}
+              </select>
+            </div>
+            <div>
+              <label className="block text-xs font-medium text-[var(--m360-text-muted)] mb-1">Date</label>
+              <input type="date" value={meetingDate} onChange={(e) => setMeetingDate(e.target.value)} className="w-full px-3 py-2 text-sm rounded-lg border border-[var(--m360-border)] bg-[var(--m360-surface-secondary)]" />
+            </div>
+            <div>
+              <label className="block text-xs font-medium text-[var(--m360-text-muted)] mb-1">Start / End</label>
+              <div className="flex gap-2">
+                <input type="time" value={startTime} onChange={(e) => setStartTime(e.target.value)} className="flex-1 px-2 py-2 text-xs rounded-lg border border-[var(--m360-border)] bg-[var(--m360-surface-secondary)]" />
+                <input type="time" value={endTime} onChange={(e) => setEndTime(e.target.value)} className="flex-1 px-2 py-2 text-xs rounded-lg border border-[var(--m360-border)] bg-[var(--m360-surface-secondary)]" />
+              </div>
+            </div>
+            <div className="sm:col-span-2">
+              <label className="block text-xs font-medium text-[var(--m360-text-muted)] mb-1">Meeting Link (Google Meet / Zoom)</label>
+              <input value={meetingLink} onChange={(e) => setMeetingLink(e.target.value)} placeholder="https://meet.google.com/..." className="w-full px-3 py-2 text-sm rounded-lg border border-[var(--m360-border)] bg-[var(--m360-surface-secondary)]" />
+            </div>
+          </div>
+
+          <EntitySelector
+            label="Select Team Participants"
+            multiple
+            entities={team.data.map((t) => ({ id: t.id, label: t.full_name, sublabel: t.role_title }))}
+            value={memberIds}
+            onChange={(v) => setMemberIds(Array.isArray(v) ? v : [v])}
+            placeholder="Search team members..."
+          />
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <textarea rows={2} value={agenda} onChange={(e) => setAgenda(e.target.value)} placeholder="Agenda..." className="px-3 py-2 text-xs rounded-lg border border-[var(--m360-border)] bg-[var(--m360-surface-secondary)]" />
+            <textarea rows={2} value={minutes} onChange={(e) => setMinutes(e.target.value)} placeholder="Meeting minutes..." className="px-3 py-2 text-xs rounded-lg border border-[var(--m360-border)] bg-[var(--m360-surface-secondary)]" />
+            <textarea rows={2} value={decisions} onChange={(e) => setDecisions(e.target.value)} placeholder="Key decisions..." className="px-3 py-2 text-xs rounded-lg border border-[var(--m360-border)] bg-[var(--m360-surface-secondary)]" />
+          </div>
+
+          <div className="flex justify-end gap-2">
+            <button type="button" onClick={resetForm} className="px-3 py-2 rounded-lg border border-[var(--m360-border)] text-xs">Cancel</button>
+            <button type="submit" className="px-4 py-2 rounded-lg bg-[var(--m360-primary)] text-[var(--m360-on-primary)] text-xs font-medium">
+              {editingId ? 'Save Changes' : 'Schedule Meeting'}
+            </button>
+          </div>
+        </form>
+      )}
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {meetings.data.map((m) => (
+          <div key={m.id} className="m360-card p-5 space-y-3">
+            <div className="flex items-start justify-between gap-2">
+              <div>
+                <h3 className="font-headline text-base font-semibold">{m.title}</h3>
+                <div className="text-[11px] font-mono text-[var(--m360-text-muted)]">
+                  {m.meeting_date || '—'} · {m.start_time || '10:00'}–{m.end_time || '11:00'} · {m.status ?? 'scheduled'}
+                </div>
+              </div>
+              <span className="px-2 py-0.5 rounded text-[10px] font-mono uppercase border border-[var(--m360-border)]">
+                {m.meeting_type ?? 'internal'}
+              </span>
+            </div>
+
+            {m.participants && (
+              <div className="text-xs text-[var(--m360-text-muted)]">Participants: <strong className="text-[var(--m360-text)]">{m.participants}</strong></div>
+            )}
+            {m.agenda && <p className="text-xs text-[var(--m360-text-muted)] line-clamp-2">Agenda: {m.agenda}</p>}
+            {m.decisions && <p className="text-xs"><strong>Decisions:</strong> {m.decisions}</p>}
+
+            <div className="flex flex-wrap items-center gap-2 pt-1">
+              <ActionableLink kind="meeting" url={m.meeting_link} />
+              <button type="button" onClick={() => startEdit(m)} className="px-2.5 py-1.5 rounded-lg border border-[var(--m360-border)] text-xs">Edit</button>
+              {m.status !== 'completed' && (
+                <button
+                  type="button"
+                  onClick={() => meetings.updateRecord({ id: m.id, updates: { status: 'completed' } })}
+                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-[var(--m360-border)] text-xs"
+                >
+                  <CheckCircle2 className="w-3.5 h-3.5" /> Complete
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={() =>
+                  exportStructuredPDF({
+                    filename: `zentro-meeting-${m.id.slice(0, 8)}`,
+                    moduleName: 'ZENTRO Networks',
+                    moduleId: 'zentro',
+                    title: `Meeting Minutes — ${m.title}`,
+                    subtitle: `${m.meeting_date ?? ''} · Participants: ${m.participants ?? 'Madhavan'}`,
+                    columns: [
+                      { header: 'Section', key: 'section' },
+                      { header: 'Details', key: 'details' },
+                    ],
+                    rows: [
+                      { section: 'Agenda', details: m.agenda ?? '—' },
+                      { section: 'Minutes', details: m.minutes ?? '—' },
+                      { section: 'Decisions', details: m.decisions ?? '—' },
+                    ],
+                  })
+                }
+                className="px-2.5 py-1.5 rounded-lg border border-[var(--m360-border)] text-xs"
+              >
+                PDF Minutes
+              </button>
+            </div>
+
+            {/* Follow-up Action Item -> Universal Task Engine */}
+            <div className="pt-2 border-t border-[var(--m360-border-subtle)] flex gap-2">
+              <input
+                value={actionItemText[m.id] ?? ''}
+                onChange={(e) => setActionItemText((prev) => ({ ...prev, [m.id]: e.target.value }))}
+                placeholder="Add follow-up task to Planner..."
+                className="flex-1 px-2.5 py-1.5 text-xs rounded border border-[var(--m360-border)] bg-[var(--m360-surface-secondary)]"
+              />
+              <button
+                type="button"
+                onClick={async () => {
+                  const txt = (actionItemText[m.id] ?? '').trim();
+                  if (!txt) return;
+                  await createTask({ title: `[Meeting: ${m.title}] ${txt}`, module: 'zentro', priority: 'high', estimated_minutes: 30 });
+                  setActionItemText((prev) => ({ ...prev, [m.id]: '' }));
+                }}
+                className="px-3 py-1.5 rounded bg-[var(--m360-primary)] text-[var(--m360-on-primary)] text-xs font-medium"
+              >
+                + Task
+              </button>
+            </div>
+          </div>
+        ))}
+        {meetings.data.length === 0 && (
+          <div className="m360-card p-8 text-center text-xs text-[var(--m360-text-muted)] md:col-span-2">
+            <Video className="w-5 h-5 mx-auto mb-2 opacity-60" />
+            No meetings scheduled yet. Click <strong>Schedule Meeting</strong> to create one.
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
 export function ZentroWorkspace() {
   const clients = useSupabaseTable<{ id: string; company_name: string }>('zentro_clients');
   const team = useSupabaseTable<{ id: string; full_name: string; role_title: string }>('zentro_team_members');
-  const projects = useSupabaseTable<{ id: string; name: string }>('zentro_projects');
 
   const clientOptions = useMemo(
     () => [
@@ -160,14 +458,6 @@ export function ZentroWorkspace() {
       ...team.data.map((t) => ({ value: t.id, label: `${t.full_name} (${t.role_title})` })),
     ],
     [team.data],
-  );
-
-  const projectOptions = useMemo(
-    () => [
-      { value: '', label: 'General / No Project' },
-      ...projects.data.map((p) => ({ value: p.id, label: p.name })),
-    ],
-    [projects.data],
   );
 
   return (
@@ -203,9 +493,18 @@ export function ZentroWorkspace() {
               { key: 'progress_percent', label: 'Progress %', isNumeric: true },
               { key: 'budget_inr', label: 'Budget ₹', isNumeric: true },
             ]}
+            extraRecordActions={(row) => (
+              <Link
+                to={`/zentro/projects/${row.id}`}
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-[var(--m360-primary)] text-[var(--m360-on-primary)] text-[11px] font-medium"
+              >
+                360° Project
+              </Link>
+            )}
           />
         }
       />
+      <Route path="projects/:projectId" element={<ZentroProject360Page />} />
       <Route
         path="products"
         element={
@@ -255,9 +554,18 @@ export function ZentroWorkspace() {
               { key: 'workload_percent', label: 'Workload %', isNumeric: true },
               { key: 'monthly_payout_inr', label: 'Payout ₹', isNumeric: true },
             ]}
+            extraRecordActions={(row) => (
+              <Link
+                to={`/zentro/team/${row.id}`}
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-[var(--m360-primary)] text-[var(--m360-on-primary)] text-[11px] font-medium"
+              >
+                360° Profile
+              </Link>
+            )}
           />
         }
       />
+      <Route path="team/:memberId" element={<ZentroTeam360Page />} />
       <Route
         path="tasks"
         element={
@@ -296,6 +604,8 @@ export function ZentroWorkspace() {
               { key: 'contact_person', label: 'Contact Person', type: 'text' },
               { key: 'email', label: 'Email', type: 'text' },
               { key: 'phone', label: 'Phone', type: 'text' },
+              { key: 'whatsapp_number', label: 'WhatsApp', type: 'text' },
+              { key: 'website', label: 'Website URL', type: 'text' },
               { key: 'status', label: 'Status', type: 'select', options: [{ value: 'active', label: 'Active' }, { value: 'prospect', label: 'Prospect' }, { value: 'inactive', label: 'Inactive' }] },
               { key: 'next_followup', label: 'Next Follow-up', type: 'date' },
               { key: 'requirements', label: 'Requirements', type: 'textarea' },
@@ -306,9 +616,18 @@ export function ZentroWorkspace() {
               { key: 'status', label: 'Status' },
               { key: 'next_followup', label: 'Follow-up' },
             ]}
+            extraRecordActions={(row) => (
+              <Link
+                to={`/zentro/clients/${row.id}`}
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-[var(--m360-primary)] text-[var(--m360-on-primary)] text-[11px] font-medium"
+              >
+                360° Client
+              </Link>
+            )}
           />
         }
       />
+      <Route path="clients/:clientId" element={<ZentroClient360Page />} />
       <Route
         path="crm"
         element={
@@ -388,31 +707,7 @@ export function ZentroWorkspace() {
           />
         }
       />
-      <Route
-        path="meetings"
-        element={
-          <ModuleCrudPage
-            moduleId="zentro"
-            title="ZEN-10 · Meetings & Minutes"
-            subtitle="Agendas, participants, decisions, meeting minutes & follow-ups"
-            tableName="zentro_meetings"
-            fields={[
-              { key: 'title', label: 'Meeting Title', type: 'text', required: true },
-              { key: 'project_id', label: 'Linked Project', type: 'select', options: projectOptions },
-              { key: 'client_id', label: 'Linked Client', type: 'select', options: clientOptions },
-              { key: 'participants', label: 'Participants', type: 'text' },
-              { key: 'meeting_link', label: 'Meet / Zoom Link', type: 'text' },
-              { key: 'agenda', label: 'Agenda', type: 'textarea' },
-              { key: 'minutes', label: 'Minutes & Decisions', type: 'textarea' },
-            ]}
-            columns={[
-              { key: 'title', label: 'Meeting' },
-              { key: 'participants', label: 'Participants' },
-              { key: 'status', label: 'Status' },
-            ]}
-          />
-        }
-      />
+      <Route path="meetings" element={<ZentroMeetingsWorkspace />} />
       <Route
         path="strategy"
         element={

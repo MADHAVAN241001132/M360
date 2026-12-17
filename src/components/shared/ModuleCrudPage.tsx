@@ -4,7 +4,6 @@ import {
   Search,
   Trash2,
   Download,
-  Shield,
   LayoutGrid,
   List,
   Table2,
@@ -21,6 +20,8 @@ import {
 import { useSupabaseTable } from '@/hooks/use-supabase-table';
 import { exportToCSV, exportToExcel, exportStructuredPDF } from '@/engines/export-engine';
 import { getModulePrivacyLevel, AI_PRIVACY_DESCRIPTIONS } from '@/engines/ai-privacy';
+import { M360_MODULES } from '@/lib/module-registry';
+import { ModuleHeroBanner } from './ModuleHeroBanner';
 import { RecordDetailDrawer } from './RecordDetailDrawer';
 import { PdfPreviewDialog } from './PdfPreviewDialog';
 
@@ -151,6 +152,7 @@ export function ModuleCrudPage({
   const [pdfPreviewOpen, setPdfPreviewOpen] = useState(false);
 
   const privacyLevel = getModulePrivacyLevel(moduleId);
+  const modMeta = M360_MODULES.find((m) => m.id === moduleId);
   const displayTitle = cleanDisplayTitle(title);
   const primaryCta = deriveCtaLabel(title, ctaLabel);
 
@@ -300,65 +302,60 @@ export function ModuleCrudPage({
 
   return (
     <div className="space-y-5">
-      {/* Clean User-Facing Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <div className="flex items-center gap-2 flex-wrap">
-            <h2 className="font-headline text-xl font-semibold">{displayTitle}</h2>
-            <span
-              className="inline-flex items-center gap-1 text-[11px] font-mono px-2 py-0.5 rounded border border-[var(--m360-border)] text-[var(--m360-text-muted)]"
+      {/* Module Hero Header */}
+      <ModuleHeroBanner
+        badge={modMeta ? `${modMeta.number} · ${modMeta.shortName}` : 'M360 Workspace'}
+        title={displayTitle}
+        subtitle={subtitle}
+        accentHex={modMeta?.accentColor ?? '#8B5CF6'}
+        privacyLevel={privacyLevel}
+        actions={
+          <>
+            <button
+              type="button"
+              onClick={() => setPdfPreviewOpen(true)}
               title={AI_PRIVACY_DESCRIPTIONS[privacyLevel]}
+              className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-xl border border-[var(--m360-border)] bg-[var(--m360-surface)] hover:bg-[var(--m360-surface-secondary)]"
             >
-              <Shield className="w-3 h-3" /> Level {privacyLevel}
-            </span>
-          </div>
-          <p className="text-xs text-[var(--m360-text-muted)] mt-1">{subtitle}</p>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2">
-          <button
-            type="button"
-            onClick={() => setPdfPreviewOpen(true)}
-            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded border border-[var(--m360-border)] bg-[var(--m360-surface)] hover:bg-[var(--m360-surface-secondary)]"
-          >
-            <FileText className="w-3.5 h-3.5" /> PDF
-          </button>
-          <button
-            type="button"
-            onClick={() =>
-              exportToCSV(
-                `m360-${moduleId}`,
-                columns.map((c) => ({ header: c.label, key: c.key })),
-                filtered,
-              )
-            }
-            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded border border-[var(--m360-border)] bg-[var(--m360-surface)] hover:bg-[var(--m360-surface-secondary)]"
-          >
-            <Download className="w-3.5 h-3.5" /> CSV
-          </button>
-          <button
-            type="button"
-            onClick={() =>
-              exportToExcel(
-                `m360-${moduleId}`,
-                displayTitle.slice(0, 30),
-                columns.map((c) => ({ header: c.label, key: c.key })),
-                filtered,
-              )
-            }
-            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded border border-[var(--m360-border)] bg-[var(--m360-surface)] hover:bg-[var(--m360-surface-secondary)]"
-          >
-            <Download className="w-3.5 h-3.5" /> Excel
-          </button>
-          <button
-            type="button"
-            onClick={openCreateForm}
-            className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium rounded bg-[var(--m360-primary)] text-[var(--m360-on-primary)]"
-          >
-            <Plus className="w-3.5 h-3.5" /> {primaryCta}
-          </button>
-        </div>
-      </div>
+              <FileText className="w-3.5 h-3.5" /> PDF
+            </button>
+            <button
+              type="button"
+              onClick={() =>
+                exportToCSV(
+                  `m360-${moduleId}`,
+                  columns.map((c) => ({ header: c.label, key: c.key })),
+                  filtered,
+                )
+              }
+              className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-xl border border-[var(--m360-border)] bg-[var(--m360-surface)] hover:bg-[var(--m360-surface-secondary)]"
+            >
+              <Download className="w-3.5 h-3.5" /> CSV
+            </button>
+            <button
+              type="button"
+              onClick={() =>
+                exportToExcel(
+                  `m360-${moduleId}`,
+                  displayTitle.slice(0, 30),
+                  columns.map((c) => ({ header: c.label, key: c.key })),
+                  filtered,
+                )
+              }
+              className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-xl border border-[var(--m360-border)] bg-[var(--m360-surface)] hover:bg-[var(--m360-surface-secondary)]"
+            >
+              <Download className="w-3.5 h-3.5" /> Excel
+            </button>
+            <button
+              type="button"
+              onClick={openCreateForm}
+              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium rounded-xl bg-[var(--m360-primary)] text-[var(--m360-on-primary)]"
+            >
+              <Plus className="w-3.5 h-3.5" /> {primaryCta}
+            </button>
+          </>
+        }
+      />
 
       {headerExtra}
 
@@ -859,6 +856,8 @@ export function ModuleCrudPage({
       <RecordDetailDrawer
         record={selectedRecord}
         title={displayTitle}
+        moduleId={moduleId}
+        entityType={tableName}
         fields={fields}
         onClose={() => setSelectedRecord(null)}
         onEdit={openEditForm}

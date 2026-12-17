@@ -2,6 +2,7 @@ import { Link, Route, Routes } from 'react-router-dom';
 import { ArrowUpRight, Code2, Briefcase, Mic, FileText, Target } from 'lucide-react';
 import { ModuleCrudPage } from '@/components/shared/ModuleCrudPage';
 import { useSupabaseTable } from '@/hooks/use-supabase-table';
+import { ModuleHeroBanner } from '@/components/shared/ModuleHeroBanner';
 
 function PlacementDashboard() {
   const problems = useSupabaseTable<{ id: string; status: string; difficulty: string }>('dsa_problems');
@@ -18,17 +19,23 @@ function PlacementDashboard() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div>
-          <h2 className="font-headline text-xl font-semibold">Placement & Career · Command Centre</h2>
-          <p className="text-xs text-[var(--m360-text-muted)]">
-            DSA roadmap, LeetCode/HackerRank/CodeChef, core CS, aptitude, mock interviews & applications
-          </p>
-        </div>
-        <Link to="/placement/problems" className="px-3.5 py-2 rounded bg-[var(--m360-primary)] text-[var(--m360-on-primary)] text-xs font-medium">
-          + Log DSA Problem
-        </Link>
-      </div>
+      <ModuleHeroBanner
+        badge="05 · Placement & Career"
+        title="Learn. Practice. Achieve."
+        subtitle="DSA roadmap, LeetCode/HackerRank/CodeChef problem library, core CS, aptitude, mock interviews & applications"
+        accentHex="#F59E0B"
+        privacyLevel={3}
+        actions={
+          <>
+            <Link to="/placement/roadmap" className="px-3.5 py-2 rounded-xl border border-[var(--m360-border)] bg-[var(--m360-surface)] text-xs font-medium">
+              DSA Roadmap
+            </Link>
+            <Link to="/placement/problems" className="px-3.5 py-2 rounded-xl bg-[var(--m360-primary)] text-[var(--m360-on-primary)] text-xs font-medium">
+              + Log DSA Problem
+            </Link>
+          </>
+        }
+      />
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
         <div className="m360-card p-4">

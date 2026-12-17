@@ -26,7 +26,7 @@ import {
 } from 'recharts';
 import { supabase } from '@/lib/supabase';
 import { useAuth } from '@/providers/AuthProvider';
-import { useAppStore } from '@/stores/app-store';
+import { useAppStore, type DashboardPreset } from '@/stores/app-store';
 import { useTasks } from '@/hooks/use-tasks';
 import { ADAPTIVE_DAY_MODES, calculateRealisticCapacity } from '@/engines/day-modes';
 import { M360_MODULES } from '@/lib/module-registry';
@@ -81,6 +81,18 @@ export const COMMAND_CENTRE_WIDGETS_40: WidgetMeta[] = [
   { id: 40, key: 'ai_quick_chat', title: 'AI quick conversation', span: 'lg:col-span-6' },
 ];
 
+const PRESET_VISIBLE_KEYS: Record<DashboardPreset, string[] | 'all'> = {
+  complete: 'all',
+  ceo: ['greeting', 'ai_briefing', 'top_priorities', 'zentro_overview', 'today_tasks', 'pending_tasks', 'deadlines', 'focus_timer', 'finance_summary', 'ai_quick_chat'],
+  placement: ['greeting', 'top_priorities', 'placement_readiness', 'coding_progress', 'today_tasks', 'focus_timer', 'habit_consistency', 'goal_progress', 'ai_quick_chat'],
+  teaching: ['greeting', 'tuition_overview', 'eduspark_overview', 'today_tasks', 'timeline', 'deadlines', 'quick_creation', 'ai_quick_chat'],
+  academic: ['greeting', 'college_overview', 'today_tasks', 'deadlines', 'focus_timer', 'workload_capacity', 'goal_progress', 'ai_quick_chat'],
+  wellness: ['greeting', 'workout_summary', 'sleep_summary', 'water_intake', 'mood_energy', 'habit_consistency', 'life_radar', 'family_commitments', 'recreation_plans'],
+  focus: ['greeting', 'focus_timer', 'top_priorities', 'today_tasks', 'workload_capacity', 'ai_quick_chat'],
+  weekend: ['greeting', 'family_commitments', 'recreation_plans', 'reading', 'quote', 'habit_consistency', 'life_radar', 'achievements'],
+  custom: 'all',
+};
+
 export function CommandCentrePage() {
   const { user } = useAuth();
   const {
@@ -91,6 +103,8 @@ export function CommandCentrePage() {
     setQuickCaptureOpen,
     setCommandPaletteOpen,
     hideFinancialBalances,
+    dashboardPreset,
+    setDashboardPreset,
   } = useAppStore();
   const { tasks, toggleDone } = useTasks();
 
@@ -102,6 +116,7 @@ export function CommandCentrePage() {
     }
   });
   const [customizing, setCustomizing] = useState(false);
+  const [balanceTab, setBalanceTab] = useState<'universe' | 'progress' | 'balance'>('universe');
   const [pomodoroSec, setPomodoroSec] = useState(25 * 60);
   const [pomodoroRunning, setPomodoroRunning] = useState(false);
   const [quickNote, setQuickNote] = useState(() => localStorage.getItem('m360-quick-note') ?? '');
@@ -450,22 +465,192 @@ export function CommandCentrePage() {
           </p>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          <select
+            value={dashboardPreset}
+            onChange={(e) => {
+              const next = e.target.value as DashboardPreset;
+              setDashboardPreset(next);
+              const allowed = PRESET_VISIBLE_KEYS[next];
+              if (allowed === 'all') {
+                setHiddenWidgets([]);
+                localStorage.setItem('m360-hidden-widgets', '[]');
+              } else {
+                const nextHidden = COMMAND_CENTRE_WIDGETS_40.filter((w) => !allowed.includes(w.key)).map((w) => w.key);
+                setHiddenWidgets(nextHidden);
+                localStorage.setItem('m360-hidden-widgets', JSON.stringify(nextHidden));
+              }
+            }}
+            aria-label="Dashboard Preset"
+            className="px-2.5 py-1.5 rounded-lg border border-[var(--m360-border)] bg-[var(--m360-surface)] text-xs font-medium"
+          >
+            <option value="complete">Preset: Complete Life</option>
+            <option value="ceo">Preset: CEO Mode</option>
+            <option value="placement">Preset: Placement Mode</option>
+            <option value="teaching">Preset: Teaching Mode</option>
+            <option value="academic">Preset: Academic Mode</option>
+            <option value="wellness">Preset: Wellness Mode</option>
+            <option value="focus">Preset: Focus Mode</option>
+            <option value="weekend">Preset: Weekend Mode</option>
+            <option value="custom">Preset: Custom</option>
+          </select>
           <button
             type="button"
             onClick={() => setCustomizing((c) => !c)}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-[var(--m360-border)] bg-[var(--m360-surface)] text-xs font-medium"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[var(--m360-border)] bg-[var(--m360-surface)] text-xs font-medium"
           >
             <SlidersHorizontal className="w-3.5 h-3.5" />
             {customizing ? 'Done Customizing' : 'Customize Widgets'}
           </button>
           <button
             type="button"
-            onClick={resetLayout}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-[var(--m360-border)] text-xs text-[var(--m360-text-muted)]"
+            onClick={() => {
+              setDashboardPreset('complete');
+              resetLayout();
+            }}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[var(--m360-border)] text-xs text-[var(--m360-text-muted)]"
           >
             <RotateCcw className="w-3.5 h-3.5" /> Reset
           </button>
+        </div>
+      </div>
+
+      {/* Reference-Inspired Bento Hero: Vision & Life in Numbers */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div className="m360-card p-5 sm:p-6 lg:col-span-7 flex flex-col justify-between gap-4 bg-gradient-to-br from-[var(--m360-surface)] to-[var(--m360-surface-secondary)]/70">
+          <div className="flex items-start justify-between gap-4">
+            <div className="space-y-1.5">
+              <div className="text-[11px] font-mono uppercase tracking-widest text-[var(--m360-text-muted)]">
+                M360 · {new Date().toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'short', year: 'numeric' })}
+              </div>
+              <h3 className="font-display text-2xl sm:text-3xl font-bold tracking-tight">
+                {new Date().getHours() < 12 ? 'Good morning' : new Date().getHours() < 17 ? 'Good afternoon' : 'Good evening'}, Madhavan
+              </h3>
+              <p className="text-xs text-[var(--m360-text-muted)]">
+                Your Life. In Every Dimension. · Active Mode: <strong className="text-[var(--m360-text)]">{activeMode.name}</strong>
+              </p>
+            </div>
+
+            {(() => {
+              const total = tasks.length;
+              const done = tasks.filter((t) => t.status === 'done').length;
+              const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+              const r = 24;
+              const circ = 2 * Math.PI * r;
+              const offset = circ - (pct / 100) * circ;
+              return (
+                <div className="relative w-16 h-16 shrink-0 flex items-center justify-center" title={`${done}/${total} tasks completed`}>
+                  <svg className="w-16 h-16 -rotate-90" viewBox="0 0 60 60">
+                    <circle cx="30" cy="30" r={r} fill="none" stroke="var(--m360-border)" strokeWidth="5" />
+                    <circle
+                      cx="30"
+                      cy="30"
+                      r={r}
+                      fill="none"
+                      stroke="var(--m360-accent)"
+                      strokeWidth="5"
+                      strokeDasharray={circ}
+                      strokeDashoffset={offset}
+                      strokeLinecap="round"
+                    />
+                  </svg>
+                  <span className="absolute font-mono text-xs font-bold tabular-nums">{pct}%</span>
+                </div>
+              );
+            })()}
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-[var(--m360-border-subtle)]">
+            <button
+              type="button"
+              onClick={() => setQuickCaptureOpen(true)}
+              className="px-3.5 py-1.5 rounded-full bg-[var(--m360-primary)] text-[var(--m360-on-primary)] text-xs font-medium"
+            >
+              + Quick Capture
+            </button>
+            <Link
+              to="/planner"
+              className="px-3.5 py-1.5 rounded-full border border-[var(--m360-border)] bg-[var(--m360-surface)] text-xs font-medium hover:bg-[var(--m360-surface-secondary)]"
+            >
+              {capacity.availableFocusHours}h Focus Available
+            </Link>
+            <Link
+              to="/ai"
+              className="px-3.5 py-1.5 rounded-full border border-[var(--m360-border)] bg-[var(--m360-surface)] text-xs font-medium inline-flex items-center gap-1.5 hover:bg-[var(--m360-surface-secondary)]"
+            >
+              <Sparkles className="w-3.5 h-3.5" /> AI Briefing
+            </Link>
+          </div>
+        </div>
+
+        <div className="m360-card p-5 lg:col-span-5 space-y-3">
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-[11px] font-mono uppercase tracking-wider text-[var(--m360-text-muted)]">
+              Life Balance 360°
+            </span>
+            <div className="inline-flex rounded-full border border-[var(--m360-border)] bg-[var(--m360-surface-secondary)] p-0.5 text-[10px]">
+              {(['universe', 'progress', 'balance'] as const).map((t) => (
+                <button
+                  key={t}
+                  type="button"
+                  onClick={() => setBalanceTab(t)}
+                  className={`px-2.5 py-0.5 rounded-full capitalize ${
+                    balanceTab === t ? 'bg-[var(--m360-primary)] text-[var(--m360-on-primary)] font-medium' : 'text-[var(--m360-text-muted)]'
+                  }`}
+                >
+                  {t}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {balanceTab === 'universe' ? (
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+              {[
+                { label: 'Open Tasks', val: openTasks.length, to: '/planner' },
+                { label: 'Habits Today', val: `${summary.habits_done_today ?? 0}/${summary.habits_total ?? 0}`, to: '/habits' },
+                { label: 'ZENTRO Proj', val: summary.zentro_active_projects ?? 0, to: '/zentro/projects' },
+                { label: 'RM Tuition', val: summary.tuition_students ?? 0, to: '/tuition/students' },
+                { label: 'DSA Solved', val: summary.dsa_solved ?? 0, to: '/placement/problems' },
+                { label: 'Active Goals', val: summary.goals_active ?? 0, to: '/goals' },
+              ].map((tile) => (
+                <Link
+                  key={tile.label}
+                  to={tile.to}
+                  className="p-2.5 rounded-xl border border-[var(--m360-border-subtle)] bg-[var(--m360-surface-secondary)]/70 hover:border-[var(--m360-primary)]/50 transition-colors"
+                >
+                  <div className="font-display text-lg font-bold tabular-nums">{tile.val}</div>
+                  <div className="text-[10px] uppercase tracking-wider text-[var(--m360-text-muted)] truncate">
+                    {tile.label}
+                  </div>
+                </Link>
+              ))}
+            </div>
+          ) : balanceTab === 'progress' ? (
+            <div className="space-y-2 pt-1">
+              {radarData.map((r) => (
+                <div key={r.dim} className="space-y-0.5 text-xs">
+                  <div className="flex justify-between">
+                    <span>{r.dim}</span>
+                    <span className="font-mono tabular-nums text-[var(--m360-text-muted)]">{r.score > 0 ? `${Math.round(r.score)}%` : 'Not tracked yet'}</span>
+                  </div>
+                  <div className="h-1.5 rounded-full bg-[var(--m360-surface-secondary)] overflow-hidden">
+                    <div className="h-full bg-[var(--m360-primary)] rounded-full" style={{ width: `${Math.min(100, r.score)}%` }} />
+                  </div>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div className="h-44">
+              <ResponsiveContainer width="100%" height="100%">
+                <RadarChart data={radarData}>
+                  <PolarGrid stroke="var(--m360-border)" />
+                  <PolarAngleAxis dataKey="dim" tick={{ fill: 'var(--m360-text-muted)', fontSize: 10 }} />
+                  <Radar dataKey="score" stroke="var(--m360-primary)" fill="var(--m360-primary)" fillOpacity={0.3} />
+                </RadarChart>
+              </ResponsiveContainer>
+            </div>
+          )}
         </div>
       </div>
 
