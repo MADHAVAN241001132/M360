@@ -5,11 +5,15 @@
   "framework": "vite",
   "rewrites": [
     {
+      "source": "/api/ai/(.*)",
+      "destination": "/api/ai"
+    },
+    {
       "source": "/api/(.*)",
       "destination": "/api/$1"
     },
     {
-      "source": "/((?!assets/|icons/|manifest\\.webmanifest|sw\\.js|workbox-.*\\.js).*)",
+      "source": "/((?!api/|assets/|icons/|manifest\\.webmanifest|sw\\.js|workbox-.*\\.js).*)",
       "destination": "/index.html"
     }
   ],
