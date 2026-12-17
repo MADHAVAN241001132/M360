@@ -18,7 +18,7 @@ function loadEnvLocal() {
 
 loadEnvLocal();
 
-const BASE_URL = 'http://localhost:5173';
+const BASE_URL = process.env.M360_BASE_URL || 'http://localhost:5173';
 const EMAIL = process.env.M360_OWNER_EMAIL || 'madhavanraja01@gmail.com';
 const PASSWORD = process.env.M360_OWNER_PASSWORD || 'Maddy07@01';
 
